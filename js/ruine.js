@@ -1,15 +1,18 @@
 // Abgebrannte Häuser: verkohlte Mauern und Balken, Asche, Rauch, später der Wiederaufbau. Zustand in S.brand
 import * as THREE from 'three';
 import { boxG, latheG, wallG } from './build.js'; import { rng, clamp, dist2 } from './util.js';
+import { felder, grosse } from './feuerlegen.js';
 const PI = Math.PI, KOHLE = [.1, .092, .088], TAG = 1440;
 export const BAU = 5, FERTIG = 12; // Spieltage bis zum neuen Balkengerüst und bis zum fertigen Haus
 export class Ruinen {
   constructor(G) { this.G = G; this.L = {}; }
   get S() { return (this.G.S.brand ??= {}); }
-  start() { for (const id in this.L) this.ab(id); for (const id in this.S) this.zeig(id); }
+  start() { for (const id in this.L) this.ab(id); for (const id in this.S) this.zeig(id); this.grosse(); }
+  /** Großbauten bekommen Rußfelder und Rauch statt eines eigenen Ruinenmodells */
+  grosse() { const n = felder(this.G); if (n) this.G.E.world.mats.brand(1); this.gr = n; }
   steht(id) { return !this.S[id]; }
   /** Haus gilt ab sofort als abgebrannt. grad 1 = Dach verloren, 2 = Grundmauern */
-  brenn(id, grad = 2) { if (!this.G.E.world.haeuser[id]) return; const o = this.S[id]; if (o && !this.neu(o)) { o.grad = Math.max(o.grad, grad); } else this.S[id] = { tag: this.G.E.sky.day, sec: this.G.S.sec, grad }; if (!this.G.leiseLaden) this.zeig(id); }
+  brenn(id, grad = 2) { if (!this.G.glut.haus(id)) return; const o = this.S[id]; if (o && !this.neu(o)) { o.grad = Math.max(o.grad, grad); } else this.S[id] = { tag: this.G.E.sky.day, sec: this.G.S.sec, grad }; if (!this.G.leiseLaden) this.zeig(id); }
   alter(o) { return this.G.E.sky.day - o.tag; }
   neu(o) { return this.alter(o) >= FERTIG; }
   stufe(o) { const a = this.alter(o); return a >= FERTIG ? 'neu' : a >= BAU ? 'bau' : 'asche'; }
@@ -48,7 +51,7 @@ export class Ruinen {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 4)); g.setIndex(ix); g.computeVertexNormals(); const m = new THREE.Mesh(g, this.rm ??= new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.receiveShadow = true; m.renderOrder = 1; return m;
   }
   update(dt) {
-    const G = this.G, c = G.E.cam.position, R = Math.random; if ((this.t = (this.t || 0) - dt) > 0) return; this.t = .5;
+    const G = this.G, c = G.E.cam.position, R = Math.random; if ((this.t = (this.t || 0) - dt) > 0) return; this.t = .5; this.grosse(); if (this.gr) for (const id in this.S) { const h = grosse(G.E.world)[id], o = this.S[id]; if (!h) continue; const k = clamp(1 - (G.S.sec - o.sec) / TAG / 2.2); if (k <= 0 || dist2(h.F.x, h.F.z, c.x, c.z) > 200) continue; for (let i = 0; i < 2; i++) { const [x, z] = h.F.p((R() - .5) * h.w * .7, (R() - .5) * h.d * .7); G.E.fx.emit({ x, y: h.F.y + h.H * .8, z, vx: .5, vy: 1 + k, vz: .2, s0: 1, s1: 4 + k * 4, l: 8, a: .12 + k * .22, r: .13, gC: .125, b: .12, drag: .03 }); } }
     for (const id in this.S) { const o = this.S[id], h = G.E.world.haeuser[id]; if (!h) continue; const D = dist2(h.F.x, h.F.z, c.x, c.z), st = this.stufe(o), L = this.L[id]; if ((L ? L.st : 'neu') !== st && D > 90) { this.zeig(id); continue; } if (!L || L.st !== 'asche' || D > 130) continue;
       const a = (G.S.sec - o.sec) / TAG, k = clamp(1 - a / 2.2); if (k <= 0) { for (const l of L.l) G.regie.loesch(l); L.l = []; continue; } // Rauch über gut zwei Tage, Glut einen halben Tag
       if (a < .5 && !L.l.length && D < 60) for (let i = 0; i < 3; i++) { const [x, z] = h.F.p((R() - .5) * h.w * .6, (R() - .5) * h.d * .6); L.l.push(G.regie.feuer(x, h.F.y + .45, z, { flame: .16, int: i ? 0 : 9, range: 7, fire: true })); } if (a >= .5 && L.l.length) { for (const l of L.l) G.regie.loesch(l); L.l = []; } for (const l of L.l) l.flame = .2 * (1 - a * 2);

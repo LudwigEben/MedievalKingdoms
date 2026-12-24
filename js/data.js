@@ -17,6 +17,7 @@ export const ITEMS = {
   kette: { n: 'Kettenhemd', t: 'ruest', def: 16, p: 190, look: { outfit: 'guard', tex: 'c', mail: 1 }, d: 'Vernietete Ringe über gepolstertem Unterkleid.' },
   waffenrock: { n: 'Kettenhemd mit Waffenrock', t: 'ruest', def: 23, p: 380, look: { outfit: 'guard', tex: 'c', mail: 1, surcoat: '#232c3c', pauldron: 1 }, d: 'Langes Kettenhemd, darüber Tuch, auf den Schultern gehärtetes Leder.' },
   kreuzrock: { n: 'Weißer Waffenrock mit Kreuz', t: 'ruest', def: 23, p: 380, look: { outfit: 'guard', tex: 'c', mail: 1, surcoat: '#d9d4c6', kreuz: '#14120f', cloak: '#d9d4c6', pauldron: 1 }, d: 'Schwarzes Kreuz auf weißem Tuch, dazu ein weißer Mantel. Darunter ein langes Kettenhemd.' },
+  pech: { n: 'Pechfackel', t: 'fackel', p: 7, d: 'Brennt eine gute Minute, auch im Regen. Man kann damit im Dunkeln gehen. Man kann damit auch etwas anderes tun.' },
   kapuze: { n: 'Kapuze', t: 'helm', def: 1, p: 10, look: { hood: 1 }, d: 'Schützt vor Regen und Blicken.' },
   nasal: { n: 'Nasalhelm', t: 'helm', def: 5, p: 60, look: { helmet: 'nasal' }, d: 'Eisenhelm mit Nasenschutz.' },
   eisenhut: { n: 'Eisenhut', t: 'helm', def: 7, p: 95, look: { helmet: 'eisenhut' }, d: 'Breite Krempe gegen Hiebe von oben.' },
@@ -46,6 +47,7 @@ export const RECIPES = [
   { id: 'wams', at: 'werkbank', n: 'Lederwams', d: 'Aus Fellen gefertigt', need: { fell: 3, kohle: 1 }, r: 0, out: ['leder', 1] },
   { id: 'dietrich', at: 'werkbank', n: 'Drei Dietriche', d: 'Für verschlossene Truhen', need: { eisen: 1 }, r: 0, out: ['dietrich', 3] },
   { id: 'pfeile', at: 'werkbank', n: 'Zwölf Pfeile', d: 'Schäfte mit Eisenspitzen', need: { eisen: 1, kohle: 1 }, r: 0, out: ['pfeil', 12] },
+  { id: 'pech', at: 'werkbank', n: 'Zwei Pechfackeln', d: 'Holz, Fett und Kohlenstaub', need: { kohle: 1, fell: 1 }, r: 0, out: ['pech', 2] },
   { id: 'nasal', at: 'werkbank', n: 'Nasalhelm', d: 'Getriebenes Eisen', need: { eisen: 3, kohle: 2 }, r: 2, out: ['nasal', 1] },
   { id: 'kolben', at: 'werkbank', n: 'Streitkolben', d: 'Schwere Schlagwaffe', need: { eisen: 5, kohle: 3 }, r: 3, out: ['kolben', 1] },
   { id: 'heil', at: 'kessel', n: 'Kräutertrank', d: 'Stellt 55 Leben her', need: { kraut: 2 }, r: 0, out: ['heil', 1] },
@@ -55,7 +57,7 @@ export const RECIPES = [
 ];
 export const SHOPS = {
   fahrend: { n: 'Fahrender Händler', s: { karte2: 1, heil2: 3, kraft: 3, ausdauer: 3, pfeil: 30, topf: 1, met: 4, dietrich: 4 } },
-  konrad: { n: 'Schmiede Lindenau', s: { dolch: 1, axt: 1, kolben: 1, hammer: 1, rund: 2, pfeil: 30, eisen: 8, kohle: 10, dietrich: 4 } }, lorenz: { n: 'Krämerei Königsfurt', s: { brot: 8, apfel: 10, met: 5, kohle: 6, eisen: 3, dietrich: 8, kapuze: 1, reise: 1, heil: 2, fell: 2 } },
+  konrad: { n: 'Schmiede Lindenau', s: { dolch: 1, axt: 1, kolben: 1, hammer: 1, rund: 2, pfeil: 30, eisen: 8, kohle: 10, dietrich: 4 } }, lorenz: { n: 'Krämerei Königsfurt', s: { brot: 8, apfel: 10, met: 5, kohle: 6, eisen: 3, dietrich: 8, kapuze: 1, reise: 1, heil: 2, fell: 2, pech: 4 } },
   ruprecht: { n: 'Rüstschmiede Königsfurt', s: { leder: 1, kette: 1, waffenrock: 1, kreuzrock: 1, nasal: 1, eisenhut: 1, topf: 1, wappen: 1, schwert: 1, langbogen: 1, pfeil: 30 } }, veit: { n: 'Forsthaus', s: { pfeil: 40, bogen: 1, braten: 3, fell: 2 } }, walburga: { n: 'Kräuterstube', s: { heil: 5, heil2: 2, ausdauer: 4, kraft: 2, kraut: 5, pilz: 4 } }, adelheid: { n: 'Zum Goldenen Eber', s: { brot: 10, braten: 5, met: 10, apfel: 6 } }
 };
 export const FOES = {

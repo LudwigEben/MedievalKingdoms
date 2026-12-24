@@ -15,7 +15,7 @@ export class FX {
   /** kurzlebiges Teilchen: glow = additiv */
   emit(o) { if (this.ps.length < this.N) this.ps.push({ vx: 0, vy: 0, vz: 0, g: 0, s0: .1, s1: .1, l: 1, a: .8, r: 1, gC: 1, b: 1, t: 0, drag: 1, ...o }); }
   burst(x, y, z, kind, dir) {
-    const R = Math.random; if (kind === 'blut') for (let i = 0; i < 12; i++) this.emit({ x, y, z, vx: (R() - .5) * 2.4 + (dir?.x || 0) * 1.6, vy: R() * 2.4, vz: (R() - .5) * 2.4 + (dir?.z || 0) * 1.6, g: -9, s0: .05 + R() * .07, s1: .03, l: .5, a: .9, r: .22, gC: .012, b: .01 });
+    const R = Math.random; if (kind === 'stoff') { /* Treffer ohne Blut: aufgewirbelte Fasern und Staub */ for (let i = 0; i < 9; i++) this.emit({ x, y, z, vx: (R() - .5) * 2.4 + (dir?.x || 0) * 1.6, vy: R() * 1.8, vz: (R() - .5) * 2.4 + (dir?.z || 0) * 1.6, g: -4, s0: .03 + R() * .05, s1: .02, l: .5, a: .8, r: .62, gC: .56, b: .46, drag: 1.5 }); for (let i = 0; i < 3; i++) this.emit({ x, y, z, vx: (R() - .5) * 1.2 + (dir?.x || 0), vy: R() * .5, vz: (R() - .5) * 1.2 + (dir?.z || 0), s0: .12, s1: .5, l: .55, a: .2, r: .5, gC: .44, b: .34, drag: 2 }); }
     if (kind === 'funken') for (let i = 0; i < 16; i++) this.emit({ x, y, z, vx: (R() - .5) * 5, vy: R() * 3.4, vz: (R() - .5) * 5, g: -9, s0: .055, s1: .01, l: .3 + R() * .25, a: .99, r: 6, gC: 3, b: .8, glow: 1 });
     if (kind === 'staub') for (let i = 0; i < 7; i++) this.emit({ x, y, z, vx: (R() - .5) * 1.6, vy: R() * .6, vz: (R() - .5) * 1.6, s0: .2, s1: .8, l: .8, a: .22, r: .38, gC: .32, b: .24, drag: 2 });
     if (kind === 'holz') for (let i = 0; i < 9; i++) this.emit({ x, y, z, vx: (R() - .5) * 3, vy: 1 + R() * 2, vz: (R() - .5) * 3, g: -9, s0: .06, s1: .05, l: .6, a: .95, r: .3, gC: .19, b: .08 });

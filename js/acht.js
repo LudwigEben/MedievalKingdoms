@@ -1,10 +1,10 @@
 // Fahndung: Wachen erkennen den Geächteten, halten ihn an, jagen ihn; Verkleidung, Kirchenasyl, Fürsprecher, Kerker, Streifen des Vogts
 import { clamp, dist2, wrapA } from './util.js'; import { PLACES, ROADS } from './layout.js'; import { held } from './held.js';
-const R = Math.random, wahl = L => L[R() * L.length | 0];
+const G0 = G => G.seite.v, R = Math.random, wahl = L => L[R() * L.length | 0];
 export const VOGT = (i = 0) => ({ outfit: 'guard', tex: 'd', mail: 1, surcoat: '#6b5314', skirt: '#6b5314', helmet: ['nasal', 'eisenhut', 'kappe'][i % 3], weapon: ['schwert', 'speer', 'kolben'][i % 3], shield: i % 3 === 1 ? null : 'rund', beard: i % 2, hair: 'hairbuzz', hairC: ['#3a2a1c', '#6a4a2a', '#1c1410'][i % 3], form: [[.3, .4, -.2], [-.6, -.2, .5], [.8, .6, .1]][i % 3] });
 /** Wer wo wacht; die Kennung ist zugleich der Ort, an dem man gesucht wird */
-const WACHT = { wache: 'burg', stadtwache: 'stadt', burgwacht: 'burcheldon', heerwacht: 'heer' };
-const ORTN = { burg: 'auf der Burg', stadt: 'in Königsfurt', burcheldon: 'auf dem Burcheldon', heer: 'im Heerlager', strasse: 'auf der Straße' };
+const WACHT = { wache: 'burg', stadtwache: 'stadt', burgwacht: 'burcheldon', heerwacht: 'heer', schilfwacht: 'schilf' };
+const ORTN = { burg: 'auf der Burg', stadt: 'in Königsfurt', burcheldon: 'auf dem Burcheldon', heer: 'im Heerlager', schilf: 'im Schilflager', strasse: 'auf der Straße' };
 /** Kirchenasyl: Kirchenräume und der ganze Klosterbezirk */
 const KIRCHEN = [[99, 23, 9, 18, 'der Stadtkirche'], [-24, 89, 8, 8, 'der Dorfkirche'], [343, -39, 4, 5, 'der Burgkapelle']];
 export function asyl(p) { for (const [x, z, a, b, n] of KIRCHEN) if (Math.abs(p.x - x) < a && Math.abs(p.z - z) < b) return n; if (p.x > -345 && p.x < -250 && p.z > -96 && p.z < 8) return 'des Klosters'; return null; }
@@ -21,10 +21,11 @@ export class Acht {
   /** Bürgt hier jemand für die Spielfigur? */
   buerge(ort) { const G = this.G; return !!G.S.fl['buerge_' + ort] || ort !== 'strasse' && G.seite.v >= 6; }
   /** 0 = unbehelligt, sonst wie dringend man gesucht wird */
-  gesucht(ort) { const h = this.S.heiss[ort] || 0; return Math.max(h, this.an && !this.buerge(ort) ? 1 : 0); }
+  gesucht(ort) { const h = this.S.heiss[ort] || 0; return ort === 'schilf' ? h : Math.max(h, G0(this.G) <= -6 && !this.buerge(ort) ? 1 : 0, this.an && !this.buerge(ort) ? 1 : 0); }
   /** Straftat oder Entkommen: Die Lage wird an diesem Ort heißer */
   heiz(ort, n = 1) { if (!ort) return; const H = this.S.heiss; H[ort] = Math.min(6, (H[ort] || 0) + n); this.S.tag = this.G.E.sky.day; }
-  ort(p = this.G.pl.p) { if (this.G.gesch?.lager?.steht && dist2(PLACES.heer.x, PLACES.heer.z, p.x, p.z) < 34) return 'heer'; for (const k of ['burg', 'stadt', 'burcheldon', 'dorf', 'laurissa', 'heppenheim']) { const P = PLACES[k]; if (dist2(P.x, P.z, p.x, p.z) < P.r + 12) return k; } return 'strasse'; }
+  ort(p = this.G.pl.p) { if (this.G.gesch?.lager?.steht && dist2(PLACES.heer.x, PLACES.heer.z, p.x, p.z) < 34) return 'heer'; if (dist2(PLACES.schilf.x, PLACES.schilf.z, p.x, p.z) < 40) return 'schilf'; for (const k of ['burg', 'stadt', 'burcheldon', 'dorf', 'laurissa', 'heppenheim']) { const P = PLACES[k]; if (dist2(P.x, P.z, p.x, p.z) < P.r + 12) return k; } return 'strasse'; }
+  get WACHT() { return WACHT; }
   /** Wie gut die Verkleidung gerade trägt (0–1) */
   tarnung() { const G = this.G, p = G.pl, k = G.S.verkl; if (!k) return 0; if (p.combat > 0 || p.zielt || p.state === 'schlag') return 0; let t = { pilger: .78, kutte: .82, knecht: .74 }[k] || .7; if (p.mount) t *= .7; else if (p.speed > 3) t *= .45; if (G.heim.an) t *= .6; if (G.S.fl.kerzen) t += .07; return t; }
   /** Baut bei einer wachsamen Figur Verdacht auf; wahr, sobald sie die Spielfigur erkennt */
@@ -72,6 +73,7 @@ export class Acht {
   gefallen(f) { const n = f.person; if (!n || f.gezaehlt) return; f.gezaehlt = 1; this.G.gewalt?.verlust(n, f); }
   // ---------- Kerker
   kerker(ort, zwang) {
+    if (ort === 'schilf') return this.ried();
     const G = this.G, S = this.S, p = G.pl, K = G.regie, J = this.J; if (J) for (const f of J.L) { f.friedlich = 1; f.free?.(); } S.kerker++; const nr = S.kerker, s = G.seite.stufe, F = G.S.fl; p.combat = 0; G.musik = null; G.A.play('thud', { v: .8 }); G.ui.lage(null);
     G.leise(() => {
       this.aus(1); for (const f of G.foes.filter(f => f.grp === 'acht')) { if (f.person) { f.person.hidden = false; f.person.szene = 0; } f.free?.(); f.remove(); } G.foes = G.foes.filter(f => f.grp !== 'acht'); if (p.mount) p.absitzen(true); if (G.S.verkl) { G.S.verkl = null; p.dress(); } const q = G.E.world.spots.dietmarHaft, cs = Math.cos(q.ry), sn = Math.sin(q.ry), welt = (x, y, z) => [q.x + x * cs + z * sn, q.y + y, q.z - x * sn + z * cs]; p.place(q.x, q.z, q.ry, q.y); p.f.an.base('sit', 0); p.cam.yaw = q.ry; p.cam.init = 0; K.uhr(22.6, 'klar'); G.S.day = G.E.sky.day; G.S.hp = Math.max(G.S.hp, p.maxHp * .35); this.zelle = 1; const V = { n: 'Im Käfig', D: { r: 'Burghof, spät in der Nacht' }, p: p.p.clone(), headY: 1.6, f: null, kam: [welt(1.5, 1.35, 3.9), welt(-.1, .95, 0)] }; V.p.set(...welt(0, 0, 2));
@@ -81,12 +83,14 @@ export class Acht {
         { l: '[Mit dem Wächter reden, bis er einschläft]', if: G.sk('rede') >= 2, f: () => { G.kn.ueben('rede', 24, 'waechter', 50); raus('Ihr habt ihm von Eurem Prozess erzählt, mit allen Einzelheiten. Er schlief nach der Hälfte. Der Schlüssel hing am Gürtel.', 0); } }].filter(o => o.if); G.talkTo = V; G.I.reset(); G.I.enabled = false; G.ui.dialog(V, zwang ? 'Als Ihr zu Euch kommt, brummt der Schädel, und der Himmel hat Streifen. Nein. Das sind Gitterstäbe. „Wezilo holt ihn morgen“, sagt jemand. „Bis dahin nicht füttern.“' : 'Man hat Euch freundlich hineingeschoben und unfreundlich abgeschlossen. „Wezilo holt ihn morgen“, sagt einer. „Der hat extra einen Strick gekauft. Einen neuen.“', O, o => o.f());
     });
   }
+  /** Im Ried gibt es keinen Kerker, nur Wasser */
+  ried() { const G = this.G, p = G.pl; for (const f of this.J?.L || []) { f.friedlich = 1; f.free?.(); } p.combat = 0; G.musik = null; G.ui.lage(null); G.A.play('platsch', { v: .8 }); G.leise(() => { this.aus(1); if (p.mount) p.absitzen(true); p.place(-300, -236, 2.4); p.cam.init = 0; G.S.hp = Math.max(G.S.hp, p.maxHp * .3); G.regie.uhr(5.4, 'wolkig'); G.S.day = G.E.sky.day; this.S.heiss.schilf = Math.max(0, (this.S.heiss.schilf || 0) - 1.5); this.ruhe = 30; const c = Math.floor(G.S.gold * .4); G.S.gold -= c; G.musik = undefined; G.ui.banner('Nass', 'Sie haben Euch ins Schilf geworfen, mit dem Gesicht nach oben. Bei ihnen gilt das als Warnung.'); if (c) G.ui.note(`${c} Pfennige fehlen im Beutel`, 'schlecht'); }); }
   /** Geächtete zahlen mehr, solange niemand bürgt und man das Gesicht sieht */
-  preis() { return this.an && !this.G.S.verkl && !this.buerge(this.ort()) && ['stadt', 'dorf'].includes(this.ort()) ? 1.2 : 1; }
+  preis() { return this.G.gewalt.preis() * (this.an && !this.G.S.verkl && !this.buerge(this.ort()) && ['stadt', 'dorf'].includes(this.ort()) ? 1.2 : 1); }
 }
 // ---------- Streife des Vogts zu Pferd
 export class Streife {
-  static moeglich(G) { const t = G.E.sky.time; if (!G.acht.an || G.acht.J || t < 6 || t > 20.4 || asyl(G.pl.p)) return false; this.o = null; return !!(this.o = Streife.weg(G)); }
+  static moeglich(G) { const t = G.E.sky.time; if (!G.acht.gesucht('strasse') || G.acht.J || t < 6 || t > 20.4 || asyl(G.pl.p)) return false; this.o = null; return !!(this.o = Streife.weg(G)); }
   /** Straßenstück, das auf die Spielfigur zuläuft */
   static weg(G) { const p = G.pl.p; for (const r of Streife.R || []) { let L = 0; for (let i = 0; i < r.length - 1; i++) { const a = r[i], b = r[i + 1], l = dist2(a[0], a[1], b[0], b[1]); for (let k = 0; k <= l; k += 6) { const x = a[0] + (b[0] - a[0]) * k / l, z = a[1] + (b[1] - a[1]) * k / l; if (dist2(x, z, p.x, p.z) < 12) { L = 1; const um = R() < .5 ? r : [...r].reverse(), n = um === r ? i : r.length - 2 - i; let j = n, s = 0; while (j > 0 && s < 85) { s += dist2(um[j][0], um[j][1], um[j - 1][0], um[j - 1][1]); j--; } if (dist2(um[j][0], um[j][1], p.x, p.z) < 60) continue; let e = n + 1, w = 0; while (e < um.length - 1 && w < 110) { w += dist2(um[e][0], um[e][1], um[e + 1][0], um[e + 1][1]); e++; } return um.slice(j, e + 1); } } } } return null; }
   constructor(G) {
