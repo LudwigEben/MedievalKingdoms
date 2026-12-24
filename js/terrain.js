@@ -1,7 +1,7 @@
 // Gelände: Höhenfeld, Oberflächenmischung, Gras und Fluss
 import * as THREE from 'three';
 import { clamp, lerp, smooth, fbm, noise, rng } from './util.js';
-import { SIZE, HALF, WATER, riverX, BRIDGE, PADS, ROADS, FIELDS, PLACES, SEEN, rheinX } from './layout.js';
+import { SIZE, HALF, WATER, riverX, BRIDGE, PADS, ROADS, FIELDS, PLACES, SEEN, rheinX, KOLKE } from './layout.js';
 const N = 560, CELL = SIZE / N, S = 896;
 const base = (x, z) => {
   let h = 2.6 + fbm(x * .007 + 3, z * .007 + 8, 4) * 7 + fbm(x * .03, z * .03, 3) * 1.1;
@@ -37,7 +37,7 @@ export { riverD };
 function raw(x, z) {
   let h = pads(x, z, base(x, z)); h += rim(x, z) * smooth(8, 34, roadAt(x, z).d ?? 99);
   const r = roadAt(x, z); if (r.d < 14) h = lerp(h, r.y - .06, 1 - smooth(r.r.w + .6, r.r.w + 8, r.d));
-  const d = riverD(x, z); const bank = 15; if (d < bank) { const bed = WATER - 1.7 + smooth(0, 5.5, d) * .9; h = lerp(h, bed, 1 - smooth(4.6, bank, d) ** .8); }
+  const d = riverD(x, z); const bank = 15; if (d < bank) { const bed = WATER - 1.7 + smooth(0, 5.5, d) * .9; h = lerp(h, bed, 1 - smooth(4.6, bank, d) ** .8); for (const [a, b, r, t] of KOLKE) { const q = Math.hypot(x - a, z - b); if (q < r) h -= t * smooth(r, r * .3, q) * smooth(7.6, 5, d); } }
   return h;
 }
 const fieldAt = (x, z) => { for (const f of FIELDS) { const c = Math.cos(f.r), s = Math.sin(f.r), dx = x - f.x, dz = z - f.z; const u = dx * c - dz * s, v = dx * s + dz * c; const e = Math.max(Math.abs(u) - f.w / 2, Math.abs(v) - f.d / 2); if (e < 2) return { f, e }; } return null; };

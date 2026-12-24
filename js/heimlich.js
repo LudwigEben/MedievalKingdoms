@@ -1,4 +1,5 @@
 // Schleichen: Sicht und Gehör der Wachen, Verdacht, Überwältigen, stille Schüsse
+import { tauchen } from './schwimmen.js';
 import { clamp, dist2, wrapA } from './util.js';
 export class Heimlich {
   constructor(G) { this.G = G; this.an = false; this.v = 0; this.zeig = 0; this.weg = 0; }
@@ -14,7 +15,7 @@ export class Heimlich {
     if (sicht) zu = .4 + 2.2 * (1 - d / R) ** 1.4; else if (d < H) zu = .75; f.arg = clamp((f.arg || 0) + zu * dt, 0, 1); if (zu > 0) f.ahnt = { x: p.p.x, z: p.p.z }; if (f.arg > .4 && !f.horcht) { f.horcht = 1; G.ui.zeichen?.(f, '?'); G.A.play('latch', { v: .3, x: f.p.x, z: f.p.z }); } else if (f.arg < .08) f.horcht = 0; this.hoch = Math.max(this.hoch || 0, f.arg); if (f.arg >= 1) { G.ui.zeichen?.(f, '!'); return true; } if (d < 14 && sp > .4) { this.weg += sp * dt; if (this.weg > 5) { this.weg = 0; G.kn.ueben('heimlich', 5, 'schleichen', 22); } } return false;
   }
   update(dt) {
-    const p = this.G.pl; if (this.G.I.took('schleichen')) this.um(); if (this.an && (p.mount || p.nass || p.dead || p.combat > 4)) this.aus(); this.k = clamp((this.k || 0) + (this.an && p.state === 'frei' && !p.zielt ? dt : -dt) * 4.5); const nah = this.G.foes.some(f => !f.dead && f.state === 'ruhe' && !f.beast && f.p.distanceTo(p.p) < 26); this.anzeige(this.an ? this.hoch || 0 : 0, !this.an || !(nah || this.hoch > .01)); this.hoch = 0;
+    const p = this.G.pl; if (this.G.I.took('schleichen')) p.nass ? tauchen(p) : this.um(); if (this.an && (p.mount || p.nass || p.dead || p.combat > 4)) this.aus(); this.k = clamp((this.k || 0) + (this.an && p.state === 'frei' && !p.zielt ? dt : -dt) * 4.5); const nah = this.G.foes.some(f => !f.dead && f.state === 'ruhe' && !f.beast && f.p.distanceTo(p.p) < 26); this.anzeige(this.an ? this.hoch || 0 : 0, !this.an || !(nah || this.hoch > .01)); this.hoch = 0;
   }
   anzeige(v, aus) { const e = document.querySelector('#auge'); if (!e) return; if (e.hidden !== !!aus) e.hidden = !!aus; if (aus) return; const k = Math.round(v * 40); if (k === this.ak) return; this.ak = k; e.querySelector('i').style.transform = `scaleX(${k / 40})`; e.querySelector('span').textContent = v < .05 ? 'Unbemerkt' : v < .4 ? 'Vorsicht' : 'Verdacht'; e.classList.toggle('arg', v >= .4); }
   /** Ahnungslose Wache von hinten überwältigen */

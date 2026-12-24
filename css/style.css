@@ -111,3 +111,6 @@ body.kino #hud,body.kino #touch,body.kino #stick,body.kino #float,body.kino #not
 
 #offline{position:absolute;left:calc(7vw + var(--l));bottom:calc(16px + var(--b));font-size:16px;color:var(--grau);width:min(380px,70vw)}#offline .bar{margin-top:5px;height:6px}#offline.bereit{color:var(--gut)}#offline.neu{color:var(--gold)}
 .row.kn .knb{flex:0 0 130px!important}.row.kn .pips{min-width:26px;text-align:right}
+#wasser{position:fixed;inset:0;pointer-events:none;display:none;opacity:0;background:radial-gradient(ellipse at 50% 12%,rgba(120,190,160,.20),rgba(14,62,56,.42) 55%,rgba(2,18,18,.78));mix-blend-mode:normal}
+#wasser::after{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(104deg,rgba(190,240,210,0) 0 60px,rgba(190,240,210,.07) 90px,rgba(190,240,210,0) 130px);animation:wasser 7s ease-in-out infinite alternate}
+@keyframes wasser{from{transform:translateX(-5%) skewX(-4deg)}to{transform:translateX(5%) skewX(5deg)}}
