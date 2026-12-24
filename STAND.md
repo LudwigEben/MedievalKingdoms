@@ -40,10 +40,14 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **C**: Können durch Üben (`js/koennen.js`), Schwimmen, Schleichen, fünf neue Geschichten (`js/geschichten/`, Drehbuch in `drehbuch/01-neue-auftraege.md`), Feuer (`js/brand.js`), begehbare Häuser (`js/wohnen.js`: Einrichtung beim Näherkommen, Türen, Läden, Truhen, Dinge, Sitzen, Schlafen, Bewohner, Diebstahl in `S.dieb`).
 - **D**: Rahmen 1184. Pfennige statt Gulden, Helm mit Gesichtsblech statt Topfhelm, Langaxt statt Kriegshammer, Ritterschwert statt Langschwert, Leder statt Schulterplatten, Kräutertränke, Rauchhauben statt Schornsteinen, Pergament statt Fensterglas in Häusern, Heuschober statt Rundballen, Rocken statt Spinnrad. Belege: `drehbuch/historie.md`.
 
+- **E**, bisher:
+  - Kloster Laurissa: `js/orte/laurissa.js`, `js/geschichten/kloster.js`, `konvent.js`, `dienste.js`, `heiliger.js`. Gesang im Spiel erzeugt.
+  - Königsfurt: `js/orte/koenigsfurt.js`, `js/geschichten/stadt.js`, `gaeste.js`, `stadtgeschichten.js`. Prüfung: `tests/stadt.mjs`.
+  - Lindenau: `js/orte/lindenau.js`, `js/geschichten/dorf.js`, `dorfgeschichten.js`, Hühner und Gänse in `js/federvieh.js`, Tauchen in `js/schwimmen.js`. Prüfung: `tests/dorf.mjs`.
+
 ## Offen
 
-- E und F, siehe Zeitplan.
-- Choral: Aufnahme mit gesicherter Lizenz fehlt noch; Wikimedia Commons ist aus der Entwicklungsumgebung nicht erreichbar.
+- E: Burcheldon, Räuberlager, Gerüchte und Handelszüge. Danach F.
 
 ## Entscheidungen
 

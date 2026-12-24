@@ -84,3 +84,7 @@ An der Originalquelle geprüft: ez-tree, three.js r188, Basis Universal, EB Gara
 - kenney.nl.
 
 In keiner lesbaren Quelle wich die Lizenz von den Angaben in dieser Datei ab.
+
+## Im Spiel erzeugte Klänge
+
+Choral, Federvieh, Ferkel und weitere Geräusche entstehen beim Spielen durch eigene Klangsynthese (Web Audio). Dafür wurden keine fremden Aufnahmen verwendet.
