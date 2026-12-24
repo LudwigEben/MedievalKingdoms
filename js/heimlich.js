@@ -4,7 +4,7 @@ import { clamp, dist2, wrapA } from './util.js';
 export class Heimlich {
   constructor(G) { this.G = G; this.an = false; this.v = 0; this.zeig = 0; this.weg = 0; }
   start() { this.an = false; this.v = 0; this.anzeige(0, true); }
-  um() { const p = this.G.pl; if (this.an) return this.aus(); if (p.mount || p.nass || p.dead || p.p.y > 900) return; this.an = true; this.G.A.play('cloth', { v: .3 }); this.knopf(); }
+  um() { const p = this.G.pl; if (this.an) return this.aus(); if (p.mount || p.nass || p.dead || p.p.y > 900) return; this.an = true; this.G.A.play('cloth', { v: .3 }); this.knopf(); if (this.G.foes.some(f => !f.dead && !f.friedlich && f.state === 'ruhe' && f.p.distanceTo(p.p) < 45)) this.G.festAlt?.('Vor dem Einschleichen'); }
   aus() { if (!this.an) return; this.an = false; this.knopf(); }
   knopf() { document.querySelector('#pads .p8')?.classList.toggle('an', this.an); }
   /** Helligkeit am Ort des Spielers: 0,25 dunkle Nacht bis 1 heller Tag oder Lichtschein */

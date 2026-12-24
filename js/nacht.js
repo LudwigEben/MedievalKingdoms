@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Foe } from './actors.js'; import { PEOPLE, FOLK } from './story.js'; import { clamp, dist2 } from './util.js';
 const V3 = THREE.Vector3, R = Math.random;
 /** Gegner, der den Spieler sofort sucht */
-export function gegner(G, kind, x, z, o = {}) { const f = new Foe(G, kind, x, z, { grp: o.grp || 'szene', idx: o.idx ?? 0, ...o }); f.jag = o.jag ?? 1; f.frei = 1; if (f.jag) { f.state = 'jagd'; f.cd = .8 + R() * 1.4; } G.foes.push(f); return f; }
+export function gegner(G, kind, x, z, o = {}) { const f = new Foe(G, kind, x, z, { grp: o.grp || 'szene', idx: o.idx ?? 0, ...o }); f.jag = o.jag ?? 1; f.frei = 1; if (f.jag) { G.festAlt?.('Vor dem Überfall'); f.state = 'jagd'; f.cd = .8 + R() * 1.4; } G.foes.push(f); return f; }
 const HERDE = [ // Lage, Firsthöhe über Null, Dachfläche, Name
   { id: 'kraeuter', n: 'Kräuterhaus', x: -96, z: 18, y: 8.7, w: 1.7, d: 2.5, r: .7, tx: -94.2, tz: 22.4 }, { id: 'muellerhaus', n: 'Haus des Müllers', x: -85, z: 29, y: 12.7, w: 2.7, d: 3.4, r: 0, tx: -85, tz: 34.6 }, { id: 'heu', n: 'Heuhaufen', x: -49, z: 54.4, y: 2.7, w: 1.2, d: .9, r: 0, tx: -49, tz: 52 }];
 export class Brandnacht {
