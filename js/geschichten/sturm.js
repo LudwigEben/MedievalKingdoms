@@ -20,6 +20,8 @@ export const sturm = {
   Ablauf: class extends Burgkampf {
     get sperrt() { return this.st > 1 && this.st < 99 && this.st !== 5; }
     beginn() { const G = this.G; if (this.st) return; G.setQ('sturm', 1); }
+    /** Danach: ein Lager am Köhlerplatz mit Truhe und Strohsack */
+    an99() { const G = this.G; if (F(G).ausgang !== 'sturm') return; const x = KO[0] + 8.6, z = KO[1] + 13.4; this.prop('Chest_Wood', x + 1.7, z + .2, -2.4, 1); this.prop('Bed_Twin2', x, z + 1.4, -2.4, 1); this.licht(x - 2.2, z - .6, .3, { flame: .5, int: 22, range: 14 }); this.ex(x + 1.7, z + .2, 'Eigene Truhe öffnen', () => G.heimstatt.truhe('wald'), { r: 1.9 }); this.ex(x, z + 1.4, 'Am Feuer schlafen', () => G.heimstatt.schlafen(), { r: 2 }); }
     fort() { const G = this.G; super.fort(); this.fak = null; if (G.S?.g?.burg && this.st !== 5 && this.st !== 6) G.S.g.burg.besetzt = 0; }
     // ---------- 1: Ida am Burgsteig
     an1() {
