@@ -83,6 +83,7 @@ export class Terrain {
   pfad(x, z) { const i = clamp(((x + HALF) / SIZE * S) | 0, 0, S - 1), j = clamp(((z + HALF) / SIZE * S) | 0, 0, S - 1), k = (j * S + i) * 4; return this.sA[k + 3] + this.sB[k + 1] > 120; }
   /** Oberflächentyp für Schritte und Karte */
   surface(x, z) { const i = clamp(((x + HALF) / SIZE * S) | 0, 0, S - 1), j = clamp(((z + HALF) / SIZE * S) | 0, 0, S - 1), k = (j * S + i) * 4; if (this.sB[k + 1] > 110 || this.sB[k] > 140) return 'stone'; return 'grass'; }
+  clearRect(x0, z0, x1, z1) { const c = SIZE / S; for (let j = Math.max(0, Math.floor((z0 + HALF) / c)); j <= Math.min(S - 1, (z1 + HALF) / c); j++) for (let i = Math.max(0, Math.floor((x0 + HALF) / c)); i <= Math.min(S - 1, (x1 + HALF) / c); i++) { this.HT.image.data[(j * S + i) * 2 + 1] = 0; this.bau[j * S + i] = 1; } }
   clearGrass(x, z, r) { const c = SIZE / S; for (let j = Math.floor((z - r + HALF) / c); j <= (z + r + HALF) / c; j++) for (let i = Math.floor((x - r + HALF) / c); i <= (x + r + HALF) / c; i++) if (i >= 0 && j >= 0 && i < S && j < S && Math.hypot((i + .5) * c - HALF - x, (j + .5) * c - HALF - z) < r) { this.HT.image.data[(j * S + i) * 2 + 1] = 0; this.bau[j * S + i] = 1; } }
   idx(x, z) { return clamp(((z + HALF) / SIZE * S) | 0, 0, S - 1) * S + clamp(((x + HALF) / SIZE * S) | 0, 0, S - 1); }
   build(assets, U) {

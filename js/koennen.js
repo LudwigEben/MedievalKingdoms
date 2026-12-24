@@ -48,12 +48,12 @@ export class Koennen {
     const p = this.G.pl; if (p.dead || this.G.regie.S) return; const v = p.speed * dt; if (p.mount) { if (p.mount.v0 > 4) { this.ritt += p.mount.v0 * dt; if (this.ritt > 60) { this.ritt = 0; this.ueben('reiten', 5, 'reiten', 30); } } } else if (p.nass) { this.zug += v; if (this.zug > 6) { this.zug = 0; this.ueben('schwimmen', 6, 'schwimmen', 26); } } else if (p.speed > 5) { this.weg += v; if (this.weg > 45) { this.weg = 0; this.ueben('laufen', 5, 'laufen', 30); } }
   }
   /** Stunde beim Lehrmeister */
-  stunde(p) { const L = LEHRER[p.id]; if (!L) return null; const S = this.G.S; for (const k of L.k) { const s = S.kn[k]; if (s.l < 2 && s.r >= SCHWELLE[s.l]) return { k, i: s.l, preis: [15, 40][s.l] }; } return null; }
+  stunde(p) { const L = LEHRER[p.id]; if (!L) return null; const S = this.G.S; for (const k of L.k) { const s = S.kn[k]; if (s.l < 2 && s.r >= SCHWELLE[s.l]) return { k, i: s.l, preis: p.id === 'veit' && this.G.flag('hirsch') === 'verschont' ? 0 : [15, 40][s.l] }; } return null; }
   /** Zusätzliche Antwort im Gespräch */
   frage(p) { const L = LEHRER[p.id]; if (!L || !L.k.some(k => this.G.S.kn[k].l < 2)) return null; return { l: L.frage, lehre: 1 }; }
   lehre(p, zurueck) {
     const G = this.G, L = LEHRER[p.id], q = this.stunde(p); if (!q) { const k = L.k.find(k => G.S.kn[k].l < 2), z = SCHWELLE[G.S.kn[k].l]; return G.ui.dialog(p, `„Übt erst allein weiter. Wenn Ihr die Grundlagen sicher habt, kommt wieder.“ (${L.k.filter(k => G.S.kn[k].l < 2).map(k => `${KOENNEN[k].n} ${G.S.kn[k].r} von ${SCHWELLE[G.S.kn[k].l]}`).join(', ')})`, [{ l: 'Das werde ich.' }], () => zurueck()); }
-    const satz = (L.k.indexOf(q.k) ? L.satz2 : L.satz)[q.i]; G.ui.dialog(p, `„${KOENNEN[q.k].n}? Ihr seid so weit. Zwei Stunden, ${q.preis} ${G.muenze || 'Pfennige'}. Danach geht es wieder voran.“`, [{ l: `Einverstanden. (${q.preis} ${G.muenze || 'Pfennige'})`, ja: 1 }, { l: 'Ein andermal.' }], o => {
+    const satz = (L.k.indexOf(q.k) ? L.satz2 : L.satz)[q.i]; G.ui.dialog(p, `„${KOENNEN[q.k].n}? Ihr seid so weit. Zwei Stunden, ${q.preis ? q.preis + ' Pfennige' : 'und kein Wort von Geld'}. Danach geht es wieder voran.“`, [{ l: `Einverstanden.${q.preis ? ` (${q.preis} Pfennige)` : ''}`, ja: 1 }, { l: 'Ein andermal.' }], o => {
       if (!o.ja) return zurueck(); if (G.S.gold < q.preis) return G.ui.dialog(p, '„Dafür reicht Euer Beutel nicht. Ich laufe Euch nicht weg.“', [{ l: 'Ich komme wieder.' }], () => zurueck()); G.gold(-q.preis); G.ui.fade(1).then(() => { G.E.sky.time = (G.E.sky.time + 2) % 24; G.S.kn[q.k].l++; G.S.kn[q.k].x = 0; return G.ui.fade(0); }).then(() => { G.A.play('sieg', { v: .3 }); G.ui.dialog(p, satz, [{ l: 'Ich danke Euch.' }], () => { G.ui.banner(KOENNEN[q.k].n, KOENNEN[q.k].kniff[q.i], 1); G.saveT = 1e3; zurueck(); }); });
     });
   }

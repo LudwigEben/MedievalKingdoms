@@ -9,7 +9,7 @@ export class Materials {
   std(o, hook) { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, metalness: 0, ...o }); m.onBeforeCompile = s => { s.uniforms.uWet = this.U.uWet; s.uniforms.uNight = this.U.uNight; s.uniforms.uTime = this.U.uTime; s.uniforms.uWind = this.U.uWind; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uWet,uNight,uTime;'); hook?.(s); }; m.customProgramCacheKey = () => (hook ? hook.toString() : '') + 'std'; return m; }
   _make(k) {
     const T = (n, o) => this.a.tex(n, o), wetTop = s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{float up=max((vec4(normal,0.)*viewMatrix).y,0.);roughnessFactor=mix(roughnessFactor,.28,uWet*up*.7);diffuseColor.rgb*=1.-.28*uWet*(.4+up*.6);}'); };
-    const bild = malerei(k); if (bild) return this.std({ map: bild, roughness: k === 'lichtglas' ? .3 : .93, ...(k === 'lichtglas' ? { color: 0x20241f } : {}) }, k === 'lichtglas' ? s => { s.uniforms.uSunC = this.U.uSunC; s.uniforms.uHor = this.U.uHor; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uSunC,uHor;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=texture2D(map,vMapUv).rgb*(uHor*1.5+uSunC*.22)*(1.-uNight*.92);'); } : undefined);
+    const bild = malerei(k); if (bild) return this.std({ map: bild, roughness: /^licht/.test(k) ? .3 : .93, ...(/^licht/.test(k) ? { color: 0x20241f } : {}) }, /^licht/.test(k) ? s => { s.uniforms.uSunC = this.U.uSunC; s.uniforms.uHor = this.U.uHor; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uSunC,uHor;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=texture2D(map,vMapUv).rgb*(uHor*1.5+uSunC*.22)*(1.-uNight*.92);'); } : undefined);
     if (k === 'vc') return this.std({ roughness: .75 });
     if (k === 'pergament') return this.std({ color: 0x9c8350, roughness: .62, metalness: 0 }, s => { s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=vec3(1.,.5,.17)*vColor.r*uNight*1.7;'); });
     if (k === 'glass') return this.std({ color: 0x1a2026, roughness: .16, metalness: .1 }, s => { s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=vec3(1.,.5,.17)*vColor.r*uNight*2.1;'); });
@@ -20,6 +20,7 @@ export class Materials {
     if (k === 'erde') return this.std({ color: 0x3a281a, roughness: 1 });
     if (k === 'vc2') return this.std({ roughness: .95, side: THREE.DoubleSide, normalMap: T('p_cloth_n') });
     if (k === 'p_metal0') return this.std({ color: 0x3b3d42, roughness: .5, metalness: .85 });
+    if (k === 'gold') return this.std({ color: 0xd8a13c, roughness: .34, metalness: .82, emissive: 0x2a1804 });
     if (k === 'glut') return new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, .8, .12) });
     if (k === 'fels') return this.std({ map: T('t_rock', { srgb: true }), normalMap: T('t_rock_n'), normalScale: new THREE.Vector2(1.5, 1.5), roughness: .94, color: 0xb4b2a8 }, wetTop);
     if (k === 'v_rockplain') return this.std({ map: T('t_rock', { srgb: true }), roughness: .9, color: 0xc8c4bb });
