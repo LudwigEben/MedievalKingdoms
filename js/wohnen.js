@@ -45,7 +45,8 @@ export class Wohnen {
   abgeschlossen(t) { const s = STUBEN[t.id], h = this.G.E.sky.time; if (!s || this.offen(t) || this.S.lade['auf_' + t.id] === this.G.E.sky.day) return false; return h > 21.6 || h < 5.4 || !!s.zu && !this.daheim(s) && !this.frei(t.id); }
   oeffne(t) {
     const G = this.G, S = this.S; if (!this.offen(t) && this.abgeschlossen(t)) { if (this.innen(t.id)) { S.lade['auf_' + t.id] = G.E.sky.day; } else { if (!G.has('dietrich')) { G.A.play('lock', { v: .6 }); return G.ui.note('Verriegelt. Mit einem Dietrich ginge es.', 'schlecht'); } G.pl.gesture('interact', .9, 1.8); if (R() < .45 - G.kn.r('heimlich') * .04) { G.take('dietrich'); G.A.play('lock', { v: .9 }); G.ui.note('Der Dietrich ist abgebrochen', 'schlecht'); this.gesehen(4, STUBEN[t.id].ort); return; } S.lade['auf_' + t.id] = G.E.sky.day; G.kn.ueben('heimlich', 14, 'schloss', 60); this.gesehen(4, STUBEN[t.id].ort); } }
-    const an = !this.offen(t); S.tuer[t.id] = an ? 1 : 0; if (an === !!t.auf) delete S.tuer[t.id]; G.A.play('chest', { v: .45, rate: an ? .8 : .95, x: t.mx, z: t.mz }); this.tuer(t); }
+    this.schalte(t); }
+  schalte(t, an = !this.offen(t)) { const G = this.G, S = this.S; S.tuer[t.id] = an ? 1 : 0; if (an === !!t.auf) delete S.tuer[t.id]; G.A.play('chest', { v: .45, rate: an ? .8 : .95, x: t.mx, z: t.mz }); this.tuer(t); }
   laden(l) { const zu = !!this.S.laden[l.k], G = this.G, W = G.E.world; if (zu === !!l.zu) return; l.zu = zu; W.bereich('L:' + l.k, !zu); if (zu && !l.m) { l.m = this.gruppe(l.n.replace('_Open', '_Closed')); l.m.position.set(l.x, l.y, l.z); l.m.rotation.y = l.ry; G.E.scene.add(l.m); } if (l.m) l.m.visible = zu && !W.haeuser[l.id].weg; }
   innen(id) { const h = this.G.E.world.haeuser[id], p = this.G.pl.p, [u, v] = this.lokal(h, p); return Math.abs(u) < h.w / 2 && Math.abs(v) < h.d / 2 && Math.abs(p.y - h.F.y) < 2.4; }
   lokal(h, p) { const F = h.F, x = p.x - F.x, z = p.z - F.z; return [x * F.c - z * F.s, x * F.s + z * F.c]; }

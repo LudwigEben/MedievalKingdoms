@@ -1,0 +1,28 @@
+// Wegnetz: begehbare Felder eines Ortes mit Stockwerken, Wegsuche und Glättung
+import { WATER } from './layout.js';
+const S = 3, ST = .4, R0 = .27, N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], N8 = [...N4, [1, 1], [1, -1], [-1, 1], [-1, -1]];
+export class Netz {
+  /** o: x0, z0, x1, z1 und saat [[x, z, y]] */
+  constructor(G, o) { Object.assign(this, o); this.G = G; this.W = Math.ceil((o.x1 - o.x0) / ST); this.H = Math.ceil((o.z1 - o.z0) / ST); const n = this.W * this.H * S; this.Y = new Float32Array(n).fill(NaN); this.K = new Uint8Array(n); this.g = new Float32Array(n); this.von = new Int32Array(n); this.gen = new Uint16Array(n); this.zu = new Uint16Array(n); this.gz = 0; this.Q = []; this.fertig = false; this.gesaet = 0; }
+  drin(x, z) { return x > this.x0 && z > this.z0 && x < this.x1 && z < this.z1; }
+  x(n) { return this.x0 + ((n / S | 0) % this.W + .5) * ST; } z(n) { return this.z0 + ((n / S | 0) / this.W | 0) * ST + ST / 2; }
+  frei(x, y, z) { if (y < WATER - .12) return false; const p = { x, y, z }; return !this.G.E.phys.push(p, R0, 1.65); }
+  /** Knoten im Feld (i, j) auf Höhe y, sonst -1 */
+  node(i, j, y, tol = .5) { if (i < 0 || j < 0 || i >= this.W || j >= this.H) return -1; const c = (j * this.W + i) * S; for (let s = 0; s < S; s++) if (Math.abs(this.Y[c + s] - y) < tol) return c + s; return -1; }
+  setz(i, j, y) { const c = (j * this.W + i) * S; for (let s = 0; s < S; s++) if (this.Y[c + s] !== this.Y[c + s]) { this.Y[c + s] = y; return c + s; } return -1; }
+  /** Türen gelten als Durchgang; in Zeitscheiben aufrufen */
+  baue(ms) {
+    if (this.fertig) return true; const P = this.G.E.phys, t0 = performance.now(), T = this.tueren(), an = T.map(t => t.sol.on); for (const t of T) t.sol.on = false; if (!this.gesaet) { this.gesaet = 1; for (const [x, z, y] of this.saat) { const i = Math.floor((x - this.x0) / ST), j = Math.floor((z - this.z0) / ST), g = P.ground(x, z, (y ?? 1e4) + .1), n = this.setz(i, j, g); if (n >= 0) this.Q.push(n); } }
+    let k = 0; while (this.Q.length) { if ((++k & 63) === 0 && performance.now() - t0 > ms) break; const n = this.Q.pop(), c = n / S | 0, i = c % this.W, j = c / this.W | 0, y = this.Y[n]; let v = 0; for (const [a, b] of N4) { const u = i + a, w = j + b; if (u < 0 || w < 0 || u >= this.W || w >= this.H) continue; const x = this.x0 + (u + .5) * ST, z = this.z0 + (w + .5) * ST, g = P.ground(x, z, y), sf = P.surf; if (Math.abs(g - y) > .5) continue; const m = this.node(u, w, g, .35); if (m >= 0) { v++; continue; } if (!this.frei(x, g, z)) continue; const q = this.setz(u, w, g); if (q >= 0) { v++; if (sf === 'stone' || sf === 'wood') this.K[q] |= 2; this.Q.push(q); } } if (v < 4) this.K[n] |= 1; }
+    T.forEach((t, i) => t.sol.on = an[i]); if (!this.Q.length) this.fertig = true; return this.fertig;
+  }
+  tueren() { return this.T ??= [...this.G.pforten.L, ...this.G.wohn.T].filter(t => this.drin(t.x, t.z)); }
+  naechst(p, r = 2.6) { const i = Math.floor((p.x - this.x0) / ST), j = Math.floor((p.z - this.z0) / ST), R = Math.ceil(r / ST); let b = -1, bd = 1e9; for (let w = -R; w <= R; w++) for (let u = -R; u <= R; u++) { if (i + u < 0 || j + w < 0 || i + u >= this.W || j + w >= this.H) continue; const c = ((j + w) * this.W + i + u) * S; for (let s = 0; s < S; s++) { const y = this.Y[c + s]; if (y !== y) continue; const d = Math.hypot(u, w) * ST + Math.abs(y - p.y) * 2.5; if (d < bd) { bd = d; b = c + s; } } } return bd < r + 1.6 ? b : -1; }
+  nach(n, a, b) { const c = n / S | 0; return this.node(c % this.W + a, (c / this.W | 0) + b, this.Y[n]); }
+  weg(A, B) {
+    if (!this.fertig) return null; const a = this.naechst(A), b = this.naechst(B); if (a < 0 || b < 0) return null; const { g, von, gen, zu } = this; if (++this.gz > 65000) { gen.fill(0); zu.fill(0); this.gz = 1; } const G = this.gz, bx = this.x(b), bz = this.z(b), h = n => Math.hypot(this.x(n) - bx, this.z(n) - bz) * .8, H = [], F = []; const rein = (n, f) => { let i = H.length; H.push(n); F.push(f); while (i) { const p = (i - 1) >> 1; if (F[p] <= f) break; H[i] = H[p]; F[i] = F[p]; i = p; } H[i] = n; F[i] = f; }, raus = () => { const r = H[0], n = H.pop(), f = F.pop(), L = H.length; if (L) { let i = 0; for (;;) { let c = i * 2 + 1; if (c >= L) break; if (c + 1 < L && F[c + 1] < F[c]) c++; if (F[c] >= f) break; H[i] = H[c]; F[i] = F[c]; i = c; } H[i] = n; F[i] = f; } return r; };
+    g[a] = 0; gen[a] = G; von[a] = -1; rein(a, h(a)); let ok = false; while (H.length) { const n = raus(); if (zu[n] === G) continue; zu[n] = G; if (n === b) { ok = true; break; } for (let k = 0; k < 8; k++) { const [u, w] = N8[k], m = this.nach(n, u, w); if (m < 0 || zu[m] === G) continue; if (k > 3 && (this.nach(n, u, 0) < 0 || this.nach(n, 0, w) < 0)) continue; const q = g[n] + (k > 3 ? 1.414 : 1) * ST * (this.K[m] & 1 ? 1.7 : 1) * (this.K[m] & 2 ? .8 : 1.1); if (gen[m] !== G || q < g[m]) { g[m] = q; gen[m] = G; von[m] = n; rein(m, q + h(m)); } } }
+    if (!ok) return null; const L = []; for (let n = b; n >= 0; n = von[n]) L.push(n); L.reverse(); const out = []; let i = 0; while (i < L.length - 1) { let j = Math.min(L.length - 1, i + 26); while (j > i + 1 && !this.gerade(L[i], L[j])) j = j - i > 6 ? j - 3 : j - 1; out.push([this.x(L[j]), this.Y[L[j]], this.z(L[j])]); i = j; } return out;
+  }
+  gerade(a, b) { const x0 = this.x(a), z0 = this.z(a), x1 = this.x(b), z1 = this.z(b), l = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(l / .2); let y = this.Y[a], e = 0; for (let k = 1; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, z = z0 + (z1 - z0) * k / n, m = this.node(Math.floor((x - this.x0) / ST), Math.floor((z - this.z0) / ST), y); if (m < 0) return false; if (this.K[m] & 1 && ++e > 4) return false; y = this.Y[m]; } return true; }
+}

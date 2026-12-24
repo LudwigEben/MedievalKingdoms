@@ -11,7 +11,7 @@ export const WEAPON = { schwert: ['estoc', .82], klinge: ['estoc', .92], kolben:
 export class Cast {
   constructor(assets, U, world) {
     this.a = assets; this.U = U; this.w = world; this.schoen = U.schoen !== false; this.mt = {}; this.geo = new Map(); this.src = {}; this.clips = { m: {}, f: {} }; this.fm = { m: { e: 1.6985, m: 1.6236 }, f: { e: 1.656, m: 1.5832 } };
-    for (const s of ['m', 'f']) { const sc = assets.models[s].scene, parts = {}; let rig, skel; sc.updateMatrixWorld(true); sc.traverse(o => { if (o.name === 'rig') rig = o; if (o.isSkinnedMesh) { skel ??= o.skeleton; const n = o.name.startsWith('Mesh') || o.parent !== sc ? o.parent.name : o.name; (parts[n] ??= []).push({ g: o.geometry, mat: o.material.name }); } }); const rest = {}; for (const b of skel.bones) rest[b.name] = b.matrixWorld.clone(); this.src[s] = { parts, rig, skel, rest, inv: skel.boneInverses, names: skel.bones.map(b => b.name) }; }
+    for (const s of ['m', 'f']) { const sc = assets.models[s].scene, parts = {}; let rig, skel; sc.updateMatrixWorld(true); sc.traverse(o => { if (o.name === 'rig') rig = o; if (o.isSkinnedMesh) { skel ??= o.skeleton; const n = o.name.startsWith('Mesh') || o.parent !== sc ? o.parent.name : o.name; (parts[n] ??= []).push({ g: o.geometry, mat: o.material.name }); } }); const rest = {}; for (const b of skel.bones) rest[b.name] = b.matrixWorld.clone(); for (const L of ['', '_L1']) if (parts['hairbuzz' + L]) parts['hairtonsur' + L] = parts['hairbuzz' + L].map(q => ({ mat: q.mat, g: tonsur(q.g) })); this.src[s] = { parts, rig, skel, rest, inv: skel.boneInverses, names: skel.bones.map(b => b.name) }; }
     const hm = 1; for (const c of assets.models.anims.animations) for (const s of ['m', 'f']) { const k = c.clone(); if (s === 'f') for (const t of k.tracks) if (t.name.endsWith('.position')) t.values = t.values.map(v => v * .985); this.clips[s][c.name] = k; const u = new THREE.AnimationClip(c.name + '^', c.duration, k.tracks.filter(t => !LOWER.has(t.name.split('.')[0]))); this.clips[s][c.name + '^'] = u; }
   }
   mat(kind, v) {
@@ -92,6 +92,8 @@ bogenMass() { return { h: 2.55 * .29, tip: 1.015 * .29 }; }
   make(spec) { return new Figure(this, spec); }
   animal(kind, tint) { return new Beast(this, kind, tint); }
 }
+/** Haarkranz: Dreiecke über dem Scheitelrand entfallen */
+function tonsur(g) { const P = g.attributes.position, I = g.index.array, n = []; g.computeBoundingBox(); const b = g.boundingBox, h = [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z]; const y1 = b.max.y - h[1] * .27, y0 = b.max.y - h[1] * .4; for (let i = 0; i < I.length; i += 3) { let hoch = 0, tief = 0; for (let k = 0; k < 3; k++) { const y = P.getY(I[i + k]); if (y > y1) hoch++; if (y > y0) tief++; } if (hoch) continue; n.push(I[i], I[i + 1], I[i + 2]); } const r = g.clone(); r.setIndex(n); return r; }
 class Anim {
   constructor(root, clips) { this.mx = new THREE.AnimationMixer(root); this.clips = clips; this.ac = {}; this.cur = null; this.one = null; }
   act(n) { return this.ac[n] ??= (() => { const c = this.clips[n]; if (!c) throw new Error('Bewegung fehlt: ' + n); const a = this.mx.clipAction(c); a.enabled = true; a.setEffectiveWeight(0); return a; })(); }
