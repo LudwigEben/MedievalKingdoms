@@ -1,5 +1,5 @@
 // Heerhaufen: Hunderte Kämpfer aus einmal gebackenen Bewegungen, gezeichnet als Instanzen
-import * as THREE from 'three';
+import * as THREE from 'three'; import { LANG } from './characters.js';
 import { clamp, dampA, dist2, wrapA } from './util.js';
 const V3 = THREE.Vector3, R = Math.random;
 /** Bewegungen: [Kennung, Clip, von, bis (Anteil), Bilder, Dauer in s, Schleife] */
@@ -21,7 +21,7 @@ export function backe(G, spec) {
   const N = L.length, FR = clips.reduce((a, c) => a + c[4], 0), W = 2048, H = Math.ceil(N * FR / W), P = new Uint16Array(W * H * 4), Q = new Int8Array(W * H * 4), h = THREE.DataUtils.toHalfFloat, K = {}; let b = 0;
   for (const [id, clip, von, bis, m, dauer, schl] of clips) {
     const an = f.an, c = an.clips[clip]; if (!c) { K[id] = K.steh; continue; } K[id] = [b, m, dauer, schl]; for (const a of Object.values(an.ac)) a.stop(); an.cur = null; an.one = null; const A = an.act(clip); A.reset(); A.setLoop(THREE.LoopOnce, 1); A.clampWhenFinished = true; A.play(); A.setEffectiveWeight(1);
-    for (let i = 0; i < m; i++) { f.unlook?.(); A.time = c.duration * (von + (bis - von) * i / (schl ? m : m - 1)) * .999; an.mx.update(0); obj.updateMatrixWorld(true); if (!tier && spec.weapon === 'speer' && !['hieb', 'hieb2', 'tod', 'treffer'].includes(id)) f.speerHalt(false, id === 'geh' || id === 'lauf'); if (f.rt) { let t = null; f.obj.traverse(o => { if (o.name === 'Torso') t ??= o; }); const y = t ? t.getWorldPosition(v).y : 1.2, r = f.rt; r.unlook(); r.an.mx.update(.02); r.g.position.set(0, y + .02 + .36 - .97, 0); r.g.updateMatrixWorld(true); if (id !== 'tod') r.ritt(id === 'lauf' ? 8 : 1, i * .1); } obj.updateMatrixWorld(true);
+    for (let i = 0; i < m; i++) { f.unlook?.(); A.time = c.duration * (von + (bis - von) * i / (schl ? m : m - 1)) * .999; an.mx.update(0); obj.updateMatrixWorld(true); if (!tier && LANG.includes(spec.weapon) && !['hieb', 'hieb2', 'tod', 'treffer'].includes(id)) f.speerHalt(false, id === 'geh' || id === 'lauf'); if (f.rt) { let t = null; f.obj.traverse(o => { if (o.name === 'Torso') t ??= o; }); const y = t ? t.getWorldPosition(v).y : 1.2, r = f.rt; r.unlook(); r.an.mx.update(.02); r.g.position.set(0, y + .02 + .36 - .97, 0); r.g.updateMatrixWorld(true); if (id !== 'tod') r.ritt(id === 'lauf' ? 8 : 1, i * .1); } obj.updateMatrixWorld(true);
       const S = new Set(T.filter(o => o.isSkinnedMesh).map(o => o.skeleton)); for (const s of S) s.update(); for (let k = 0; k < N; k++) { const [o, e] = L[k], j = ((b + i) * N + k) * 4; o.getVertexPosition(e, v); v.applyMatrix4(o.matrixWorld); P[j] = h(v.x); P[j + 1] = h(v.y); P[j + 2] = h(v.z); pos0.length < N * 3 && pos0.push(v.x, v.y, v.z); }
     } b += m;
   }

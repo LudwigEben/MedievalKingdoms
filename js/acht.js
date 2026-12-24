@@ -3,8 +3,8 @@ import { clamp, dist2, wrapA } from './util.js'; import { PLACES, ROADS } from '
 const R = Math.random, wahl = L => L[R() * L.length | 0];
 export const VOGT = (i = 0) => ({ outfit: 'guard', tex: 'd', mail: 1, surcoat: '#6b5314', skirt: '#6b5314', helmet: ['nasal', 'eisenhut', 'kappe'][i % 3], weapon: ['schwert', 'speer', 'kolben'][i % 3], shield: i % 3 === 1 ? null : 'rund', beard: i % 2, hair: 'hairbuzz', hairC: ['#3a2a1c', '#6a4a2a', '#1c1410'][i % 3], form: [[.3, .4, -.2], [-.6, -.2, .5], [.8, .6, .1]][i % 3] });
 /** Wer wo wacht; die Kennung ist zugleich der Ort, an dem man gesucht wird */
-const WACHT = { wache: 'burg', stadtwache: 'stadt', burgwacht: 'burcheldon' };
-const ORTN = { burg: 'auf der Burg', stadt: 'in Königsfurt', burcheldon: 'auf dem Burcheldon', strasse: 'auf der Straße' };
+const WACHT = { wache: 'burg', stadtwache: 'stadt', burgwacht: 'burcheldon', heerwacht: 'heer' };
+const ORTN = { burg: 'auf der Burg', stadt: 'in Königsfurt', burcheldon: 'auf dem Burcheldon', heer: 'im Heerlager', strasse: 'auf der Straße' };
 /** Kirchenasyl: Kirchenräume und der ganze Klosterbezirk */
 const KIRCHEN = [[99, 23, 9, 18, 'der Stadtkirche'], [-24, 89, 8, 8, 'der Dorfkirche'], [343, -39, 4, 5, 'der Burgkapelle']];
 export function asyl(p) { for (const [x, z, a, b, n] of KIRCHEN) if (Math.abs(p.x - x) < a && Math.abs(p.z - z) < b) return n; if (p.x > -345 && p.x < -250 && p.z > -96 && p.z < 8) return 'des Klosters'; return null; }
@@ -24,7 +24,7 @@ export class Acht {
   gesucht(ort) { const h = this.S.heiss[ort] || 0; return Math.max(h, this.an && !this.buerge(ort) ? 1 : 0); }
   /** Straftat oder Entkommen: Die Lage wird an diesem Ort heißer */
   heiz(ort, n = 1) { if (!ort) return; const H = this.S.heiss; H[ort] = Math.min(6, (H[ort] || 0) + n); this.S.tag = this.G.E.sky.day; }
-  ort(p = this.G.pl.p) { for (const k of ['burg', 'stadt', 'burcheldon', 'dorf', 'laurissa', 'heppenheim']) { const P = PLACES[k]; if (dist2(P.x, P.z, p.x, p.z) < P.r + 12) return k; } return 'strasse'; }
+  ort(p = this.G.pl.p) { if (this.G.gesch?.lager?.steht && dist2(PLACES.heer.x, PLACES.heer.z, p.x, p.z) < 34) return 'heer'; for (const k of ['burg', 'stadt', 'burcheldon', 'dorf', 'laurissa', 'heppenheim']) { const P = PLACES[k]; if (dist2(P.x, P.z, p.x, p.z) < P.r + 12) return k; } return 'strasse'; }
   /** Wie gut die Verkleidung gerade trägt (0–1) */
   tarnung() { const G = this.G, p = G.pl, k = G.S.verkl; if (!k) return 0; if (p.combat > 0 || p.zielt || p.state === 'schlag') return 0; let t = { pilger: .78, kutte: .82, knecht: .74 }[k] || .7; if (p.mount) t *= .7; else if (p.speed > 3) t *= .45; if (G.heim.an) t *= .6; if (G.S.fl.kerzen) t += .07; return t; }
   /** Baut bei einer wachsamen Figur Verdacht auf; wahr, sobald sie die Spielfigur erkennt */
