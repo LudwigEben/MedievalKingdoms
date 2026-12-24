@@ -18,8 +18,9 @@ export function probe() {
 }
 /** Passt die Auflösung laufend an die gemessene Bildzeit an. */
 export class Adaptive {
-  constructor(set, low) { this.set = set; this.low = low; this.bad = 0; this.scale = 1; this.acc = 0; this.n = 0; this.fps = 60; this.cool = 2; }
-  tick(dt) { this.acc += dt; this.n++; if (this.acc < 1) return; this.fps = this.n / this.acc; this.acc = 0; this.n = 0; this.bad = this.fps < 28 && this.scale <= .7 ? this.bad + 1 : 0; if (this.bad > 4) { this.bad = -20; this.low?.(); } if (this.cool-- > 0) return;
-    if (this.fps < 34 && this.scale > .5) { this.scale = Math.max(.5, this.scale - .1); this.cool = 1; this.set(this.scale); }
-    else if (this.fps > 55 && this.scale < 1) { this.scale = Math.min(1, this.scale + .05); this.cool = 4; this.set(this.scale); } }
+  constructor(set, low) { this.decke = 1; this.set = set; this.low = low; this.bad = 0; this.scale = 1; this.acc = 0; this.n = 0; this.fps = 60; this.cool = 2; }
+  /** kampf: Auflösungswechsel legt Bildpuffer neu an und ruckelt; im Kampf daher nur im Notfall */
+  tick(dt, kampf) { this.zt = (this.zt || 0) + dt; this.acc += dt; this.n++; if (this.acc < 1) return; this.fps = this.n / this.acc; this.acc = 0; this.n = 0; this.bad = this.fps < 28 && this.scale <= .7 ? this.bad + 1 : 0; if (this.bad > 4) { this.bad = -20; this.low?.(); } if (this.cool-- > 0) return;
+    if (this.fps < (kampf ? 24 : 36) && this.scale > .5) { if (this.zt - (this.hoch ?? -99) < 12) { this.decke = Math.max(.5, this.scale - .1); this.sperr = this.zt; } this.scale = Math.max(.5, +(this.scale - (this.fps < 24 ? .2 : .1)).toFixed(2)); this.cool = 2; this.set(this.scale); }
+    else if (!kampf && this.fps > 55 && this.scale < (this.zt - (this.sperr ?? -999) > 240 ? 1 : this.decke)) { this.scale = Math.min(1, +(this.scale + .1).toFixed(2)); this.hoch = this.zt; this.cool = 8; this.set(this.scale); } }
 }

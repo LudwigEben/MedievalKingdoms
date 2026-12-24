@@ -21,7 +21,7 @@ if(d.y>.012){vec2 p=d.xz/(d.y+.14)*1.05+uT*.0045;float f=fb(p*1.15+fb(p*.6)*.5);
 vec3 cc=mix(uHor*.62+uZen*.12,uHor*.75+uSunC*.27,lit*(1.-uCloud*.55))*mix(1.,.62,smoothstep(.6,1.,uCloud));cc+=uSunC*pow(s,10.)*.25*day;c=mix(c,cc,a*.93);}
 if(d.y<0.)c=mix(uHor,uHor*vec3(.36,.36,.27),smoothstep(0.,-.12,d.y));c+=uFlash*vec3(.6,.7,.9);gl_FragColor=vec4(c,1.);}` });
     this.dome = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), mat); this.dome.frustumCulled = false; this.dome.renderOrder = 2; this.dome.matrixAutoUpdate = false; scene.add(this.dome);
-    this.envScene = new THREE.Scene(); this.envScene.add(new THREE.Mesh(this.dome.geometry, mat)); this.pm = new THREE.PMREMGenerator(renderer); this.envT = 0; this.envAt = -99; this.envC = -1;
+    this.envScene = new THREE.Scene(); this.envScene.add(new THREE.Mesh(this.dome.geometry, mat)); this.pm = new THREE.PMREMGenerator(renderer); { const neu = this.pm._allocateTarget.bind(this.pm), Z = []; let i = 0; this.pm._allocateTarget = () => Z[i ^= 1] ??= neu(); } /* zwei feste Ziele im Wechsel, sonst entstehen alle paar Sekunden neue Puffer */ this.envT = 0; this.envAt = -99; this.envC = -1;
     // Regen als Linienbündel um die Kamera
     const n = preset.bloom ? 1400 : 600, R2 = rng(3), a = new Float32Array(n * 6), b = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const x = R2() * 30 - 15, y = R2() * 18, z = R2() * 30 - 15; a.set([x, y, z, x, y, z], i * 6); b[i * 2 + 1] = 1; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.setAttribute('e', new THREE.BufferAttribute(b, 1));
@@ -45,6 +45,6 @@ if(d.y<0.)c=mix(uHor,uHor*vec3(.36,.36,.27),smoothstep(0.,-.12,d.y));c+=uFlash*v
     // Schattenkamera texelgenau nachführen
     const s = this.sun, R = this.p.shadowR, tx = 2 * R / this.p.shadow, m = new THREE.Matrix4().lookAt(dir, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)), inv = m.clone().invert(), v = focus.clone().applyMatrix4(inv); v.x = Math.round(v.x / tx) * tx; v.y = Math.round(v.y / tx) * tx; v.applyMatrix4(m); s.target.position.copy(v); s.position.copy(v).addScaledVector(dir, 130); s.target.updateMatrixWorld(); s.updateMatrixWorld();
     this.rainM.visible = this.rain > .03 && !indoor; if (this.rainM.visible) { this.rainM.material.uniforms.uC.value.copy(cam.position); this.rainM.material.uniforms.uA.value = this.rain; }
-    if (Math.abs(this.time - this.envAt) > .3 || Math.abs(ci - this.envC) > .12) { this.envAt = this.time; this.envC = ci; this.u.uEnv.value = 1; const o = this.env; this.env = this.pm.fromScene(this.envScene, .04, .1, 10, { size: 64 }); this.scene.environment = this.env.texture; o?.dispose(); this.u.uEnv.value = 0; }
+    if (Math.abs(this.time - this.envAt) > (this.kampf ? 2 : .5) || Math.abs(ci - this.envC) > (this.kampf ? .5 : .12)) { this.envAt = this.time; this.envC = ci; this.u.uEnv.value = 1; this.env = this.pm.fromScene(this.envScene, .04, .1, 10, { size: 64 }); this.scene.environment = this.env.texture; this.u.uEnv.value = 0; }
   }
 }

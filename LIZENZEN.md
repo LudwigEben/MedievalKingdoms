@@ -28,7 +28,7 @@ Eigene Arbeiten: Gelände, Burg-, Brücken- und Ruinengeometrie, Helme, Rund- un
 | `t_*` | Leafy Grass, Forest Leaves 03, Grass Path 3, Mossy Rock, Cobblestone Floor 04, Farm Soil, Ganges River Pebbles, Rocky Terrain 02 | Poly Haven | CC0 1.0 |
 | `castle`, `blocks`, `ruin`, `slate`, `shingle`, `flag`, `beam`, `plank`, `stone` | Castle Wall Slates, Medieval Blocks 05, Mossy Stone Wall, Grey Roof Tiles 02, Roof Slates 02, Monastery Stone Floor, Medieval Wood, Weathered Planks, Stone Wall 04 | Poly Haven | CC0 1.0 |
 | `b_pine`, `b_birch` | Pine Bark, Palm Tree Bark | Poly Haven | CC0 1.0 |
-| `b_oak` | Bark Brown 02, aus ez-tree übernommen | Poly Haven | CC0 1.0 |
+| `b_oak` | Eichenrinde, aus dem Paket ez-tree 1.1.0 übernommen; das Paket nennt keine gesonderte Herkunft der Textur | Daniel Greenheck | MIT |
 | `l_*` | Laubtexturen aus ez-tree | Daniel Greenheck | MIT |
 | `v_*`, `p_*`, `c_*` | Texturen der oben genannten Pakete, umgefärbt; Normalkarten der Figuren daraus abgeleitet | Quaternius | CC0 1.0 |
 | `w_*`, `s_*`, `pl_*`, `g_waren*` | Texturen der oben genannten Scans | Poly Haven | CC0 1.0 |
@@ -52,7 +52,7 @@ Glocke, Horn, Herzschlag, Wolfsgeheul, Pauke, Grollen, Raunen, Wiehern, Streiche
 | `grass*`, `stone*` | Fantozzi's Footsteps | qubodup | CC0 | opengameart.org/content/fantozzis-footsteps-grasssand-stone |
 | `wood*` | Different steps on wood, stone, leaves, gravel and mud | TinyWorlds | CC0 | opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud |
 | `item`, `gem`, `lock`, `stones`, `growl*`, `whine` | 80 CC0 RPG SFX | rubberduck | CC0 | opengameart.org/content/80-cc0-rpg-sfx |
-| `coins`, `book`, `page`, `door*`, `cloth`, `belt`, `latch`, `click`, `draw`, `chop` | 50 RPG Sound Effects | Kenney | CC0 | kenney.nl |
+| `coins`, `book`, `page`, `door*`, `cloth`, `belt`, `latch`, `click`, `draw`, `chop` | 50 RPG Sound Effects | Kenney | CC0 | opengameart.org/content/50-rpg-sound-effects |
 | `chest` | Open Chest SFX | Oiboo | CC0 | opengameart.org/content/open-chest-sfx |
 | `anvil` | Hammer on Anvil | themightyglider | CC0 | opengameart.org/content/hammer-on-anvil |
 | `birds` | Ambient Bird Sounds | isaiah658 | CC0 | opengameart.org/content/ambient-bird-sounds |
@@ -72,3 +72,15 @@ Glocke, Horn, Herzschlag, Wolfsgeheul, Pauke, Grollen, Raunen, Wiehern, Streiche
 | Grenze Gotisch | SIL OFL 1.1 | `assets/fonts/OFL-Grenze-Gotisch.txt` |
 | three.js r188 | MIT | `vendor/three/LICENSE.txt` |
 | Basis Universal Transcoder (Binomial LLC), geändert: läuft ohne `new Function` | Apache 2.0 | `vendor/basis/LICENSE-Apache-2.0.txt` |
+
+## Prüfung an der Originalquelle (24.12.2026)
+
+An der Originalquelle geprüft: ez-tree, three.js r188, Basis Universal, EB Garamond, Grenze Gotisch. Bei Poly Haven wurde die Lizenzseite im öffentlichen Quelltext der Website gelesen („Our assets are all licensed as CC0“), nicht auf polyhaven.com selbst.
+
+**Nicht an der Originalquelle geprüft**, weil die Seiten aus der Entwicklungsumgebung nicht erreichbar waren:
+
+- quaternius.com: alle neun Pakete. Belegt sind sie durch die Lizenzdateien der oben genannten Spiegel. Für Universal Base Characters, Modular Character Outfits, Modular Weapons Pack und Animated Animals gibt es nur einen einzigen Spiegel als Beleg.
+- opengameart.org: alle Musikstücke und Geräusche. Titel, Urheber und CC0 stimmen mit den Verzeichnissen der Spiegel github.com/zuujis-cc0/opengameart-* überein.
+- kenney.nl.
+
+In keiner lesbaren Quelle wich die Lizenz von den Angaben in dieser Datei ab.

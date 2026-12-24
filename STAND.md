@@ -8,7 +8,8 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 
 | Block | Beginn | Ende | Dauer |
 |---|---|---|---|
-| 1 | 2026-12-24 09:55 | läuft | |
+| 1 | 2026-12-24 09:55 | 10:14 | 0:19 |
+| 2 | 2026-12-24 14:08 | läuft | |
 
 ## Zeitplan (80 Stunden)
 
@@ -26,10 +27,20 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 ## Erledigt
 
 - Ausgangsstand unverändert gesichert (erster Commit nach „Initial commit“).
+- **A**: Web-App mit Offline-Betrieb (`sw.js`, `js/offline.js`, `dateien.json`), Aktualisierungshinweis, Spielstandcode auf der Startseite, Lizenzprüfung in LIZENZEN.md. Noch nicht auf einem echten iPad und nicht über GitHub Pages geprüft (Repository ist privat).
+- **B**: alle Rückmeldungen aus dem Spieltest.
+  - Leichen, Beute, Gräber: `js/spuren.js`, Zustand in `S.tote`.
+  - Ausdauer und Erschöpfung: `js/actors.js` (`kraft`, `matt`), Wege: `terrain.pfad`.
+  - Ruckeln: Ursachen waren das Übersetzen von Shadern beim ersten Auftritt, neue Bildpuffer beim Auflösungswechsel im Kampf und die Himmelsspiegelung alle 18 Sekunden. Abhilfe: Aufwärmen beim Laden (`Game.waerme`), träge Auflösungsregelung (`config.js`), feste Puffer (`sky.js`). Messung: `tests/ruckler.mjs`.
+  - Hund und Stute: `js/tiere.js`.
+  - Brandruinen und Wiederaufbau: `js/ruine.js`, Zustand in `S.brand`; jedes Haus aus `World.house` hat eine Kennung und kann abbrennen.
+  - Folgen (Orte, Preise, Gerede, Bemerkungen, Szenen): `js/folgen.js`.
+  - Pfeile: `js/extra.js`, Zustand in `S.pfeile`.
 
 ## Offen
 
-- A bis F, siehe Zeitplan.
+- C bis F, siehe Zeitplan.
+- Choral: Aufnahme mit gesicherter Lizenz fehlt noch; Wikimedia Commons ist aus der Entwicklungsumgebung nicht erreichbar.
 
 ## Entscheidungen
 

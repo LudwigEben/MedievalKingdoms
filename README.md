@@ -4,28 +4,32 @@
 
 Dazu kommen ein Vorspann in Spielgrafik, inszenierte Szenen an Wendepunkten, zufällige Begegnungen auf den Straßen und im Wald, ein tierischer Gefährte, Schatzkarten, ein Rätsel, ein Würfelspiel, ein Wettschießen, ein Pferderennen und eine Chronik mit 24 Taten. Wo und wann das alles geschieht, verrät erst der Testbericht.
 
-## Starten
+## Starten auf dem iPad
 
-Das Spiel braucht keinen Build und keine Internetverbindung, aber einen Webserver. Ein Doppelklick auf `index.html` genügt nicht, weil Browser Module und 3D-Dateien von `file://` blockieren.
+Voraussetzung ist, dass GitHub Pages für dieses Repository eingeschaltet ist (Settings → Pages → Deploy from a branch → `main`, Ordner `/ (root)`). Im kostenlosen Tarif geht das nur bei öffentlichen Repositorys.
 
-Mit Python:
+1. Die Pages-Adresse in Safari öffnen.
+2. Teilen → „Zum Home-Bildschirm“.
+3. Das Spiel über das neue Symbol starten und warten, bis „Offline bereit“ erscheint. Danach läuft es ohne Internet.
+
+Die App auf dem Home-Bildschirm hat einen eigenen Speicher. Ein Spielstand aus dem Browser kommt per Code hinüber: im alten Spiel Menü → Speichern → Code kopieren, in der App auf der Startseite „Spielstandcode einfügen“.
+
+Liegt eine neue Fassung bereit, meldet das Spiel sie auf der Startseite. Spielstände bleiben dabei erhalten.
+
+## Starten auf einem Rechner
+
+Das Spiel braucht keinen Build, aber einen Webserver:
 
 ```bash
-cd medieval-kingdoms && python3 -m http.server 8802
+node tools/serve.mjs . 8802
 ```
 
-Oder mit Node.js:
-
-```bash
-cd medieval-kingdoms && node tools/serve.mjs . 8802
-```
-
-Danach `http://localhost:8802` öffnen. Für ein iPad im selben WLAN eignet sich die Python-Variante: am iPad `http://<IP-Adresse des Rechners>:8802` aufrufen. Zum dauerhaften Hosten genügt jeder statische Webspace; der Ordner wird unverändert hochgeladen (`tools/` und `tests/` können entfallen).
+Danach `http://localhost:8802` öffnen. Vor jeder Veröffentlichung `node tools/fassung.mjs` ausführen; das Skript schreibt die Dateiliste für den Offline-Betrieb neu.
 
 ## Voraussetzungen
 
 - Browser mit WebGL 2 und Hardwarebeschleunigung, z. B. Safari ab iPadOS 15 oder ein aktueller Chrome, Edge oder Firefox. Fehlt WebGL 2, erscheint eine Fehlermeldung statt des Spiels.
-- Etwa 50 MB Download beim ersten Start.
+- Etwa 50 MB Download beim ersten Start, danach nur noch geänderte Dateien.
 
 ## Steuerung
 

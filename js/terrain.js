@@ -69,6 +69,8 @@ export class Terrain {
     const hf = new Uint16Array(S * S * 2), toH = THREE.DataUtils.toHalfFloat; for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const k = j * S + i; hf[k * 2] = toH(this.height((i + .5) / S * SIZE - HALF, (j + .5) / S * SIZE - HALF)); hf[k * 2 + 1] = toH(D[k]); }
     this.HT = new THREE.DataTexture(hf, S, S, THREE.RGFormat, THREE.HalfFloatType); this.HT.magFilter = this.HT.minFilter = THREE.LinearFilter; this.HT.needsUpdate = true;
   }
+  /** Befestigter oder ausgetretener Boden: Weg, Pflaster, Kies */
+  pfad(x, z) { const i = clamp(((x + HALF) / SIZE * S) | 0, 0, S - 1), j = clamp(((z + HALF) / SIZE * S) | 0, 0, S - 1), k = (j * S + i) * 4; return this.sA[k + 3] + this.sB[k + 1] > 120; }
   /** Oberflächentyp für Schritte und Karte */
   surface(x, z) { const i = clamp(((x + HALF) / SIZE * S) | 0, 0, S - 1), j = clamp(((z + HALF) / SIZE * S) | 0, 0, S - 1), k = (j * S + i) * 4; if (this.sB[k + 1] > 110 || this.sB[k] > 140) return 'stone'; return 'grass'; }
   clearGrass(x, z, r) { const c = SIZE / S; for (let j = Math.floor((z - r + HALF) / c); j <= (z + r + HALF) / c; j++) for (let i = Math.floor((x - r + HALF) / c); i <= (x + r + HALF) / c; i++) if (i >= 0 && j >= 0 && i < S && j < S && Math.hypot((i + .5) * c - HALF - x, (j + .5) * c - HALF - z) < r) { this.HT.image.data[(j * S + i) * 2 + 1] = 0; this.bau[j * S + i] = 1; } }
