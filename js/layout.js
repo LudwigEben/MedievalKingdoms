@@ -10,13 +10,16 @@ export const PLACES = {
   hof1: { n: 'Hof am Bach', x: -30, z: 138, r: 24, icon: 'hof' }, hof2: { n: 'Grubenhof', x: -150, z: 102, r: 26, icon: 'hof' }, hof3: { n: 'Obermüllerhof', x: 96, z: 156, r: 24, icon: 'hof' },
   wagen: { n: 'Überfallener Wagen', x: -168, z: 26, r: 10, icon: null },
   laurissa: { n: 'Kloster Laurissa', x: -298, z: -40, r: 62, icon: 'kloster' }, burcheldon: { n: 'Burg auf dem Burcheldon', x: 350, z: -24, r: 36, icon: 'burg' }, heppenheim: { n: 'Heppenheim', x: 246, z: 20, r: 24, icon: 'dorf' }, auenhof: { n: 'Auenhof', x: -304, z: 176, r: 26, icon: 'hof' },
-  schilf: { n: 'Schilflager', x: -322, z: -284, r: 18, icon: 'lager' }, eiche: { n: 'Räubereiche', x: -196, z: -200, r: 16, icon: 'lager' }, koehler: { n: 'Köhlerplatz', x: 318, z: -214, r: 14, icon: 'haus' }, zeidler: { n: 'Zeidlerhütte', x: 302, z: 188, r: 12, icon: 'haus' }, quelle: { n: 'Hirschquelle', x: 62, z: -310, r: 16, icon: 'ruine' }, wiese: { n: 'Weschnitzwiese', x: -90, z: 290, r: 60, icon: null }
+  schilf: { n: 'Schilflager', x: -322, z: -284, r: 18, icon: 'lager' }, eiche: { n: 'Räubereiche', x: -196, z: -200, r: 16, icon: 'lager' }, koehler: { n: 'Köhlerplatz', x: 318, z: -214, r: 14, icon: 'haus' }, zeidler: { n: 'Zeidlerhütte', x: 302, z: 188, r: 12, icon: 'haus' }, quelle: { n: 'Hirschquelle', x: 62, z: -310, r: 16, icon: 'ruine' }, wiese: { n: 'Weschnitzwiese', x: -90, z: 290, r: 60, icon: null },
+  heer: { n: 'Heerlager des Vogts', x: 62, z: 300, r: 28, icon: 'lager', wenn: G => G.gesch?.lager?.steht }
 };
 // Ebene Bauflächen: x, z, Radius, Höhe, weicher Rand
 export const PADS = [[-64, 48, 40, 2.1, 22], [100, 64, 50, 3.2, 16], [122, 62, 47, 3.2, 18], [82, 34, 32, 3.2, 14], [72, -122, 35, 17, 34], [-140, -130, 22, 5, 14], [172, -62, 22, 7, 16], [160, 164, 9, 9.5, 18], [-186, -46, 13, 6, 14], [-22, -168, 11, 3.4, 12], [-30, 138, 24, 2.2, 14], [-150, 102, 26, 3.4, 14], [96, 156, 24, 3.6, 14],
-  [-298, -40, 60, 5, 26], [350, -24, 32, 56, 70], [246, 20, 20, 7.4, 16], [-304, 176, 26, 2.6, 16], [-322, -284, 14, -.3, 9], [-196, -200, 14, 4.5, 10], [-167, -211, 5, 12.4, 9], [318, -214, 13, 22, 14], [302, 188, 10, 18, 14], [68, -306, 19, 3, 15], [-90, 290, 66, 2.2, 30], [-24, 90, 17, 3.5, 12], [-60, 96, 13, 2.4, 12], [3, 61, 6, 1.1, 8], [-108, 32, 12, 2.6, 14]];
+  [-298, -40, 60, 5, 26], [350, -24, 32, 56, 70], [246, 20, 20, 7.4, 16], [-304, 176, 26, 2.6, 16], [-322, -284, 14, -.3, 9], [-196, -200, 14, 4.5, 10], [-167, -211, 5, 12.4, 9], [318, -214, 13, 22, 14], [302, 188, 10, 18, 14], [68, -306, 19, 3, 15], [-90, 290, 66, 2.2, 30], [62, 300, 27, 3.6, 18], [-24, 90, 17, 3.5, 12], [-60, 96, 13, 2.4, 12], [3, 61, 6, 1.1, 8], [-108, 32, 12, 2.6, 14]];
 /** Tiefe Stellen im Wasser zum Tauchen: x, z, Radius, zusätzliche Tiefe */
 export const KOLKE = [[riverX(98), 98, 8, 2.9], [riverX(-52), -52, 7, 2.4], [riverX(214), 214, 8, 2.6], [-352, -260, 10, 2.6], [-372, -330, 10, 3], [330, 262, 8, 2.8], [76, -322, 5, 2.2]];
+/** Furten: Stellen, an denen man durch den Fluss waten kann: x, z, Radius */
+export const FURTEN = [[riverX(262), 262, 9]];
 /** Burg auf dem Burcheldon: Mitte der Anlage; Wall und Gräben formt terrain.js danach */
 export const BURG = { x: 350, z: -24, y: 56 };
 /** Stehende Gewässer: Mitte, Halbachsen */

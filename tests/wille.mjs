@@ -1,0 +1,20 @@
+// „Der letzte Wille“: node tests/wille.mjs [bei|jagd|flucht|ohne]
+import { spiel } from './hilfe.mjs';
+const M = process.argv[2] || 'bei', { ok, ev, step, bild, bis, film, wahl, knopf, q, fl, zu, ende, acht, warte } = await spiel(); await acht();
+await ev(M => { const G = __game.G; G.S.q.siegel = { st: 99, n: 0 }; G.E.sky.time = 9; if (M === 'ohne') G.S.fl.hartwigTot = 1; G.gesch.wille.beginn(); }, M);
+ok('Kapitelfilm', await film('kapitel') >= 6); await bis(() => __game.G.q('wille') > 0);
+if (M === 'ohne') { ok('Zettel', await q('wille') === 2); await zu(); }
+else { ok('Stufe 1', await q('wille') === 1); const r = await ev(() => B.talk('hartwig', ['könnt Ihr es', 'ausgetauscht', 'Was suche', 'Nicken'])); ok('Hartwig', !/FEHLT|KEIN/.test(r), r); ok('Stufe 2', await q('wille') === 2); }
+await ev(() => { const G = __game.G; G.S.verkl = 'kutte'; }); await knopf('Bis zur Nacht'); await bis(() => __game.G.E.sky.time > 20.3 || __game.G.E.sky.time < 5); await step(3); await bild('schreibstube'); ok('Runde', await ev(() => !!__game.G.gesch.wille.runde));
+for (const t of ['Odalrichs Pult', 'hintere Pult', 'Pult am Fenster']) { await knopf(t); await zu(); await step(1.4); } ok('Stufe 3', await q('wille') === 3, await ev(() => __game.G.S.q.wille)); await bild('runde');
+{ const r = await ev(() => { __game.G.E.sky.time = 10; __game.step(1); return B.talk('odalrich', ['Zwanzig', 'Reiten beigebracht', 'echte Blatt', 'sage es Hartwig']); }); ok('Odalrich', !/FEHLT|KEIN/.test(r), r); ok('Stufe 4', await q('wille') === 4); }
+await ev(() => { const s = __game.G.E.world.spots.kl_friedhof; B.warp(s.x, s.z); }); await knopf('Dämmerung'); ok('Am Grab', await bis(() => !!__game.G.gesch.wille.H)); await step(1); await bild('grab'); await knopf('ansprechen'); if (M === 'ohne') await wahl('Graben'); else await wahl('überhaupt', 'Graben'); for (let i = 0; i < 4; i++) { await step(1.2); await knopf('Graben'); if (i === 2) await bild('graben'); }
+ok('Fund', await film('fund') >= 6); await bild('wahl');
+if (M === 'jagd' || M === 'flucht') {
+  await wahl('Mörder nach'); const r = await ev(M => { const G = __game.G, w = G.gesch.wille, I = __game.I; let t = 0, m = 99; while (w.jag && t < 90) { const Z = w.go; if (!Z) break; if (M === 'jagd') { G.pl.cam.yaw = Math.atan2(Z.p.x - G.pl.p.x, Z.p.z - G.pl.p.z); I.k.KeyW = 1; I.k.ShiftLeft = 1; } m = Math.min(m, Z.p.distanceTo(G.pl.p)); __game.step(.15); t += .15; } I.k.KeyW = 0; I.k.ShiftLeft = 0; return [t, m, !!w.gf, G.S.fl.gozwin]; }, M); console.log('Jagd', r);
+  if (M === 'jagd') { ok('Gestellt', r[2], r); await bild('gozwin'); await ev(() => { const G = __game.G; for (let i = 0; i < 40 && document.querySelector('#dlg').hidden; i++) { G.S.hp = G.pl.maxHp; if (G.gesch.wille.gf.friedlich) __game.step(.4); else B.fight(3); } }); await bild('gestellt'); await wahl(process.argv[3] === 'tot' ? 'Zustoßen' : 'binden'); await step(2); await zu(); await step(4); } else ok('Entkommen', r[3] === 'entkommen', r);
+  await bis(() => !document.querySelector('#dlg').hidden, 60); await bild('heribert'); await wahl('Was noch', 'Holzlöffel');
+} else if (M === 'ohne') await wahl('bleiben', 'Ich schreibe'); else { await wahl('bleiben'); await bild('abschied'); await wahl('Hand nehmen', 'Zuhören', 'Bitte', 'Ich höre sie'); }
+ok('Glocke', await film('ende') >= 2); ok('Hartwig tot', await fl('hartwigTot') === 1); ok('Stufe 5', await bis(() => __game.G.q('wille') === 5)); await warte(900); await step(1); await bild('regen'); await knopf('Grab treten'); ok('Begräbnis', await film('beg') >= 4); await wahl(M === 'ohne' ? 'Schweigen' : M === 'jagd' ? 'etwas essen' : 'auf das Grab'); ok('Stufe 6', await bis(() => __game.G.q('wille') === 6)); await warte(900); await step(1);
+{ const r = await ev(() => B.talk('berthild', ['Hof mir', 'umbringen', 'Helden', 'Bündel'])); ok('Berthild', !/FEHLT|KEIN/.test(r), r); await zu(); ok('Fertig', await q('wille') === 99); ok('Bohne', await ev(() => !!__game.G.has('bohne'))); }
+console.log('Flags', JSON.stringify(await ev(() => { const F = __game.G.S.fl; return [F.gozwin, F.hartwigEnde, F.hartwigGrab, F.odalrich]; }))); await ende();

@@ -1,5 +1,5 @@
 // Ereignisse: Verknüpfung mit der Handlung, Auswahl der Begegnungen, Schätze, Rätsel und Gefährte
-import { Kraulen } from './tiere.js';
+import { Streife } from './acht.js'; import { Kraulen } from './tiere.js';
 import * as THREE from 'three';
 import { Brandnacht } from './nacht.js'; import { Burgfinale, Meuchler } from './finale.js';
 import { Reiterblick, Mitternacht, Hilferuf, Verfolgte, Wolfsnacht, Blitzschlag, Haendler, nachts, frei } from './begegnung.js';
@@ -61,6 +61,6 @@ export class Ereignisse {
   }
   waehl(nur) {
     const G = this.G, S = G.S, L = []; const n = S.fl.reiter || 0; if ((G.q('siegel') >= 4 || G.S.lvl > 2) && n < 3 && nachts(G.E.sky.time) && S.sec - (S.fl.reiterT ?? -999) > 140) { const o = Reiterblick.ort(G); if (o) L.push([8, 'reiter', () => new Reiterblick(G, o)]); }
-    for (const [w, k, C] of [[3, 'hilfe', Hilferuf], [3, 'jagd', Verfolgte], [6, 'rudel', Wolfsnacht], [5, 'blitz', Blitzschlag], [2, 'haendler', Haendler]]) { if (k !== 'blitz' && !S.eq.w && !S.eq.b && k !== 'haendler') continue; if (k === 'rudel' && S.fl.graumaehne) continue; if (this.letzte.includes(k) || !C.moeglich(G)) continue; L.push([w, k, () => new C(G)]); } if (nur) { const e = L.find(l => l[1] === nur); if (!e) return null; this.K.neu(e[2]()); return nur; } if (!L.length) return null; let s = R() * L.reduce((a, l) => a + l[0], 0); const e = L.find(l => (s -= l[0]) <= 0) || L[0]; this.letzte = [e[1], ...this.letzte].slice(0, 2); this.K.neu(e[2]()); return e[1];
+    for (const [w, k, C] of [[3, 'hilfe', Hilferuf], [3, 'jagd', Verfolgte], [6, 'rudel', Wolfsnacht], [5, 'blitz', Blitzschlag], [2, 'haendler', Haendler], [5, 'streife', Streife]]) { if (k !== 'blitz' && !S.eq.w && !S.eq.b && k !== 'haendler') continue; if (k === 'rudel' && S.fl.graumaehne) continue; if (this.letzte.includes(k) || !C.moeglich(G)) continue; L.push([w, k, () => new C(G)]); } if (nur) { const e = L.find(l => l[1] === nur); if (!e) return null; this.K.neu(e[2]()); return nur; } if (!L.length) return null; let s = R() * L.reduce((a, l) => a + l[0], 0); const e = L.find(l => (s -= l[0]) <= 0) || L[0]; this.letzte = [e[1], ...this.letzte].slice(0, 2); this.K.neu(e[2]()); return e[1];
   }
 }

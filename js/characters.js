@@ -8,6 +8,8 @@ const LOWER = new Set(['root', 'pelvis', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const lerpN = (a, b, t) => a + (b - a) * t;
 export const WEAPON = { schwert: ['estoc', .82], klinge: ['estoc', .92], kolben: ['mace', 1.15], dolch: ['dagger', 1.2], hammer: ['hammer', 1.35], axt: ['axe', 1.25], drachen: ['kite', .9], werkzeug: ['hammer', .8], bogen: ['Bow_Wooden', .29], jagdbogen: ['Bow_Wooden', .31], pfeil: ['Arrow', .285] };
+/** 1 = Klinge mit Scheide, 2 = im Gürtel */
+const GURT = { schwert: 1, klinge: 1, dolch: 1, kolben: 2, hammer: 2, axt: 2 };
 export class Cast {
   constructor(assets, U, world) {
     this.a = assets; this.U = U; this.w = world; this.schoen = U.schoen !== false; this.mt = {}; this.geo = new Map(); this.src = {}; this.clips = { m: {}, f: {} }; this.fm = { m: { e: 1.6985, m: 1.6236 }, f: { e: 1.656, m: 1.5832 } };
@@ -136,8 +138,17 @@ export class Figure {
   }
   /** Lidschlag und Sprechbewegung; talk = 0..1 */
   mimic(dt, talk) { if (!this.face || this.lod) return; const f = this.face.uFace.value; this.bt = (this.bt ?? Math.random() * 4) - dt; if (this.bt < -.17) this.bt = 1.6 + Math.random() * 4.2; f.x = this.bt < 0 ? Math.sin(-this.bt / .17 * Math.PI) : 0; this.mt = (this.mt || 0) + dt; const o = talk ? Math.max(0, Math.sin(this.mt * 11) * .55 + Math.sin(this.mt * 17.3) * .4 + .25) : 0; f.y += (o * talk - f.y) * Math.min(1, dt * 22); }
-  hold(slot, kind) { const o = this.held[slot]; if (o?.kind === kind) return; o?.m.removeFromParent(); delete this.held[slot]; if (!kind) return; const m = this.cast.weaponMesh(kind), M = slot === 'w' ? this.cast.grip(this.sex) : this.cast.shieldM(this.sex); M.decompose(m.position, m.quaternion, m.scale); this.bones[slot === 'w' ? 'hand_r' : 'lowerarm_l'].add(m); this.held[slot] = { kind, m }; }
-  sheath(v) { for (const k in this.held) this.held[k].m.visible = !v; }
+  hold(slot, kind) { const o = this.held[slot]; if (o?.kind === kind) return; o?.m.removeFromParent(); delete this.held[slot]; if (slot === 'w') { this.gurt?.removeFromParent(); this.gurt = null; this.steckt = 0; } if (!kind) return; const m = this.cast.weaponMesh(kind), M = slot === 'w' ? this.cast.grip(this.sex) : this.cast.shieldM(this.sex); M.decompose(m.position, m.quaternion, m.scale); this.bones[slot === 'w' ? 'hand_r' : 'lowerarm_l'].add(m); this.held[slot] = { kind, m }; }
+  /** Klinge in die Scheide an der linken Hüfte, Axt und Kolben in den Gürtel; zurück in die Hand mit v = false */
+  steck(v) {
+    const w = this.held.w; if (!w || !!this.steckt === !!v || !GURT[w.kind]) return false; const m = w.m;
+    if (!this.gurt) {
+      const R = this.cast.src[this.sex].rest, P = R.pelvis; if (!P) return false; const g = this.gurt = new THREE.Group(), kl = GURT[w.kind] === 1, o = V().setFromMatrixPosition(P), y = kl ? V(.1, -.86, -.5).normalize() : V(.05, .97, .2).normalize(), x = V(0, 0, 1).addScaledVector(y, -y.z).normalize(); o.add(kl ? V(.2, .1, .1) : V(.2, -.4, .03)); P.clone().invert().multiply(new THREE.Matrix4().makeBasis(x, y, V().crossVectors(x, y)).setPosition(o)).decompose(g.position, g.quaternion, g.scale); this.bones.pelvis.add(g);
+      if (kl) { const L = new THREE.Box3().setFromObject(this.cast.weaponMesh(w.kind)).max.y, G = this.cast.scheiden ??= {}, q = G[w.kind] ??= (() => { const l = L - .1, a = new THREE.CylinderGeometry(.033, .02, l, 10).rotateX(Math.PI).translate(0, l / 2 + .125, 0).scale(1, 1, .42), b = new THREE.CylinderGeometry(.037, .035, .05, 10).translate(0, .15, 0).scale(1, 1, .5), c = new THREE.CylinderGeometry(.013, .025, .07, 10).translate(0, L + .02, 0).scale(1, 1, .55); return [a, b, c]; })(); const le = this.cast.schL ??= new THREE.MeshStandardMaterial({ color: 0x3a2214, roughness: .62 }), me = this.cast.mat('stahl', '#8b8f94'); q.forEach((k, i) => { const n = new THREE.Mesh(k, i ? me : le); n.castShadow = true; g.add(n); }); }
+    }
+    this.steckt = v ? 1 : 0; if (v) { m.position.set(0, 0, 0); m.quaternion.identity(); m.scale.setScalar(1); this.gurt.add(m); } else { this.cast.grip(this.sex).decompose(m.position, m.quaternion, m.scale); this.bones.hand_r.add(m); } return true;
+  }
+  sheath(v) { if (this.gurt) this.gurt.visible = !v; for (const k in this.held) this.held[k].m.visible = !v; }
   /** Spieß aufrecht neben dem Körper führen; ruht er (Sitzen, Schlafen), ist er abgelegt */
   speerHalt(ruht, geht) { const w = this.held.w; if (w?.kind !== 'speer') return; w.m.visible = !ruht; if (ruht) return; if (w.m.parent !== this.g) { this.g.add(w.m); w.m.scale.setScalar(1); } w.m.position.set(-.36, 1.24 + (geht ? .1 : 0), .2); w.m.rotation.set(geht ? .1 : .02, 0, geht ? -.05 : .03); this.g.updateMatrixWorld(true); const g = this.g; this.ik('upperarm_r', 'lowerarm_r', 'hand_r', g.localToWorld(V(-.33, 1.2 + (geht ? .1 : 0), .13)), V(-1, -.6, -.7).applyQuaternion(g.quaternion)); }
   setLod(l) { if (l === this.lod) return; this.lod = l; for (const L of [0, 1]) for (const m of this.meshes[L]) m.visible = L === l; }

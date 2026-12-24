@@ -45,9 +45,13 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
   - Königsfurt: `js/orte/koenigsfurt.js`, `js/geschichten/stadt.js`, `gaeste.js`, `stadtgeschichten.js`. Prüfung: `tests/stadt.mjs`.
   - Lindenau: `js/orte/lindenau.js`, `js/geschichten/dorf.js`, `dorfgeschichten.js`, Hühner und Gänse in `js/federvieh.js`, Tauchen in `js/schwimmen.js`. Prüfung: `tests/dorf.mjs`.
 
+- **E, Rest**: Räuberlager im Ried, Köhlerplatz, Zeidlerhütte, Auenhof (`js/orte/wildnis.js`), Netz aus Nachfrage, Gerüchten und Wachszug.
+- **F.1 bis F.3**: Heldenwahl (`js/auswahl.js`), Prolog (`js/geschichten/knappe.js`), Seitenbalken (`js/seite.js`), Ächtung mit Fahndung, Verkleidung, Asyl, Fürsprechern und Streifen (`js/acht.js`), Anpassung der Falkenstein-Handlung (`js/geschichten/aechtung.js`), „Der letzte Wille“ (`js/geschichten/wille.js`). Alte Spielstände holen den Prolog als Rückblende nach.
+- **F.6, Grundlage**: `festAlt` in `js/game.js` nimmt einen ruhigen Augenblick 22 bis 130 Sekunden vor der Gefahr als Festpunkt.
+
 ## Offen
 
-- E: Burcheldon, Räuberlager, Gerüchte und Handelszüge. Danach F.
+- F.4 (zwei Lager, Schlacht, zwei Enden), F.5 (Gewaltfolgen), F.6 (geskriptete Festpunkte), F.7.
 
 ## Entscheidungen
 
