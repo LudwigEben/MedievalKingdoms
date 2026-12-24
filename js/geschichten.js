@@ -1,8 +1,8 @@
 // Geschichten: Verzeichnis und Ablauf. Jede Geschichte leitet ihren Aufbau allein aus der Aufgabenstufe ab, damit jeder Spielstand sie fortsetzen kann.
 import { QUESTS, PEOPLE, SIGNS } from './story.js'; import { ITEMS, FOES, GROUPS, SHOPS, CHESTS } from './data.js'; 
 import { NEUES, GEREDE, SZENEN, PREISE, ORTE } from './folgen.js';
-import * as eiche from './geschichten/eiche.js'; import * as hirsch from './geschichten/hirsch.js'; import * as gewicht from './geschichten/gewicht.js'; import * as braut from './geschichten/braut.js';
-const MODULE = [eiche, hirsch, gewicht, braut];
+import * as eiche from './geschichten/eiche.js'; import * as hirsch from './geschichten/hirsch.js'; import * as gewicht from './geschichten/gewicht.js'; import * as braut from './geschichten/braut.js'; import * as fehde from './geschichten/fehde.js';
+const MODULE = [eiche, hirsch, gewicht, braut, fehde];
 for (const m of MODULE) { Object.assign(QUESTS, m.q || {}); Object.assign(PEOPLE, m.leute || {}); Object.assign(ITEMS, m.dinge || {}); Object.assign(FOES, m.gegner || {}); Object.assign(SHOPS, m.laeden || {}); Object.assign(SIGNS, m.schilder || {}); Object.assign(CHESTS, m.truhen || {}); GROUPS.push(...(m.gruppen || [])); m.einbau?.(PEOPLE, QUESTS); const f = m.folgen || {}; NEUES.push(...(f.neues || [])); GEREDE.push(...(f.gerede || [])); SZENEN.push(...(f.szenen || [])); ORTE.push(...(f.orte || [])); for (const k in f.preise || {}) { const alt = PREISE[k], neu = f.preise[k]; PREISE[k] = G => (alt?.(G) ?? 1) * neu(G); } }
 /** Bauten der Geschichten; läuft beim Aufbau der Welt */
 export const bauten = W => { for (const m of MODULE) m.bau?.(W); };
