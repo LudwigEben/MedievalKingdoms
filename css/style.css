@@ -25,7 +25,7 @@ button.on,button[aria-pressed=true],button[aria-selected=true]{background:#4b382
 #bars .hp{height:15px}.hp i{background:linear-gradient(#e2553c,#a62a19)}#bars .hp b{position:absolute;inset:0;font:600 12px/13px "EB Garamond",serif;text-align:center;text-shadow:0 1px 2px #000}
 #bars .st{margin-top:4px;width:86%}.st i{background:linear-gradient(#b5cf72,#738f38)}.st.low{animation:low .3s 2}@keyframes low{50%{border-color:var(--zinn);background:#7c2114}}
 #lvl,#buffs{font-size:15px;text-shadow:0 1px 3px #000,0 0 6px #0008;margin-top:3px}#buffs{color:var(--gold)}
-#track{position:absolute;left:calc(18px + var(--l));top:calc(84px + var(--t));width:min(270px,30vw);font-size:16px;line-height:1.25;text-shadow:0 1px 2px #000,0 0 7px #000a}
+#track{position:absolute;left:calc(18px + var(--l));top:calc(110px + var(--t));width:min(270px,30vw);font-size:16px;line-height:1.25;text-shadow:0 1px 2px #000,0 0 7px #000a}
 #track b{color:var(--gold);font-weight:600;display:block}
 #comp{position:absolute;left:50%;top:calc(10px + var(--t));transform:translateX(-50%);width:min(400px,34vw)}#comp canvas{width:100%;display:block}
 #top{position:absolute;right:calc(14px + var(--r));top:calc(12px + var(--t));display:flex;gap:6px}
@@ -114,3 +114,13 @@ body.kino #hud,body.kino #touch,body.kino #stick,body.kino #float,body.kino #not
 #wasser{position:fixed;inset:0;pointer-events:none;display:none;opacity:0;background:radial-gradient(ellipse at 50% 12%,rgba(120,190,160,.20),rgba(14,62,56,.42) 55%,rgba(2,18,18,.78));mix-blend-mode:normal}
 #wasser::after{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(104deg,rgba(190,240,210,0) 0 60px,rgba(190,240,210,.07) 90px,rgba(190,240,210,0) 130px);animation:wasser 7s ease-in-out infinite alternate}
 @keyframes wasser{from{transform:translateX(-5%) skewX(-4deg)}to{transform:translateX(5%) skewX(5deg)}}
+
+#seite{display:flex;align-items:center;gap:6px;margin:4px 0 2px;color:#d8cfb8;opacity:.86;text-shadow:0 1px 3px #000}
+#seite[hidden]{display:none}
+#seite svg{width:15px;height:15px;flex:none;filter:drop-shadow(0 1px 2px #000)}
+#seite>div{position:relative;width:128px;height:6px;border-radius:3px;background:#0009;box-shadow:0 0 0 1px #d8cfb84d}
+#seite>div::after{content:"";position:absolute;left:50%;top:-2px;width:1px;height:10px;background:#d8cfb8}
+#seite i{position:absolute;top:0;bottom:0;border-radius:3px;transition:left .8s,width .8s}#seite i.r{background:linear-gradient(90deg,#b5472a,#7a3a24)}#seite i.o{background:linear-gradient(90deg,#4a6488,#7fa3cf)}
+#seite b{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#f0e6cc;box-shadow:0 0 0 1.5px #1a140c,0 1px 4px #000;transition:left .8s}
+#seite em{font-style:normal;font-size:12px;color:#e0946c}
+#seite.neu{animation:seite 1.8s}@keyframes seite{25%{opacity:1;transform:scale(1.09);transform-origin:0 50%;filter:brightness(1.35)}}
