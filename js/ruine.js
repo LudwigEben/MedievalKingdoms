@@ -34,7 +34,7 @@ export class Ruinen {
     for (let i = 0; i < 26 + w * d * .5; i++) { const t = .16 + R() * .22; B.add(boxG(.3 + R() * .5, .05, .25 + R() * .35, .8, false), 'v_tiles', F.m((R() - .5) * (w + .6), .15 + R() * .55, (R() - .5) * (d + .6), R() * 6, 1, (R() - .5) * 1.3, (R() - .5) * 1.3), { set, tint: [t * 1.25, t, t] }); }
     for (let i = 0; i < (ein ? 6 : 4); i++) { const s = i % 2 ? 1 : -1, z = -d / 2 + .8 + (d - 1.6) * R(), l = Math.hypot(w * .55, 2.9); B.add(boxG(.17, l, .17, .6, false), 'beam', F.m(-s * w * .12, .3, z, 0, 1, (R() - .5) * .2, -s * (.92 + R() * .2)), { set, tint: KOHLE }); }
     if (ein) for (let i = 0; i < 3; i++) B.add(boxG(.2, w + .3, .2, .6, false), 'beam', F.m(w / 2 + .1, 3, -d / 2 + 1 + i * (d - 2) / 2, 0, 1, 0, PI / 2 + (R() - .5) * .1), { set, tint: KOHLE });
-    W.solid(F, 0, -d * .12, w * .2, d * .22, -1, .75); if (h.kamin) { B.add(wallG([[-.55, 0], [.55, 0], [.5, 2.1], [.42, h.H * .72], [.2, h.H * .8], [-.05, h.H * .74], [-.35, h.H * .82], [-.5, 2.1]], [{ x: 0, y: .3, w: .6, h: .5, arch: true }], .8), 'stone', F.m(w * .24, 0, -d * .22, .1), { set, tint: russ(4.5) }); W.solid(F, w * .24, -d * .22, .55, .42, -1, 4); }
+    W.solid(F, 0, -d * .12, w * .2, d * .22, -1, .75); if (h.kamin) { B.add(boxG(1.5, .55, 1, .5), 'stone', F.m(w * .24, 0, -d * .22, .1), { set, tint: russ(1.2) }); W.solid(F, w * .24, -d * .22, .8, .55, -1, .6); }
   }
   /** Neues Fachwerk auf den alten Grundmauern */
   geruest(h, set, B, R) {

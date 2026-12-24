@@ -53,7 +53,7 @@ export class Koennen {
   frage(p) { const L = LEHRER[p.id]; if (!L || !L.k.some(k => this.G.S.kn[k].l < 2)) return null; return { l: L.frage, lehre: 1 }; }
   lehre(p, zurueck) {
     const G = this.G, L = LEHRER[p.id], q = this.stunde(p); if (!q) { const k = L.k.find(k => G.S.kn[k].l < 2), z = SCHWELLE[G.S.kn[k].l]; return G.ui.dialog(p, `„Übt erst allein weiter. Wenn Ihr die Grundlagen sicher habt, kommt wieder.“ (${L.k.filter(k => G.S.kn[k].l < 2).map(k => `${KOENNEN[k].n} ${G.S.kn[k].r} von ${SCHWELLE[G.S.kn[k].l]}`).join(', ')})`, [{ l: 'Das werde ich.' }], () => zurueck()); }
-    const satz = (L.k.indexOf(q.k) ? L.satz2 : L.satz)[q.i]; G.ui.dialog(p, `„${KOENNEN[q.k].n}? Ihr seid so weit. Zwei Stunden, ${q.preis} ${G.muenze || 'Gulden'}. Danach geht es wieder voran.“`, [{ l: `Einverstanden. (${q.preis} ${G.muenze || 'Gulden'})`, ja: 1 }, { l: 'Ein andermal.' }], o => {
+    const satz = (L.k.indexOf(q.k) ? L.satz2 : L.satz)[q.i]; G.ui.dialog(p, `„${KOENNEN[q.k].n}? Ihr seid so weit. Zwei Stunden, ${q.preis} ${G.muenze || 'Pfennige'}. Danach geht es wieder voran.“`, [{ l: `Einverstanden. (${q.preis} ${G.muenze || 'Pfennige'})`, ja: 1 }, { l: 'Ein andermal.' }], o => {
       if (!o.ja) return zurueck(); if (G.S.gold < q.preis) return G.ui.dialog(p, '„Dafür reicht Euer Beutel nicht. Ich laufe Euch nicht weg.“', [{ l: 'Ich komme wieder.' }], () => zurueck()); G.gold(-q.preis); G.ui.fade(1).then(() => { G.E.sky.time = (G.E.sky.time + 2) % 24; G.S.kn[q.k].l++; G.S.kn[q.k].x = 0; return G.ui.fade(0); }).then(() => { G.A.play('sieg', { v: .3 }); G.ui.dialog(p, satz, [{ l: 'Ich danke Euch.' }], () => { G.ui.banner(KOENNEN[q.k].n, KOENNEN[q.k].kniff[q.i], 1); G.saveT = 1e3; zurueck(); }); });
     });
   }

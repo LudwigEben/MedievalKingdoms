@@ -37,9 +37,12 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
   - Folgen (Orte, Preise, Gerede, Bemerkungen, Szenen): `js/folgen.js`.
   - Pfeile: `js/extra.js`, Zustand in `S.pfeile`.
 
+- **C**: Können durch Üben (`js/koennen.js`), Schwimmen, Schleichen, fünf neue Geschichten (`js/geschichten/`, Drehbuch in `drehbuch/01-neue-auftraege.md`), Feuer (`js/brand.js`), begehbare Häuser (`js/wohnen.js`: Einrichtung beim Näherkommen, Türen, Läden, Truhen, Dinge, Sitzen, Schlafen, Bewohner, Diebstahl in `S.dieb`).
+- **D**: Rahmen 1184. Pfennige statt Gulden, Helm mit Gesichtsblech statt Topfhelm, Langaxt statt Kriegshammer, Ritterschwert statt Langschwert, Leder statt Schulterplatten, Kräutertränke, Rauchhauben statt Schornsteinen, Pergament statt Fensterglas in Häusern, Heuschober statt Rundballen, Rocken statt Spinnrad. Belege: `drehbuch/historie.md`.
+
 ## Offen
 
-- C bis F, siehe Zeitplan.
+- E und F, siehe Zeitplan.
 - Choral: Aufnahme mit gesicherter Lizenz fehlt noch; Wikimedia Commons ist aus der Entwicklungsumgebung nicht erreichbar.
 
 ## Entscheidungen
@@ -51,6 +54,10 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 
 - Weißer Waffenrock mit schwarzem Kreuz und weißem Mantel (Auftrag D).
 - Abstände zwischen den Orten sind stark verdichtet.
+- Lindenau, Königsfurt, Falkenstein und St. Wendelin sind erfunden. Eine ummauerte Stadt dieser Größe ist hier für 1184 nicht belegt.
+- Fachwerk mit Schmuckformen, Ziegeldächer in Dorf und Stadt sowie Himmelbetten wirken jünger als 1184.
+- Eisenhut: als Grenzfall beibehalten, für 1184 nicht belegt.
+- Die Klosterruine St. Wendelin und ihre Gruft gehören zur vorhandenen Geschichte, nicht zu Lorsch.
 
 ## Prüfen
 

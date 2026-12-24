@@ -10,6 +10,7 @@ export class Materials {
   _make(k) {
     const T = (n, o) => this.a.tex(n, o), wetTop = s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{float up=max((vec4(normal,0.)*viewMatrix).y,0.);roughnessFactor=mix(roughnessFactor,.28,uWet*up*.7);diffuseColor.rgb*=1.-.28*uWet*(.4+up*.6);}'); };
     if (k === 'vc') return this.std({ roughness: .75 });
+    if (k === 'pergament') return this.std({ color: 0x9c8350, roughness: .62, metalness: 0 }, s => { s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=vec3(1.,.5,.17)*vColor.r*uNight*1.7;'); });
     if (k === 'glass') return this.std({ color: 0x1a2026, roughness: .16, metalness: .1 }, s => { s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=vec3(1.,.5,.17)*vColor.r*uNight*2.1;'); });
     if (k === 'cloth') return this.std({ roughness: .95, side: THREE.DoubleSide }, s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uTime,uWind;').replace('#include <begin_vertex>', 'vec3 transformed=position;{float k=color.a;transformed.xz+=vec2(sin(uTime*2.1+position.y*2.+position.x*1.3),cos(uTime*1.7+position.y*1.6+position.z))*.05*uWind*(1.-k)*2.;}'); });
     if (k === 'flame') return new THREE.MeshBasicMaterial({ color: 0xffaa44 });
