@@ -1,0 +1,10 @@
+// Vorzeichen der Schlacht: node tests/vorzeichen.mjs
+import { spiel } from './hilfe.mjs';
+const { ok, ev, step, bild, ende, acht } = await spiel(); await acht();
+const da = (w, x, z, ry, h = 12) => ev(([w, x, z, ry, h]) => { const G = __game.G; G.S.q.wille = w === null ? undefined : { st: w, n: 0 }; if (w === null) delete G.S.q.wille; G.regie.uhr(h, 'klar'); G.S.verkl = 'pilger'; G.acht.ruhe = 999; G.pl.place(x, z, ry); G.pl.cam.yaw = ry; for (let i = 0; i < 6; i++) __game.step(.6); return Object.keys(G.folgen.B); }, [w, x, z, ry, h]);
+console.log(await da(null, -55, 45, 0)); ok('Stufe 1 ohne Werber', !(await da(null, -55, 45, 0)).includes('vz_werber')); ok('Gerüchte Stufe 1', await ev(() => __game.G.folgen.gerede.some(q => q[0] === 'dorf' && /Pferde zählen/.test(q[2][0]) && q[1](__game.G))));
+ok('Werber', (await da(1, -57.5, 46.4, 0)).includes('vz_werber')); await bild('werber'); ok('Spieße', (await da(1, -78.6, 51.5, -.1)).includes('vz_spiesse')); await bild('spiesse');
+ok('Wagen und Abschied', await (async () => { const r = await da(4, -45, 88.4, .1); return r.includes('vz_wagen') && r.includes('vz_abschied'); })()); await bild('abschied'); await ev(() => { const G = __game.G, L = G.folgen.B.vz_wagen.L.map(l => l[0]), H = L[0]; G.pl.place(H.p.x + 5, H.p.z - 6, -.7); G.pl.cam.yaw = -.7; __game.step(1); }); await bild('wagen');
+for (const id of ['konrad', 'adelheid', 'albrecht', 'gebhard', 'marten', 'ida', 'giselher', 'sigehard']) ok('Neues bei ' + id, await ev(id => { const G = __game.G; G.S.q.wille = { st: id === 'sigehard' ? 99 : 4, n: 0 }; return G.folgen.neues.some(n => n.wer === id && n.id.startsWith('vz_') && n.wenn(G)) && !!G[id]; }, id));
+await ev(() => { const G = __game.G; G.S.fl.schlachtsieg = 'ordnung'; }); await da(99, -45, 88.4, .1); await bild('mutter'); await ev(() => { __game.G.S.fl.vz_stumpf = 1; __game.G.pl.place(-200, 0, 0); __game.step(3); }); ok('Matthes lebt', (await da(99, -45, 88.4, .1)).includes('vz_matthes')); await bild('matthes'); ok('Vorzeichen vorbei', !(await da(4, -55, 45, 0)).includes('vz_werber'));
+await ende();
