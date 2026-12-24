@@ -67,7 +67,7 @@ export class Wagen {
   setze() { const q = this.ross, L = this.len * .5 + 1.5, dx = q.p.x - this.p.x, dz = q.p.z - this.p.z, d = Math.hypot(dx, dz) || 1; if (d > L || d < L * .6) { this.p.x = q.p.x - (d < .3 ? Math.sin(q.ry) : dx / d) * L; this.p.z = q.p.z - (d < .3 ? Math.cos(q.ry) : dz / d) * L; } this.ry = Math.atan2(q.p.x - this.p.x, q.p.z - this.p.z); const T = this.G.E.phys, s = Math.sin(this.ry), c = Math.cos(this.ry), y = T.ground(this.p.x, this.p.z, q.p.y + 1), yv = T.ground(this.p.x + s, this.p.z + c, q.p.y + 1), yh = T.ground(this.p.x - s, this.p.z - c, q.p.y + 1); this.p.y = damp(this.p.y || y, y, 12, .033); this.g.position.copy(this.p); this.g.rotation.set(-Math.atan2(yv - yh, 2), this.ry, 0, 'YXZ'); }
   update(dt) { const q = this.ross, W = this.weg[this.i]; if (!this.halt && W) { if (dist2(q.p.x, q.p.z, W[0], W[1]) < 1.6) { this.i++; if (this.i >= this.weg.length) { this.halt = true; q.steh('idle'); this.da?.(); } } else q.geh(W[0], W[1], this.tempo); } else if (q.ziel && this.halt) q.steh('idle'); this.setze(); if (q.v0 > .4 && (this.kt = (this.kt || 0) - dt) < 0) { this.kt = .55; this.G.A.play('latch', { v: .12, rate: .7 + R() * .2, x: this.p.x, z: this.p.z }); } }
   /** Sitzplatz auf dem Bock */
-  sitz(s) { const a = this.ry; s.p.set(this.p.x + Math.sin(a) * this.len * .3, this.p.y + .62, this.p.z + Math.cos(a) * this.len * .3); s.ry = a; s.sync(); }
+  sitz(s) { const a = this.ry; s.p.set(this.p.x + Math.sin(a) * this.len * .14, this.p.y + .62, this.p.z + Math.cos(a) * this.len * .14); s.ry = a; s.sync(); }
 }
 // ---------- Verfolgung zu Pferd
 /** Flüchtender Reiter entlang einer Bahn; nah(k) meldet Annäherung 0–1, gefasst(), entkommen() */

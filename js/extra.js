@@ -44,7 +44,7 @@ export class Ross extends Actor {
   get eigen() { return !!this.G.S.fl.ross; }
   /** Zustand nach dem Laden eines Spielstands */
   setze() { const S = this.G.S, q = this.G.q('pferd'), a = S.ross; this.kommt = 0; if (this.eigen && a) this.place(a[0], a[1], a[2] || 0); else if (q === 99 && !this.eigen) this.place(77, 79, 2); else if (q === 2 && a) this.place(a[0], a[1], a[2] || 0); else this.place(52, 108, 1); this.home.copy(this.p); this.v0 = 0; }
-  get reitbar() { return this.eigen || this.G.q('pferd') === 2; }
+  get reitbar() { return this.eigen || this.G.q('pferd') === 2 || !!this.G.leihRoss; }
   update(dt, d) {
     const G = this.G; this.sg.visible = this.reitbar || G.q('pferd') >= 3; if (G.pl.mount === this) return; this.zusatz?.zurueck(); if (this.ruhig > 0) { this.ruhig -= dt; this.v0 = 0; this.walk(0, 0, dt); this.gang(0); this.f.g.visible = true; this.f.an.update(dt); this.nachher?.(dt); this.sync(); this.sattelSitz(); return; } if (d > G.E.p.npcMax && !this.kommt) { this.f.g.visible = false; return; } this.t += dt; let v = 0, dir = this.ry; const pl = G.pl.p;
     if (this.kommt) { const q = dist2(this.p.x, this.p.z, pl.x, pl.z); if (q < 3 || (this.kommt -= dt) <= 0) { this.kommt = 0; this.home.copy(this.p); } else { v = q > 8 ? 8 : 3; dir = Math.atan2(pl.x - this.p.x, pl.z - this.p.z); if (this.fr % 5 === 0) this.av = G.E.phys.ray({ x: this.p.x, y: this.p.y + .8, z: this.p.z }, { x: Math.sin(dir), y: .05, z: Math.cos(dir) }, 3) < 2.7 ? (this.av || .9) : 0; dir += this.av || 0; } }
