@@ -66,6 +66,7 @@ export class Terrain {
       const vd = Math.hypot(x - P.dorf.x, z - P.dorf.z), sd = Math.hypot(x - P.stadt.x, z - P.stadt.z), bd = Math.hypot(x - P.burg.x, z - P.burg.z);
       cover(3, smooth(30, 8, vd + n * 14) * .75); for (const q of ['hof1', 'hof2', 'hof3']) cover(3, smooth(15, 5, Math.hypot(x - P[q].x, z - P[q].z) + n * 7) * .85);
       cover(1, smooth(24, 14, Math.hypot(x - P.kloster.x, z - P.kloster.z) + n * 6) * .8); cover(3, smooth(19, 9, Math.hypot(x - P.lager.x, z - P.lager.z) + n * 8) * .9); cover(2, smooth(12, 6, Math.hypot(x - P.kreis.x, z - P.kreis.z) + n * 5) * .5);
+      if (x > 44 && x < 160 && z > 0 && z < 124) cover(3, smooth(60, 47, Math.hypot((x - 101) * .97, z - 63) + n * 10) * .82);
       if (rd.d < 9) cover(3, smooth(rd.r.w + .9, rd.r.w - .7, rd.d + n * 1.5 + n2 * .35)); if (rd.r?.k === 'steinweg') cover(5, smooth(2.2, 1.2, rd.d + n * 1.4) * .7);
       cover(5, smooth(29, 22, sd + n * 9)); if (rd.r?.k === 'haupt' && sd < 50) cover(5, smooth(3.6, 2.4, rd.d + n));
       cover(5, smooth(33, 28, bd + n * 5) * .55 + smooth(12, 6, Math.hypot(x - P.burg.x, z - (P.burg.z + 14)) + n * 5) * .5);

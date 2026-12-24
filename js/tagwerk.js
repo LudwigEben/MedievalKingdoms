@@ -19,7 +19,7 @@ export class Tagwerk {
     if (p.route && G.talkTo !== p) this.lauf(p, dt);
   }
   ort(s, p) { const k = G => typeof s === 'string' ? G.E.world.spots[s] : { x: s[0], z: s[1], ry: s[2] || 0, y: s[3] ?? G.E.phys.ground(s[0], s[1], p.p.y + 1) }; const o = k(this.G); if (!o) throw new Error('Ort fehlt: ' + s); return o; }
-  haltung(p, an) { p.mode = an; p.seat = /sit/.test(an); p.schlaeft = an === 'schlaf'; if (p._f) p.pose(an); }
+  haltung(p, an) { p.drin = an === 'heim'; p.liegt = 0; if (p.drin) { p.mode = 'idle'; p.seat = false; p.schlaeft = false; if (p._f) p.pose('idle'); return; } p.mode = an; p.seat = /sit/.test(an); p.schlaeft = an === 'schlaf'; if (p._f) p.pose(an); }
   /** sofort an den Ort setzen */
   stelle(p, e) { const s = this.ort(e[1], p); if (p.schlaeft && p._f) p._f.an.stop(.05); p.route = null; p.p.set(s.x, s.y, s.z); p.ry = s.ry; p.home = { x: s.x, y: s.y, z: s.z, ry: s.ry }; if (p._f) p.sync(); this.haltung(p, e[2]); }
   schick(p, e) {

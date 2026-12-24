@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Geschichte } from '../geschichte.js'; import { Beschatten } from '../bausteine.js'; import { boxG, latheG } from '../build.js'; import { clamp } from '../util.js';
 export const id = 'gewicht';
-const V3 = THREE.Vector3, PI = Math.PI, W0 = [110, 69.5], LINDE = [70, 53.4], HOLZ = [96.5, 19.5];
+const V3 = THREE.Vector3, PI = Math.PI, W0 = [110, 69.5], LINDE = [70, 53.4], HOLZ = [95.4, 14.3];
 const ODO = { outfit: 'habit', robe: '#3a2a4a', belt: '#1a120c', gugel: '#241a30', hair: 'hairparted', hairC: '#7a6a5a', beard: 1, form: [.8, .5, -.4] }, HEHLER = { outfit: 'ranger', tex: 'c', hood: 1, cloak: '#16181c', hair: 'hairlong', hairC: '#1a1512' };
 const SCHOEFFEN = [{ n: 'Gerung der Gerber', kurz: 'Gerung', look: { outfit: 'peasant', tex: 'e', hair: 'hairbuzz', hairC: '#3a2a1c', beard: 1, cloak: '#3b2c1c' }, mag: 'zeuge' }, { n: 'Hadmar der Müller', kurz: 'Hadmar', look: { outfit: 'habit', robe: '#6d6650', belt: '#2a2014', hair: 'hairlong', hairC: '#b8b0a0', beard: 1 }, mag: 'ding' }, { n: 'Wichard der Alte', kurz: 'Wichard', look: { outfit: 'habit', robe: '#4a2c22', belt: '#1c1410', gugel: '#2c1a14', hair: 'hairlong', hairC: '#e0dcd2', beard: 1 }, mag: 'schwur' }];
 export const q = { gewicht: { n: 'Falsches Gewicht', st: {
@@ -45,7 +45,7 @@ export const bau = W => { const F = W.frame(W0[0], W0[1], -PI / 2), B = W.B; W.a
   W.spot('odo', F, .4, 1.5, 0); W.spots.markt_warte = { x: 93.6, z: 61.6, y: W.t.height(93.6, 61.6), ry: 2 }; W.spots.gerichtslinde = { x: LINDE[0], z: LINDE[1], y: W.t.height(...LINDE), ry: 0 }; W.spots.mechthild = { x: 87.4, z: 71.4, y: W.t.height(87.4, 71.4), ry: .6 }; W.spots.bettler = { x: 97.6, z: 42.2, y: W.t.height(97.6, 42.2), ry: .3 };
   W.spots.odolade = { x: W0[0] + 2.2, z: W0[1] - 1.6, y: W.t.height(W0[0] + 2.2, W0[1] - 1.6), ry: 0 }; const K = W.frame(W.spots.odolade.x, W.spots.odolade.z, .3); W.prop('Crate_Metal', K, 0, 0, 0, 0, { solid: true });
   const L = W.frame(LINDE[0], LINDE[1], -PI / 2); for (const [x, z, r] of [[-4.6, .6, 1.3], [4.6, .6, -1.3]]) W.prop('Bench', L, x, W.t.height(...L.p(x, z)) - L.y, z, r, { solid: true }); const H = W.frame(HOLZ[0], HOLZ[1], .1); for (let i = 0; i < 22; i++) B.add(latheG([[.11, 0], [.12, 1.1], [0, 1.1]], 7, .6), 'beam', H.m(-1.1 + (i % 8) * .26 + ((i / 8 | 0) % 2) * .13, .12 + (i / 8 | 0) * .23, -.5, i, 1, PI / 2, 0), { tint: [.6, .52, .44] }); W.solid(H, -.15, .05, 1.2, .55, -1, .85, 0, { cam: false }); };
-const WEG = [[100, 72, 2], [90, 74.4, 3, -2.2], [77.5, 69, 2.4, 1], [72.6, 59], [74.4, 50, 2.2, 1.8], [84, 45.4], [84.6, 31, 1.6, 0], [89.6, 18.4]];
+const WEG = [[100, 72, 2], [90, 74.4, 3, -2.2], [77.5, 69, 2.4, 1], [72.6, 59], [74.4, 50, 2.2, 1.8], [84, 45.4], [82, 29.4, 1.6, 0], [80.9, 19], [86.4, 17.4], [90.4, 13]];
 export class Ablauf extends Geschichte {
   // ---------- 1: Beschatten
   an1() { this.odoWeg = 0; this.lauf = null; const s = this.G.E.world.spots.markt_warte; this.ex(s.x, s.z, 'Auf den Abend warten', () => this.G.leise(() => { this.K.uhr(20.1, 'klar'); this.los(); }), { r: 3, wenn: () => !this.lauf }); }
@@ -57,8 +57,8 @@ export class Ablauf extends Geschichte {
     this.lauf = new Beschatten(this, s, WEG, { v: 1.45, da: () => this.treffen(), entdeckt: () => { G.ui.zeichen(s, '!'); G.ui.bark({ n: 'Odo' }, '„Sucht Ihr etwas? Ich nicht. Guten Abend.“'); s.geh(110, 60, 2.4); nochmal('Entdeckt', 'Odo geht geradewegs nach Hause. Heute wird das nichts mehr.'); }, verloren: () => nochmal('Verloren', 'Irgendwo zwischen den Häusern ist er verschwunden.') });
   }
   treffen() {
-    const G = this.G, s = this.s, h = this.stat(HEHLER, 95, 16.4, -1.2, { n: 'Fremder' }), o = (x, z, y) => this.K.o(x, z, y); s.geh(92.8, 17.2, 1.4, () => { s.ry = 1.7; }); G.musik = null;
-    this.K.szene([{ d: 4.6, auf: 1, v: [o(86, 23, 2.2), o(87.4, 21.6, 1.9)], a: [o(94, 17, 1.2)], fov: [48, 38], wer: 'Odo', t: 'Das leichte zurück, das schwere für morgen. Und sag ihm, ich brauche mehr Zeit.', licht: o(92.4, 19.6, 2.4), dabei: dt => s.f.mimic(dt, 1) }, { d: 4.8, v: [o(91.6, 19.4, 1.5), o(92, 19, 1.55)], a: [() => new V3(h.p.x, h.p.y + 1.6, h.p.z)], fov: [36, 30], wer: 'Der Fremde', t: 'Zeit ist auch ein Gewicht, Odo. Deins wird leichter. Das Tuch liegt im Holzstoß, wie immer. Und das Wachs vom Kloster holst du am Freitag.', licht: o(93, 19.4, 2.2), dabei: dt => h.f.mimic(dt, 1) }, { d: 3, v: [o(86, 24, 2.4)], a: [o(93, 18, 1)], fov: 46, los: s2 => { h.geh(120, 6, 1.7); s.geh(100, 40, 1.6); }, t: 'Kein Handschlag, kein Gruß.', zu: 1 }], () => { G.musik = undefined; G.setFlag('kenntVeltin', 1); G.xp(80); this.weiter(2); });
+    const G = this.G, s = this.s, h = this.stat(HEHLER, 94.2, 12.5, -1.2, { n: 'Fremder' }), o = (x, z, y) => this.K.o(x, z, y); s.geh(92, 12.9, 1.4, () => { s.ry = 1.7; }); G.musik = null;
+    this.K.szene([{ d: 4.6, auf: 1, v: [o(86.2, 17, 2.2), o(87.4, 15.8, 1.9)], a: [o(94, 13, 1.2)], fov: [48, 38], wer: 'Odo', t: 'Das leichte zurück, das schwere für morgen. Und sag ihm, ich brauche mehr Zeit.', licht: o(91.8, 14.6, 2.4), dabei: dt => s.f.mimic(dt, 1) }, { d: 4.8, v: [o(90.6, 14.5, 1.5), o(91, 14.1, 1.55)], a: [() => new V3(h.p.x, h.p.y + 1.6, h.p.z)], fov: [36, 30], wer: 'Der Fremde', t: 'Zeit ist auch ein Gewicht, Odo. Deins wird leichter. Das Tuch liegt im Holzstoß, wie immer. Und das Wachs vom Kloster holst du am Freitag.', licht: o(92.4, 14.6, 2.2), dabei: dt => h.f.mimic(dt, 1) }, { d: 3, v: [o(85.8, 17.8, 2.4)], a: [o(93, 13, 1)], fov: 46, los: s2 => { h.geh(110, 12.6, 1.7); s.geh(86.4, 17.4, 1.6); }, t: 'Kein Handschlag, kein Gruß.', zu: 1 }], () => { G.musik = undefined; G.setFlag('kenntVeltin', 1); G.xp(80); this.weiter(2); });
   }
   // ---------- 2: Beweise
   bleibt2 = 1;
