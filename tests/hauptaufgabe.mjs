@@ -1,0 +1,8 @@
+import {bot} from './bot.mjs';const {b,p,sh,ev,step}=await bot({touch:0});const L=async(f,a)=>console.log(await ev(f,a));
+await L(()=>'zu Fuß nach Lindenau: '+B.go(-72,55));await L(()=>B.talk('albrecht',['Geleitbrief','gehe der Sache','breche auf']));await L(()=>B.talk('konrad',['Woran','nehmen']));await L(()=>JSON.stringify(G=__game.G.S.eq));
+await L(()=>{B.warp(-93.4,53.2);__game.G.pl.ry=Math.PI;for(let i=0;i<9&&__game.G.q('siegel')===3;i++){B.press('angriff');__game.step(1)}return 'Puppen: '+B.s()});
+await L(()=>{B.warp(-150,33);return 'Wagen: '+B.go(-164,29,6)+' '+B.fight()+B.s()});await L(()=>B.act('quest','wagen')+B.s());await L(()=>{B.close();return B.s()});
+await L(()=>B.talk('albrecht',['Brief zeigen','Ich bringe']));await L(()=>B.talk('wolfram',['Brief übergeben','Dietmar beob','befragen']));await L(()=>B.talk('anselm',['Wo finde','hole den']));
+await L(()=>{const G=__game.G;G.S.sp&&0;B.warp(176,-40);return 'Kloster: '+B.go(173,-52,3)+B.fight()+B.s()});await L(()=>B.act('quest','codex')+B.fight()+B.s());await L(()=>B.talk('anselm',['Neun Tage','Dann hole']));
+await L(()=>{const G=__game.G;G.give('heil',4);G.give('kette');G.equip('kette');G.S.hp=G.pl.maxHp;B.warp(-133,-108);return 'Lager: '+B.go(-137,-122,2)+B.fight()+B.s()});await L(()=>{const G=__game.G;G.S.hp=G.pl.maxHp;return 'Kunz: '+B.go(-140,-136,2)+B.fight(150)+B.s()+JSON.stringify(G.foes.map(f=>[f.kind,f.state,f.hp|0]))});
+await L(()=>B.talk('wolfram',['Ring und Schuld','trete an']));await p.waitForTimeout(900);await L(()=>{__game.step(.5);return 'Duell: '+B.fight(150)+B.s()});await L(()=>B.talk('wolfram',['Ehre']));await L(()=>B.s()+JSON.stringify(__game.G.S.inv));await b.close();

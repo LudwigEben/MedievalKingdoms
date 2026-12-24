@@ -1,0 +1,18 @@
+// Fasst Bauteile (nur Geometrie, Materialnamen) in eine GLB zusammen: node kit.mjs out.glb dir ratio name...
+import {NodeIO,Document} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {MeshoptSimplifier} from 'meshoptimizer';await MeshoptSimplifier.ready;
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);const [,,out,listfile]=process.argv;const fs=await import('fs');const list=JSON.parse(fs.readFileSync(listfile));
+const D=new Document(),buf=D.createBuffer(),sc=D.createScene(),mats={};let tot=0;
+const mul=(m,x,y,z,w)=>[m[0]*x+m[4]*y+m[8]*z+m[12]*w,m[1]*x+m[5]*y+m[9]*z+m[13]*w,m[2]*x+m[6]*y+m[10]*z+m[14]*w];
+for(const it of list){const d=await io.read(it.file);const by={};
+ for(const n of d.getRoot().listNodes()){if(!n.getMesh())continue;if(it.nodes&&!it.nodes.some(q=>n.getName().includes(q)))continue;if(it.skip&&it.skip.some(q=>n.getName().includes(q)))continue;const w=n.getWorldMatrix();
+  for(const p of n.getMesh().listPrimitives()){const mn=it.mat||p.getMaterial()?.getName()||n.getName();const key=(it.col||(it.auto&&!p.getMaterial()?.getBaseColorTexture()))?'vc':mn;const g=by[key]??={pos:[],nor:[],uv:[],col:[],idx:[]};const P=p.getAttribute('POSITION'),Nn=p.getAttribute('NORMAL'),U=p.getAttribute('TEXCOORD_0'),b=g.pos.length/3,e=[];const cf=key==='vc'?(p.getMaterial()?.getBaseColorFactor()||[1,1,1]):[1,1,1];
+   for(let i=0;i<P.getCount();i++){P.getElement(i,e);const s=it.scale||1;const o=it.off||[0,0,0];g.pos.push(...mul(w,e[0],e[1],e[2],1).map((v,k)=>v*s+o[k]));if(Nn){Nn.getElement(i,e);let q=mul(w,e[0],e[1],e[2],0);const l=Math.hypot(...q)||1;g.nor.push(...q.map(v=>v/l))}else g.nor.push(0,1,0);if(U){U.getElement(i,e);g.uv.push(e[0],e[1])}else g.uv.push(0,0);g.col.push(cf[0],cf[1],cf[2])}
+   const I=p.getIndices();const n0=I?I.getCount():P.getCount();for(let i=0;i<n0;i++)g.idx.push(b+(I?I.getScalar(i):i))}}
+ const mesh=D.createMesh(it.name);
+ for(const [k,g] of Object.entries(by)){let idx=Uint32Array.from(g.idx);const pos=new Float32Array(g.pos);if(it.tris){const share=it.tris/Object.values(by).reduce((s,q)=>s+q.idx.length/3,0);if(share<1){const at=new Float32Array(pos.length/3*5);for(let i=0;i<pos.length/3;i++){at.set([g.nor[i*3],g.nor[i*3+1],g.nor[i*3+2],g.uv[i*2],g.uv[i*2+1]],i*5)}
+    [idx]=MeshoptSimplifier.simplifyWithAttributes(idx,pos,3,at,5,[.3,.3,.3,.8,.8],null,Math.floor(idx.length*share/3)*3,.2);if(idx.length>g.idx.length*share*1.6)[idx]=MeshoptSimplifier.simplifySloppy(Uint32Array.from(g.idx),pos,3,null,Math.floor(g.idx.length*share/3)*3,.2)}}
+   const m=new Map();const ni=Uint32Array.from(idx,i=>{if(!m.has(i))m.set(i,m.size);return m.get(i)});const N=m.size;const np=new Float32Array(N*3),nn=new Int8Array(N*4),nu=new Float32Array(N*2),nc=new Uint8Array(N*4).fill(255);for(const [a,b] of m){for(let j=0;j<3;j++){np[b*3+j]=pos[a*3+j];nn[b*4+j]=Math.round(g.nor[a*3+j]*127);nc[b*4+j]=Math.round(Math.pow(g.col[a*3+j],1)*255)}nu[b*2]=g.uv[a*2];nu[b*2+1]=g.uv[a*2+1]}
+   const n3=new Int8Array(N*3);for(let i=0;i<N;i++)for(let j=0;j<3;j++)n3[i*3+j]=nn[i*4+j];
+   const ac=(t,a,z)=>D.createAccessor().setType(t).setArray(a).setBuffer(buf).setNormalized(!!z);const pr=D.createPrimitive().setMaterial(mats[k]??=D.createMaterial(k)).setAttribute('POSITION',ac('VEC3',np)).setAttribute('NORMAL',ac('VEC3',n3,1)).setIndices(ac('SCALAR',N<65536?Uint16Array.from(ni):ni));if(!it.col||it.keepuv)pr.setAttribute('TEXCOORD_0',ac('VEC2',nu));if(it.col||k==='vc')pr.setAttribute('COLOR_0',ac('VEC4',nc,1));mesh.addPrimitive(pr);tot+=ni.length/3}
+ sc.addChild(D.createNode(it.name).setMesh(mesh))}
+await io.write(out,D);console.log(out.split('/').pop(),list.length,'parts',tot,'tris',Object.keys(mats).join(' '));

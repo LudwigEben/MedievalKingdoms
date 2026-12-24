@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Medieval Kingdoms 3D</title>
+<meta name="claude:search" content="Medieval Kingdoms 3D ist ein spielbares 3D-Mittelalter-Rollenspiel im Browser. Eine zusammenhängende Region mit Dorf, Marktstadt, Burg, Wald und Räuberlager, Echtzeitkampf mit Schwert und Bogen, Reitpferd, unterirdischer Gruft, Aufgaben, Handel, Handwerk und dauerhaften Spielständen. Bedienung per Touch, Tastatur und Maus oder Gamepad.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#14100c">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bild" aria-label="Spielwelt"></canvas>
+<div id="ui">
+  <div id="touch"></div>
+  <div id="stick"><i id="knob"></i></div>
+  <div id="hud" hidden>
+    <div id="bars"><div class="bar hp"><i></i><b></b></div><div class="bar st"><i></i></div><div id="lvl"></div><div id="buffs"></div></div>
+    <div id="track"></div>
+    <div id="comp"><canvas width="640" height="56"></canvas></div>
+    <div id="top"><button data-b="karte">Karte</button><button data-b="aufgaben">Aufgaben</button><button data-b="inventar">Inventar</button><button data-b="menue">Menü</button></div>
+    <div id="foe" hidden><span></span><div class="bar"><i></i></div></div>
+    <div id="lage" hidden><span></span><div class="bar"><i></i></div><small></small></div>
+    <div id="pads">
+      <button data-b="angriff" class="p1" aria-label="Angriff"><svg viewBox="0 0 24 24"><path d="M20 3l-9.5 9.5M20 3h-4l-7.6 7.6 3 3L20 7zM6 11l7 7M8.5 15.5L4 20"/></svg><small>Angriff</small></button>
+      <button data-b="block" class="p2" aria-label="Block"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.5v6c0 4.5-3 7.8-7 9.5-4-1.700-7-5-7-9.500v-6z"/></svg><small>Block</small></button>
+      <button data-b="ausweichen" class="p3" aria-label="Ausweichen"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6.200M7 13l-3-1-2 3"/></svg><small>Rolle</small></button>
+      <button data-b="sprung" class="p4" aria-label="Springen"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg><small>Sprung</small></button>
+      <button data-b="trank" class="p5" aria-label="Heiltrank"><svg viewBox="0 0 24 24"><path d="M10 3h4M10.500 3v5L6 16a3.400 3.400 0 0 0 3 5h6a3.400 3.400 0 0 0 3-5l-4.500-8V3M7.500 15h9"/></svg><small id="potn">0</small></button>
+      <button data-b="bogen" class="p6" aria-label="Bogen" hidden><svg viewBox="0 0 24 24"><path d="M6 3c9 2 13 6 15 15M6 3l15 15M4 20L15 9M4 20v-4M4 20h4M15 9l-1 4M15 9l-4 1"/></svg><small id="pfn">0</small></button>
+      <button data-b="pfeifen" class="p7" aria-label="Pferd rufen" hidden><svg viewBox="0 0 24 24"><path d="M5 21c0-7 1-12 6-15l-1-3 4 2c4 1 5 4 6 8l-3 2-4-2c-1 3 1 5 1 8"/></svg><small>Pferd</small></button>
+      <button data-b="aktion" class="act" hidden><span></span></button>
+    </div>
+    <div id="kreuz" hidden><i></i><i></i><i></i><i></i></div>
+    <div id="saved">Gespeichert</div>
+  </div>
+  <div id="float"></div><div id="notes" aria-live="polite"></div><div id="banner"></div><div id="bark"></div>
+  <div id="kinos"></div><div id="kino" hidden><i></i><i></i><p id="kinot"></p><button type="button">Überspringen</button></div>
+  <div id="dlg" hidden></div><div id="panel" hidden></div>
+  <div id="blood"></div><div id="fade"></div>
+  <div id="start">
+    <h1>Medieval Kingdoms</h1><p class="sub">Das Siegel von Falkenstein</p>
+    <div id="load"><div class="bar"><i></i></div><p>Gerät wird geprüft</p></div><div id="menu" hidden></div>
+  </div>
+  <div id="turn">Im Querformat spielt es sich besser.</div>
+</div>
+<noscript>Dieses Spiel benötigt JavaScript.</noscript>
+<script>window.addEventListener('error',function(e){if(!window.__ok){var p=document.querySelector('#load p');if(p)p.textContent='Das Spiel konnte nicht starten: '+(e.message||'Eine Datei fehlt.')+' Bitte laden Sie die Seite neu.'}},true)</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

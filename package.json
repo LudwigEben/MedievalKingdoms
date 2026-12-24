@@ -1,0 +1,20 @@
+{
+  "name": "medieval-kingdoms-3d",
+  "private": true,
+  "type": "module",
+  "description": "Werkzeuge zur Aufbereitung der Assets und lokaler Server. Das Spiel selbst braucht keinen Build.",
+  "scripts": {
+    "start": "node tools/serve.mjs . 8802"
+  },
+  "devDependencies": {
+    "@dgreenheck/ez-tree": "^1.1.0",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "ktx2-encoder": "^0.6.0",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0",
+    "playwright": "*"
+  }
+}

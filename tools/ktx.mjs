@@ -1,0 +1,8 @@
+// WebP-Texturen zusätzlich als KTX2 (Basis ETC1S, mit Mipmaps) ablegen: node ktx.mjs <texturordner> <teil> <teile>
+import { encodeToKTX2 } from 'ktx2-encoder'; import sharp from 'sharp'; import fs from 'fs'; import path from 'path';
+const [dir, k = 0, n = 1] = process.argv.slice(2), out = path.join(dir, 'gpu'); fs.mkdirSync(out, { recursive: true });
+const klein = /^(s_|w_|l_|b_|c_hair|c_eye|p_metal|p_cloth|v_vine|v_metal)|_a$/, L = fs.readdirSync(dir).filter(f => f.endsWith('.webp') && !/^(t_(?!rock(_n)?\.)|c_eye)/.test(f)).filter((f, i) => i % n == k); let a = 0, b = 0;
+for (const f of L) { const name = f.slice(0, -5), ziel = path.join(out, name + '.ktx2'); const nor = /_n$/.test(name), arm = /_a$/.test(name) && !/^c_/.test(name), src = fs.readFileSync(path.join(dir, f)), max = klein.test(name) && !/^c_(peasant|ranger)/.test(name) ? 512 : 1024;
+  const imageDecoder = async q => { let s = sharp(Buffer.from(q)); const m = await s.metadata(); const w = Math.min(max, m.width), h = Math.max(4, Math.round(m.height * w / m.width / 4) * 4); const r = await s.resize(w, h, { fit: 'fill' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true }); return { width: r.info.width, height: r.info.height, data: new Uint8Array(r.data) }; };
+  const d = await encodeToKTX2(new Uint8Array(src), { isUASTC: false, isYFlip: /^(b_|l_)/.test(name), qualityLevel: nor ? 255 : 210, compressionLevel: 2, isNormalMap: nor, isPerceptual: !nor && !arm, isSetKTX2SRGBTransferFunc: !nor && !arm, generateMipmap: true, imageDecoder }); fs.writeFileSync(ziel, d); a += src.length; b += d.length; }
+console.log(L.length, 'Texturen', (a / 1e6).toFixed(2), 'MB WebP ->', (b / 1e6).toFixed(2), 'MB KTX2');
