@@ -75,6 +75,6 @@ export class Folgen {
   }
   setz(sofort) { const G = this.G; for (const p of G.people) { const r = this.orte.find(o => o.wer === p.id && o.wenn(G)), k = r ? r.sp : 'heim'; if ((p.ort || 'heim') === k) continue; if (!sofort && G.talkTo === p) continue; const s = r ? G.E.world.spots[r.sp] : p.home0; if (!s) continue; p.home0 ??= { ...p.home }; if (!sofort && dist2(p.p.x, p.p.z, G.pl.p.x, G.pl.p.z) < 30) continue; p.ort = k; p.mode = r ? r.an : p.D.an; p.seat = /sit/.test(p.mode); p.place(s.x, s.z, s.ry, s.y); p.home = { ...s, x: p.p.x, z: p.p.z, y: p.p.y }; p.pose(p.mode); } }
   update(dt) {
-    if ((this.t -= dt) > 0) return; this.t = 1.2; const G = this.G, q = G.pl.p; if (G.regie.S) return; this.setz(false); const L = this.G.regie.A.some(a => a.lang || a.sperrt); for (const D of this.szenen) { const d = dist2(D.x, D.z, q.x, q.z), b = this.B[D.id], an = !L && d < D.r && q.y > -20 && D.wenn(G); if (an && !b) this.B[D.id] = new Buehne(G, D); else if (b && (!an && (d > D.r + 12 || !D.wenn(G) || L))) { b.weg(); delete this.B[D.id]; } }
+    if ((this.t -= dt) > 0) return; this.t = 1.2; const G = this.G, q = G.pl.p; if (G.regie.S) return; this.setz(false); const L = this.G.regie.A.some(a => a.lang || a.sperrt); for (const D of this.szenen) { const d = dist2(D.x, D.z, q.x, q.z), b = this.B[D.id], an = !L && d < D.r && q.y < -20 === !!D.unten && D.wenn(G); if (an && !b) this.B[D.id] = new Buehne(G, D); else if (b && (!an && (d > D.r + 12 || !D.wenn(G) || L))) { b.weg(); delete this.B[D.id]; } }
   }
 }
