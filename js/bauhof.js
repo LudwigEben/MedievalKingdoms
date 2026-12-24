@@ -53,7 +53,7 @@ export class Bau {
   licht(x, y, z, o = {}) { this.W.lamp(this.F, x, y, z, { flame: .05, int: 9, range: 8, ...o }); }
   kerze(x, y, z, o = {}) { this.add(latheG([[0, 0], [.028, 0], [.026, .2], [0, .2]], 8), 'vc', this.F.m(x, y, z), { tint: [.86, .8, .62], noShadow: true }); this.licht(x, y + .25, z, o); }
   /** Innenräume erst in der Nähe zeigen */
-  fertig(r = 42) { const g = new THREE.Group(); this.W.B.finish(g, this.set); this.W.group.add(g); (this.W.nahe ??= []).push({ g, x: this.F.x, z: this.F.z, r }); return g; }
+  fertig(r = 42) { const g = new THREE.Group(); this.W.B.finish(g, this.set); this.W.group.add(g); const m = new THREE.Box3().setFromObject(g), c = m.isEmpty() ? this.F : m.getCenter(new THREE.Vector3()); (this.W.nahe ??= []).push({ g, x: c.x, z: c.z, r }); return g; }
 }
 /** Lichtbahnen: ein Netz für alle Fenster, Richtung folgt der Sonne */
 export function strahlenNetz(L, U) {
