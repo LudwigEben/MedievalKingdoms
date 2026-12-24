@@ -11,6 +11,7 @@ export const PLACES = {
   wagen: { n: 'Überfallener Wagen', x: -168, z: 26, r: 10, icon: null },
   laurissa: { n: 'Kloster Laurissa', x: -298, z: -40, r: 62, icon: 'kloster' }, burcheldon: { n: 'Burg auf dem Burcheldon', x: 350, z: -24, r: 36, icon: 'burg' }, heppenheim: { n: 'Heppenheim', x: 246, z: 20, r: 24, icon: 'dorf' }, auenhof: { n: 'Auenhof', x: -304, z: 176, r: 26, icon: 'hof' },
   schilf: { n: 'Schilflager', x: -322, z: -284, r: 18, icon: 'lager' }, eiche: { n: 'Räubereiche', x: -196, z: -200, r: 16, icon: 'lager' }, koehler: { n: 'Köhlerplatz', x: 318, z: -214, r: 14, icon: 'haus' }, zeidler: { n: 'Zeidlerhütte', x: 302, z: 188, r: 12, icon: 'haus' }, quelle: { n: 'Hirschquelle', x: 62, z: -310, r: 16, icon: 'ruine' }, wiese: { n: 'Weschnitzwiese', x: -90, z: 290, r: 60, icon: null },
+  steinmeer: { n: 'Felsenmeer', x: 332, z: -318, r: 30, icon: 'ruine' },
   heer: { n: 'Heerlager des Vogts', x: 62, z: 300, r: 28, icon: 'lager', wenn: G => G.gesch?.lager?.steht }
 };
 // Ebene Bauflächen: x, z, Radius, Höhe, weicher Rand

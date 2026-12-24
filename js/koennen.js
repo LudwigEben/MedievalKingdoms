@@ -6,6 +6,7 @@ export const KOENNEN = {
   schwert: { n: 'Schwertkampf', d: 'Mehr Schaden, ruhigere und schnellere Hiebfolgen', lehrer: 'Hauptmann Reinmar auf Falkenstein', kniff: ['Festes Handgelenk: Müde Hiebe verlieren weniger Wucht.', 'Kurzer Bogen: Das Zeitfenster zum Parieren ist länger.'] },
   bogen: { n: 'Bogenschießen', d: 'Weniger Streuung, ruhigeres Zielen, weiterer Schuss', lehrer: 'Veit im Forsthaus', kniff: ['Ruhiger Atem: Die Hand zittert beim Zielen kaum noch.', 'Schneller Griff: Der Bogen ist rascher gespannt.'] },
   laufen: { n: 'Laufen', d: 'Mehr Ausdauer' },
+  klettern: { n: 'Klettern', d: 'Weniger Kraftverlust am Fels, schnellere Griffe' },
   schwimmen: { n: 'Schwimmen', d: 'Mehr Kraft im Wasser, schnellere Züge' },
   reiten: { n: 'Reiten', d: 'Schnelleres Pferd, engere Wendungen, weniger Ermüdung', lehrer: 'Stallmeister Burkhard auf Falkenstein', kniff: ['Leichter Sitz: Das Pferd ermüdet nur noch halb so schnell.', 'Schenkelhilfe: Alma wendet auch im Galopp eng.'] },
   heilkunde: { n: 'Heilkunde', d: 'Kräutertränke und Nahrung wirken stärker', lehrer: 'Walburga in Lindenau', kniff: ['Genaue Hand: Beim Pflücken findet Ihr öfter ein zweites Kraut.', 'Gute Verbände: Wunden schließen sich außerhalb des Kampfes doppelt so schnell.'] },
