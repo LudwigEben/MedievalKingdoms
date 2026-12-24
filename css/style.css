@@ -39,7 +39,9 @@ button.on,button[aria-pressed=true],button[aria-selected=true]{background:#4b382
 #pads small{font-size:12px;line-height:1;margin-top:1px}
 #pads .p1{width:96px;height:96px;right:0;bottom:0;background:#7c2114b8;border-color:#e79a84aa}#pads .p1 svg{width:40px;height:40px}
 #pads .p2{right:108px;bottom:2px;width:74px;height:74px}#pads .p3{right:94px;bottom:86px}#pads .p4{right:14px;bottom:108px}#pads .p5{right:194px;bottom:4px;width:58px;height:58px}
-#pads .p6{right:170px;bottom:70px;width:62px;height:62px}#pads .p7{right:238px;bottom:52px;width:56px;height:56px}#pads button[hidden]{display:none}
+#pads .p6{right:170px;bottom:70px;width:62px;height:62px}#pads .p7{right:238px;bottom:52px;width:56px;height:56px}#pads .p8{right:166px;bottom:135px;width:54px;height:54px}#pads .p8.an{background:#3d4a2ccc;border-color:var(--gut)}#pads button[hidden]{display:none}
+#uebung{position:absolute;left:calc(18px + var(--l));bottom:calc(40px + var(--b));width:min(240px,28vw);font-size:15px;color:var(--gold);text-shadow:0 1px 3px #000,0 0 6px #000;animation:kt .3s both}#uebung .bar{height:5px;margin-top:2px}.touch #uebung{bottom:auto;top:calc(210px + var(--t))}
+#auge{position:absolute;left:50%;top:calc(56px + var(--t));transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#17120dc0;border-radius:4px;padding:3px 12px;font-size:16px}#auge svg{width:24px;height:24px;fill:none;stroke:var(--perg);stroke-width:1.6}#auge .bar{width:90px;height:6px}#auge.arg{color:#ff9d86}#auge.arg svg{stroke:#ff9d86}#auge.arg .bar i{background:var(--zinn)}#float .z{font:600 40px "Grenze Gotisch",serif;color:var(--gold)}
 #kreuz{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}#kreuz i{position:absolute;width:10px;height:2px;margin:-1px -5px;background:#fff;box-shadow:0 0 3px #000}#kreuz i:nth-child(1){transform:translateX(calc(var(--w)*-1))}#kreuz i:nth-child(2){transform:translateX(var(--w))}#kreuz i:nth-child(3){transform:translateY(calc(var(--w)*-1)) rotate(90deg)}#kreuz i:nth-child(4){transform:translateY(var(--w)) rotate(90deg)}#kreuz.voll i{background:#ffd873}
 #pads button.on{background:#a8862fcc;border-color:#ffe9ad}
 #pads .act,.act{border-radius:26px!important}
@@ -108,3 +110,4 @@ body.kino #hud,body.kino #touch,body.kino #stick,body.kino #float,body.kino #not
 @media(max-height:520px){.wfeld{padding:9px 0;margin:5px 0}.wuerf{width:62px;height:62px;padding:8px}.wsatz{font-size:17px;margin:2px 0 6px}}
 
 #offline{position:absolute;left:calc(7vw + var(--l));bottom:calc(16px + var(--b));font-size:16px;color:var(--grau);width:min(380px,70vw)}#offline .bar{margin-top:5px;height:6px}#offline.bereit{color:var(--gut)}#offline.neu{color:var(--gold)}
+.row.kn .knb{flex:0 0 130px!important}.row.kn .pips{min-width:26px;text-align:right}
