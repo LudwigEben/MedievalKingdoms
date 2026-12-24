@@ -1,7 +1,7 @@
 // Gelände: Höhenfeld, Oberflächenmischung, Gras und Fluss
 import * as THREE from 'three';
 import { clamp, lerp, smooth, fbm, noise, rng } from './util.js';
-import { SIZE, HALF, WATER, riverX, BRIDGE, PADS, ROADS, FIELDS, PLACES, SEEN, rheinX, KOLKE } from './layout.js';
+import { SIZE, HALF, WATER, riverX, BRIDGE, PADS, ROADS, FIELDS, PLACES, SEEN, rheinX, KOLKE, BURG } from './layout.js';
 const N = 560, CELL = SIZE / N, S = 896;
 const base = (x, z) => {
   let h = 2.6 + fbm(x * .007 + 3, z * .007 + 8, 4) * 7 + fbm(x * .03, z * .03, 3) * 1.1;
@@ -38,14 +38,18 @@ function raw(x, z) {
   let h = pads(x, z, base(x, z)); h += rim(x, z) * smooth(8, 34, roadAt(x, z).d ?? 99);
   const r = roadAt(x, z); if (r.d < 14) h = lerp(h, r.y - .06, 1 - smooth(r.r.w + .6, r.r.w + 8, r.d));
   const d = riverD(x, z); const bank = 15; if (d < bank) { const bed = WATER - 1.7 + smooth(0, 5.5, d) * .9; h = lerp(h, bed, 1 - smooth(4.6, bank, d) ** .8); for (const [a, b, r, t] of KOLKE) { const q = Math.hypot(x - a, z - b); if (q < r) h -= t * smooth(r, r * .3, q) * smooth(7.6, 5, d); } }
+  h += wall(x - BURG.x, z - BURG.z); { /* Rampe zum Brückenkopf */ const dx = x - BURG.x - 42.6, dz = z - BURG.z, k = smooth(11, 2.2, Math.hypot(dx, dz)) * smooth(-4.4, -3, dx); if (k > 0) h = lerp(h, BURG.y - .03, k); }
   return h;
 }
+/** Wall der Vorburg, Ringgraben und Halsgraben auf dem Burcheldon */
+const buckel = (d, w) => smooth(w, w * .3, Math.abs(d));
+function wall(x, z) { const q = Math.hypot(x, z); if (q > 42) return 0; const tor = x > 0 ? smooth(5.4, 9, Math.abs(z)) : 1; return 1.8 * buckel(q - 27, 3.6) * tor * smooth(0, 6, x) - 4.2 * buckel(q - 34.5, 4.6) - (q < 30 ? 3.8 * buckel(x - 4, 3.4) * smooth(29, 25, q) : 0); }
 const fieldAt = (x, z) => { for (const f of FIELDS) { const c = Math.cos(f.r), s = Math.sin(f.r), dx = x - f.x, dz = z - f.z; const u = dx * c - dz * s, v = dx * s + dz * c; const e = Math.max(Math.abs(u) - f.w / 2, Math.abs(v) - f.d / 2); if (e < 2) return { f, e }; } return null; };
 export { fieldAt };
 const open = (x, z, m = 6) => { let k = 1; for (const [px, pz, r] of PADS) { const w = r + m; if (x - px > w || px - x > w || z - pz > w || pz - z > w) continue; k = Math.min(k, smooth(r - 3, w, Math.hypot(x - px, z - pz))); if (!k) return 0; } const rd = roadAt(x, z); k = Math.min(k, smooth(.6, 4, rd.e ?? 99)); k = Math.min(k, smooth(8.5, 13, riverD(x, z))); const f = fieldAt(x, z); if (f) k *= smooth(0, 2, f.e); return k; };
 export function forestAt(x, z) {
   const nw = smooth(-14, -62, z) * smooth(-24, -70, x) * (1 - .86 * smooth(-206, -240, x)), ne = smooth(120, 150, x) * smooth(-20, -70, z) * .55, n = smooth(-120, -170, z) * .6 * smooth(-236, -200, x), sw = smooth(-120, -190, x) * smooth(120, 190, z) * .7 * smooth(-270, -210, x) * smooth(300, 220, z), e = Math.max(smooth(362, 392, Math.max(x, Math.abs(z))) * .8 * smooth(-330, -250, x), smooth(276, 306, x) * .72, smooth(-215, -262, z) * smooth(-226, -190, x) * smooth(250, 226, x) * .55);
-  const v = fbm(x * .016 + 5, z * .016 + 1, 3) + Math.max(nw * .75, ne, n, sw, e) - .16 - .16 * smooth(-215, -260, x); return smooth(.02, .3, v) * open(x, z);
+  const bq = Math.hypot(x - BURG.x, z - BURG.z), frei = bq < 74 ? smooth(44, 74, bq) : 1; const v = fbm(x * .016 + 5, z * .016 + 1, 3) + Math.max(nw * .75, ne, n, sw, e) - .16 - .16 * smooth(-215, -260, x); return smooth(.02, .3, v) * open(x, z) * frei;
 }
 const BODEN = [['schilf', 13, 6, 3, .8], ['eiche', 14, 6, 3, .85], ['koehler', 13, 5, 3, .95], ['zeidler', 9, 4, 3, .7], ['auenhof', 16, 5, 3, .85], ['heppenheim', 18, 8, 3, .7], ['burcheldon', 29, 18, 3, .8]];
 export class Terrain {
