@@ -15,13 +15,14 @@ export class Statist extends Actor {
   leg(sofort) { this.liegt = 1; this.f.an.once('death', { fade: sofort ? 0 : .1, hold: true, from: sofort ? 1.6 : 0, speed: sofort ? .01 : 1.2 }); return this; }
   auf(p) { this.reiter = p; p.mount = this; return this; }
   update(dt, d) {
+    if (this.hin) return;
     const an = this.f.an; if (this.tk && this.G.talkTo !== this) { this.tk = 0; if (!this.liegt) an.base(this.haltung, .3); } if (this.G.talkTo === this && !this.liegt && !this.mount) { if (!this.tk) { this.tk = 1; an.base(this.beast ? 'idle' : 'talk', .3); } this.ry = dampA(this.ry, Math.atan2(this.G.pl.p.x - this.p.x, this.G.pl.p.z - this.p.z), 6, dt); }
-    const Z = this.ziel; let v = 0; if (Z) { const q = dist2(this.p.x, this.p.z, Z.x, Z.z); if (q < .45 + Z.v * .06) { this.ziel = null; an.base(this.haltung, .25); Z.dann?.(this); } else { v = Z.v; this.ry = dampA(this.ry, Math.atan2(Z.x - this.p.x, Z.z - this.p.z), 5, dt); } }
+    const Z = this.ziel; let v = 0; if (Z) { const q = dist2(this.p.x, this.p.z, Z.x, Z.z); if (q < .45 + Z.v * .06) { this.ziel = null; an.base(this.haltung, .25); Z.dann?.(this); if (this.hin) return; } else { v = Z.v; this.ry = dampA(this.ry, Math.atan2(Z.x - this.p.x, Z.z - this.p.z), 5, dt); } }
     if (this.mount) { const h = this.mount, g = this.f.g; this.p.copy(h.p); this.ry = h.ry; if (this.vis(d)) { an.base('idle', .2); this.f.unlook(); an.update(dt); const hz = this.hinten || 0; g.position.set(h.p.x - Math.sin(h.ry) * hz, h.p.y + (h.sy || 1.2) + .36 - .97, h.p.z - Math.cos(h.ry) * hz); g.rotation.y = h.ry; g.updateMatrixWorld(true); this.f.ritt(h.v0, this.G.S.sec); } return; }
     this.v0 = this.beast ? damp(this.v0, v, 4, dt) : v; if (this.v0 > .05) { this.walk(Math.sin(this.ry) * this.v0, Math.cos(this.ry) * this.v0, dt); this.steps(this.v0, dt, this.beast ? .5 : .22); const s = this.v0; if (this.beast) an.base(s < .3 ? 'idle' : s < 3 ? 'walk' : 'run', .22, s < 3 ? Math.max(.6, s / 1.5) : .45 + s / 15); else an.base(s < 2.4 ? 'walk' : 'jog', .18, s < 2.4 ? s / 1.45 : s / 4.1); } else if (this.fest) { this.p.set(this.fest.x, this.fest.y, this.fest.z); this.ry = this.fest.ry; } else if (this.beast) { this.walk(0, 0, dt); an.base('idle', .3); } else this.walk(0, 0, dt);
     if (this.vis(d)) { this.anim(dt, d); if (d < 9 && this.f.mimic) this.f.mimic(dt, this.G.talkTo === this || this.redet ? 1 : 0); } this.sync(); if (this.reiter) { this.tb ??= (() => { let t = null; this.f.obj.traverse(o => { if (o.name === 'Torso') t ??= o; }); return t; })(); if (this.tb) { this.tb.updateWorldMatrix(true, false); this.sy = this.tb.getWorldPosition(new V3()).y - this.p.y + .02; } }
   }
-  weg() { this.G.statisten = this.G.statisten.filter(s => s !== this); this.remove(); }
+  weg() { this.hin = 1; this.G.statisten = this.G.statisten.filter(s => s !== this); this.remove(); }
 }
 /** Verbündeter: sucht Gegner, kämpft, geht zu Boden, steht wieder auf */
 export class Helfer extends Actor {

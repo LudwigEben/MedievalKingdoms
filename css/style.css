@@ -124,3 +124,13 @@ body.kino #hud,body.kino #touch,body.kino #stick,body.kino #float,body.kino #not
 #seite b{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#f0e6cc;box-shadow:0 0 0 1.5px #1a140c,0 1px 4px #000;transition:left .8s}
 #seite em{font-style:normal;font-size:12px;color:#e0946c}
 #seite.neu{animation:seite 1.8s}@keyframes seite{25%{opacity:1;transform:scale(1.09);transform-origin:0 50%;filter:brightness(1.35)}}
+
+/* Auswahl von Figur und Ausrüstung */
+#wahl{position:absolute;inset:0;touch-action:none;background:linear-gradient(90deg,#0d0a07e6 0,#0d0a0799 30%,#0d0a0700 56%)}
+#wahl .tafel{position:absolute;left:calc(6vw + var(--l));top:50%;transform:translateY(-50%);width:min(400px,40vw);display:flex;flex-direction:column;gap:8px;text-shadow:0 1px 4px #000}
+#wahl p{margin:0;font-size:19px;line-height:1.36}#wahl .vor{color:var(--grau);font-style:italic}#wahl h2{font-size:clamp(38px,5.6vw,68px);line-height:1;margin:0 0 2px}#wahl .bei{color:var(--gold);font-size:21px;font-style:italic;margin-bottom:6px}#wahl .vort{color:var(--gold);font-size:17px}
+#wahl button{text-align:left;font-size:20px;text-shadow:none}#wahl small{display:block;font-size:15px;opacity:.8}#wahl .leise{background:none;border-color:transparent;color:var(--grau);font-size:17px}
+#wahl .nav{display:flex;align-items:center;gap:14px;margin:8px 0 6px}#wahl .nav button{width:58px;height:48px;text-align:center;font-size:32px;line-height:1;padding:0 0 5px}#wahl .punkte{display:flex;gap:9px}#wahl .punkte i{width:9px;height:9px;border-radius:50%;background:#d8cfb84d}#wahl .punkte i.an{background:var(--gold)}
+#wahl .farben{display:flex;gap:10px;margin-top:6px}#wahl .farben button{width:46px;height:46px;padding:0;border-radius:50%;border:2px solid #d8cfb84d}#wahl .farben button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px #0d0a07,0 0 0 4px var(--gold)}
+@media(orientation:portrait){#wahl{background:linear-gradient(0deg,#0d0a07f2 0,#0d0a07b3 38%,#0d0a0700 62%)}#wahl .tafel{left:6vw;right:6vw;width:auto;top:auto;bottom:calc(4vh + var(--b));transform:none}}
+@media(max-height:520px){#wahl p{font-size:16px}#wahl .tafel{gap:4px}#wahl button{font-size:17px;padding:5px 12px}#wahl .nav{margin:3px 0}#wahl .nav button{height:40px}#wahl .farben button{width:38px;height:38px}}

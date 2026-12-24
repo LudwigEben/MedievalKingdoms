@@ -7,7 +7,7 @@ export class Buehne {
   constructor(G) { this.G = G; this.K = G.regie; this.leerstand(); }
   leerstand() { this.fig = []; this.exs = []; this.feu = []; this.hel = []; this.fo = []; this.obj = []; this.zie = []; this.abl = []; this.uhr = 0; }
   h(x, z, y = 0) { return this.G.E.terrain.height(x, z) + y; }
-  d(x, z) { const p = this.G.pl.p; return dist2(x.x ?? x, x.z ?? z, p.x, p.z); }
+  d(x, z) { const p = this.G.pl.p; x = x.p ?? x; return dist2(x.x ?? x, x.z ?? z, p.x, p.z); }
   stat(...a) { const s = this.K.statist(...a); this.fig.push(s); return s; }
   ex(x, z, label, f, o = {}) { const e = { x, z, y: o.y ?? this.h(x, z), r: 2, label, f, ...o }; this.exs.push(e); this.G.extra.push(e); return e; }
   exweg(e) { this.exs = this.exs.filter(x => x !== e); this.G.extra = this.G.extra.filter(x => x !== e); }
@@ -19,6 +19,8 @@ export class Buehne {
   get lebend() { return this.fo.filter(f => !f.dead); }
   mesh(m) { this.G.E.scene.add(m); this.obj.push(m); return m; }
   meshweg(m) { this.G.E.scene.remove(m); this.obj = this.obj.filter(o => o !== m); }
+  /** Einzelnes Bauteil für die Dauer des Auftrags */
+  prop(n, x, z, ry = 0, s = 1, y = 0) { const g = new THREE.Group(); for (const m of karrenteil(this.G, n, s)) { m.matrixAutoUpdate = true; g.add(m); } g.position.set(x, this.h(x, z, y), z); g.rotation.y = ry; return this.mesh(g); }
   ziel(z) { (this.G.ziele ??= []).push(z); this.zie.push(z); return z; }
   ablauf(a) { this.abl.push(a); return a; }
   /** Beschriftung an einer Figur zum Ansprechen */

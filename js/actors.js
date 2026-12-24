@@ -1,5 +1,5 @@
 // Spielfigur, Gegner, Personen und Tiere
-import * as THREE from 'three';
+import { held, kleid, VERKLEIDUNG } from './held.js'; import * as THREE from 'three';
 import { clamp, damp, dampA, wrapA, dist2, lerp } from './util.js';
 import { BOUND, WATER } from './layout.js';
 import { riverD } from './terrain.js';
@@ -37,7 +37,7 @@ export class Player extends Actor {
   get wp() { return ITEMS[this.S.eq.w]; } get up() { return this.S.up[this.S.eq.w] || 0; }
   get dmg() { return this.wp ? (this.wp.dmg + this.up * 3 + (this.up && this.G.kn.kniff('handwerk', 2) ? 1 : 0)) * (1 + this.S.skills.kraft * .08) * (1 + this.G.kn.r('schwert') * .035) * (this.buffs.kraft > 0 ? 1.25 : 1) : 4 + this.S.skills.kraft; }
   get def() { const e = this.S.eq; return (ITEMS[e.body]?.def || 0) + (this.S.up[e.body] || 0) * 3 + (ITEMS[e.head]?.def || 0) + this.S.skills.zaeh * 2; }
-  dress() { const e = this.S.eq, b = ITEMS[e.body]?.look || { outfit: 'peasant', tex: 'a' }, h = ITEMS[e.head]?.look || {}; this.f.dress({ outfit: b.outfit, tex: b.tex, mail: b.mail, surcoat: b.surcoat, kreuz: b.kreuz, cloak: b.cloak, skirt: b.skirt, pauldron: b.pauldron, hood: h.hood, helmet: h.helmet || null, bow: ITEMS[e.b]?.look || null, weapon: ITEMS[e.w]?.look || null, shield: ITEMS[e.s]?.look || null }); }
+  dress() { const e = this.S.eq, H = held(this.S.fl.held), b0 = ITEMS[e.body]?.look || { outfit: 'peasant', tex: 'a' }, b = this.S.fl.held ? { ...b0, ...kleid(H, b0) } : b0, h = ITEMS[e.head]?.look || {}; if (this.S.verkl) return this.f.dress({ ...H.look, ...VERKLEIDUNG[this.S.verkl], mail: null, surcoat: null, pauldron: null, skirt: null, helmet: null, bow: null, shield: null, weapon: ITEMS[e.w]?.look || null }); this.f.dress({ ...H.look, robe: null, belt: null, gugel: b.gugel ? H.gugel : null, outfit: b.outfit, tex: b.tex, mail: b.mail, surcoat: e.body === 'ritter' ? this.S.fl.farbe || b.surcoat : b.surcoat, kreuz: b.kreuz, cloak: b.cloak, skirt: b.skirt, pauldron: b.pauldron, hood: h.hood, helmet: h.helmet || null, bow: ITEMS[e.b]?.look || null, weapon: ITEMS[e.w]?.look || null, shield: ITEMS[e.s]?.look || null }); }
   spend(n) { if (this.st < Math.min(n, 6)) { this.G.ui.low?.(); return false; } this.st = Math.max(0, this.st - n); this.stW = .45; return true; }
   /** Ausdauer für Hieb und Ausweichen: geht immer. Reicht sie nicht, ist die Bewegung matt (Rückgabe true). */
   kraft(n) { n *= 1 - this.G.kn.r('schwert') * .025; const m = this.st < n * .55; this.st = Math.max(0, this.st - n); this.stW = m ? .3 : .45; if (m) { this.G.ui.low?.(); this.keuch(); } return m; }
