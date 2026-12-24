@@ -1,5 +1,5 @@
 // Figuren: Zusammensetzen aus Modulteilen, Ausrüstung, Animation, Detailstufen
-import * as THREE from 'three';
+import * as THREE from 'three'; import { fell } from './fell.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { clone as skClone } from '../vendor/three/addons/utils/SkeletonUtils.js';
 import { latheG } from './build.js';
@@ -10,7 +10,7 @@ const lerpN = (a, b, t) => a + (b - a) * t;
 export const WEAPON = { schwert: ['estoc', .82], klinge: ['estoc', .92], kolben: ['mace', 1.15], dolch: ['dagger', 1.2], hammer: ['hammer', 1.35], axt: ['axe', 1.25], drachen: ['kite', .9], werkzeug: ['hammer', .8], bogen: ['Bow_Wooden', .29], jagdbogen: ['Bow_Wooden', .31], pfeil: ['Arrow', .285] };
 export class Cast {
   constructor(assets, U, world) {
-    this.a = assets; this.U = U; this.w = world; this.mt = {}; this.geo = new Map(); this.src = {}; this.clips = { m: {}, f: {} }; this.fm = { m: { e: 1.6985, m: 1.6236 }, f: { e: 1.656, m: 1.5832 } };
+    this.a = assets; this.U = U; this.w = world; this.schoen = U.schoen !== false; this.mt = {}; this.geo = new Map(); this.src = {}; this.clips = { m: {}, f: {} }; this.fm = { m: { e: 1.6985, m: 1.6236 }, f: { e: 1.656, m: 1.5832 } };
     for (const s of ['m', 'f']) { const sc = assets.models[s].scene, parts = {}; let rig, skel; sc.updateMatrixWorld(true); sc.traverse(o => { if (o.name === 'rig') rig = o; if (o.isSkinnedMesh) { skel ??= o.skeleton; const n = o.name.startsWith('Mesh') || o.parent !== sc ? o.parent.name : o.name; (parts[n] ??= []).push({ g: o.geometry, mat: o.material.name }); } }); const rest = {}; for (const b of skel.bones) rest[b.name] = b.matrixWorld.clone(); this.src[s] = { parts, rig, skel, rest, inv: skel.boneInverses, names: skel.bones.map(b => b.name) }; }
     const hm = 1; for (const c of assets.models.anims.animations) for (const s of ['m', 'f']) { const k = c.clone(); if (s === 'f') for (const t of k.tracks) if (t.name.endsWith('.position')) t.values = t.values.map(v => v * .985); this.clips[s][c.name] = k; const u = new THREE.AnimationClip(c.name + '^', c.duration, k.tracks.filter(t => !LOWER.has(t.name.split('.')[0]))); this.clips[s][c.name + '^'] = u; }
   }
@@ -151,6 +151,8 @@ export class Figure {
   weaponPoint(t, v) { const w = this.held.w; if (!w) { this.bones.hand_r.getWorldPosition(v); return v; } v.set(0, t, 0); return w.m.localToWorld(v); }
 }
 export class Beast {
-  constructor(cast, kind, tint) { const src = cast.a.models[kind]; const s = this.obj = skClone(src.scene); this.g = new THREE.Group(); this.g.add(s); const k = src.scene.userData.scale || 1; s.scale.setScalar(k); const cl = {}; for (const a of src.animations) cl[a.name] = a; this.names = Object.keys(cl); cast.fell ??= {}; const mt = cast.fell[tint || ''] ??= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .93, color: tint === 0xffe2b8 ? new THREE.Color(2.5, 1.75, 1.02) : tint || 0xffffff }); s.traverse(o => { if (o.isMesh) { o.material = mt; o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } }); this.an = new Anim(s, cl); this.an.base('idle', 0); this.an.mx.update(Math.random() * 3); }
-  setLod() {} sheath() {} look() {}
+  constructor(cast, kind, tint) { const src = cast.a.models[kind]; const s = this.obj = skClone(src.scene); this.g = new THREE.Group(); this.g.add(s); const k = src.scene.userData.scale || 1; s.scale.setScalar(k); const cl = {}; for (const a of src.animations) cl[a.name] = a; this.names = Object.keys(cl); s.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } }); fell(this, kind, tint, k, cast.schoen); this.an = new Anim(s, cl); this.an.base('idle', 0); this.an.mx.update(Math.random() * 3); }
+  /** Maßstab: Meter je Einheit der Geometrie, gemessen an zwei Punkten */
+  mass(o) { const P = o.geometry.attributes.position, V = THREE.Vector3, a = new V().fromBufferAttribute(P, 0); let j = 0, d = 0; for (let i = 1; i < P.count; i += 7) { const q = new V().fromBufferAttribute(P, i).distanceTo(a); if (q > d) { d = q; j = i; } } const u = o.getVertexPosition(0, new V()).applyMatrix4(o.matrixWorld), w = o.getVertexPosition(j, new V()).applyMatrix4(o.matrixWorld); return u.distanceTo(w) / d; }
+  setLod(l) { if (l === this.lod) return; this.lod = l; for (const h of this.haar) h.visible = !l; } sheath() {} look() {}
 }
