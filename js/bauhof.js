@@ -47,7 +47,7 @@ export class Bau {
   /** Lichtbahn durch ein Fenster; Ausdehnung entsteht im Shader aus dem Sonnenstand */
   strahl(x, y, z, w, h, ry, lang = 14) { const F = this.F, c = Math.cos(ry), s = Math.sin(ry), P = (u, v) => { const [a, b] = F.p(x + u * c, z - u * s); return [a, F.y + y + v, b]; }, n = new THREE.Vector3(Math.sin(F.r + ry), 0, Math.cos(F.r + ry)); for (const u of [-.42, -.14, .14, .42]) (this.W.strahlen ??= []).push([P(u * w, -h / 2), P(u * w, h / 2), n, lang]); for (const v of [-.3, .3]) this.W.strahlen.push([P(-w / 2, v * h), P(w / 2, v * h), n, lang]); }
   /** Pforte mit Brettertür; zu(G) entscheidet, ob sie verriegelt ist */
-  pforte(id, x, z, ry, w, h, o = {}) { const [a, b] = this.F.p(x, z); (this.W.pforten ??= []).push({ id, x: a, z: b, y: this.F.y + (o.y || 0), ry: this.F.r + ry, w, h, ...o }); }
+  pforte(id, x, z, ry, w, h, o = {}) { const [a, b] = this.F.p(x, z); (this.W.pforten ??= []).push({ ...o, id, x: a, z: b, y: this.F.y + (o.y || 0), ry: this.F.r + ry, w, h }); }
   halle(x0, z0, x1, z1, y0, y1, o = {}) { const [a, b] = this.F.p((x0 + x1) / 2, (z0 + z1) / 2), r = { x: a, z: b, c: this.F.c, s: this.F.s, hw: (x1 - x0) / 2, hd: (z1 - z0) / 2, y0: this.F.y + y0, y1: this.F.y + y1, ...o }; this.W.rooms.push(r); return r; }
   prop(n, x, z, ry = 0, o = {}) { const y = o.y || 0; this.W.prop(n, this.F, x, y, z, ry, { solid: true, detail: !this.set, ...(this.set ? { set: this.set } : {}), ...o }); if (this.set && /^(Bench|Chair_1|Stool)$/.test(n)) { const [a, b] = this.F.p(x, z); this.W.sitze.push({ x: a, z: b, y: this.F.y + y, ry: this.F.r + ry, n }); } }
   licht(x, y, z, o = {}) { this.W.lamp(this.F, x, y, z, { flame: .05, int: 9, range: 8, ...o }); }
