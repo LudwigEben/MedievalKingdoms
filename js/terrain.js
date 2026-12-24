@@ -1,16 +1,17 @@
 // Gelände: Höhenfeld, Oberflächenmischung, Gras und Fluss
 import * as THREE from 'three';
-import { clamp, lerp, smooth, fbm, noise, polyDist, rng } from './util.js';
-import { SIZE, HALF, WATER, riverX, BRIDGE, PADS, ROADS, FIELDS, PLACES } from './layout.js';
-const N = 320, CELL = SIZE / N, S = 512;
+import { clamp, lerp, smooth, fbm, noise, rng } from './util.js';
+import { SIZE, HALF, WATER, riverX, BRIDGE, PADS, ROADS, FIELDS, PLACES, SEEN, rheinX } from './layout.js';
+const N = 560, CELL = SIZE / N, S = 896;
 const base = (x, z) => {
   let h = 2.6 + fbm(x * .007 + 3, z * .007 + 8, 4) * 7 + fbm(x * .03, z * .03, 3) * 1.1;
-  h += smooth(-20, -140, z) * smooth(-30, -120, x) * (3 + fbm(x * .02 + 40, z * .02, 3) * 7);
-  h += smooth(120, 200, x) * 4;
+  const west = smooth(-212, -262, x), berg = smooth(282, 400, x); h += smooth(-20, -140, z) * smooth(-30, -120, x) * (1 - west) * (3 + fbm(x * .02 + 40, z * .02, 3) * 7);
+  h += smooth(120, 200, x) * 4; if (west > 0) h = lerp(h, 1.7 + fbm(x * .011, z * .011 + 5, 3) * 2.4 - smooth(-150, -240, z) * 1.6, west); if (berg > 0) h += berg * (34 + fbm(x * .012 + 2, z * .012, 4) * 34) + smooth(268, 300, x) * fbm(x * .04, z * .04, 3) * 3;
+  h += smooth(-230, -330, z) * smooth(-150, -60, x) * (1 + fbm(x * .015, z * .015 + 9, 3) * 9) * (1 - berg);
   return Math.max(h, .4);
 };
-const rim = (x, z) => { const d = Math.max(Math.abs(x), Math.abs(z)); const e = smooth(196, 240, d); return e * (11 + 15 * (fbm(x * .018 + 9, z * .018 + 2, 4) + .5)); };
-const pads = (x, z, h) => { for (const [px, pz, r, ph, b] of PADS) { const d = Math.hypot(x - px, z - pz); if (d < r + b) h = lerp(h, ph, 1 - smooth(r, r + b, d)); } return h; };
+const rim = (x, z) => { const d = Math.max(Math.abs(x), Math.abs(z)); const e = smooth(384, 420, d) * smooth(-352, -300, x); return e * (11 + 15 * (fbm(x * .018 + 9, z * .018 + 2, 4) + .5)); };
+const pads = (x, z, h) => { for (const [px, pz, r, ph, b] of PADS) { const m = r + b; if (x - px > m || px - x > m || z - pz > m || pz - z > m) continue; const d = Math.hypot(x - px, z - pz); if (d < m) h = lerp(h, ph, 1 - smooth(r, r + b, d)); } return h; };
 // Höhenprofil der Wege glätten
 const roads = ROADS.map(r => {
   const pts = []; for (let i = 0; i < r.p.length - 1; i++) { const [a, b] = [r.p[i], r.p[i + 1]]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); const n = Math.max(1, Math.round(L / 4)); for (let k = 0; k < n; k++) { const u = k / n; pts.push([lerp(a[0], b[0], u), lerp(a[1], b[1], u)]); } } pts.push(r.p.at(-1));
@@ -21,22 +22,32 @@ const roads = ROADS.map(r => {
   const xs = pts.map(p => p[0]), zs = pts.map(p => p[1]); return { ...r, pts, y, bb: [Math.min(...xs) - 14, Math.max(...xs) + 14, Math.min(...zs) - 14, Math.max(...zs) + 14] };
 });
 export const roadList = roads;
-export function roadAt(x, z) { let b = { d: 1e9 }; for (const r of roads) { if (x < r.bb[0] || x > r.bb[1] || z < r.bb[2] || z > r.bb[3]) continue; const q = polyDist(r.pts, x, z); const e = q.d - r.w; if (e < (b.e ?? 1e9)) b = { d: q.d, e, r, y: lerp(r.y[q.i], r.y[q.i + 1], q.u) }; } return b; }
-const riverD = (x, z) => { const s = (riverX(z + 1) - riverX(z - 1)) / 2; return Math.abs(x - riverX(z)) / Math.hypot(1, s); };
+// Wegstücke im 12-m-Raster: Nur wer näher als etwa 14 m liegt, zählt
+const RG = 12, RN = Math.ceil(SIZE / RG), RZ = Array.from({ length: RN * RN }, () => null);
+roads.forEach(r => { for (let i = 0; i < r.pts.length - 1; i++) { const [a, b] = [r.pts[i], r.pts[i + 1]], q = v => clamp(Math.floor((v + HALF) / RG), 0, RN - 1); for (let j = q(Math.min(a[1], b[1]) - 15); j <= q(Math.max(a[1], b[1]) + 15); j++) for (let k = q(Math.min(a[0], b[0]) - 15); k <= q(Math.max(a[0], b[0]) + 15); k++) (RZ[j * RN + k] ??= []).push(r, i); } });
+export function roadAt(x, z) {
+  const c = RZ[clamp(Math.floor((z + HALF) / RG), 0, RN - 1) * RN + clamp(Math.floor((x + HALF) / RG), 0, RN - 1)]; let b = { d: 1e9 }; if (!c) return b; let be = 1e9;
+  for (let k = 0; k < c.length; k += 2) { const r = c[k], i = c[k + 1], [ax, az] = r.pts[i], [bx, bz] = r.pts[i + 1], dx = bx - ax, dz = bz - az, u = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)), d = Math.hypot(x - ax - dx * u, z - az - dz * u), e = d - r.w; if (e < be) { be = e; b = { d, e, r, y: lerp(r.y[i], r.y[i + 1], u) }; } }
+  return b;
+}
+export const flussD = (x, z) => { if (x > 95 || x < -75) return 60; const s = (riverX(z + 1) - riverX(z - 1)) / 2; return Math.abs(x - riverX(z)) / Math.hypot(1, s); };
+/** Abstand zum Wasser im Maß des Flusses: unter 4,6 tiefes Wasser, ab 8 trocken */
+const riverD = (x, z) => { let d = Math.min(flussD(x, z), x < -330 ? Math.max(0, 7 + (x - rheinX(z)) * .8) : 99); if (x < -220 || x > 50) for (const [a, b, u, v] of SEEN) { if (Math.abs(x - a) > u + 14 || Math.abs(z - b) > v + 14) continue; const q = Math.hypot((x - a) / u, (z - b) / v), m = Math.min(u, v); d = Math.min(d, q < 1 ? 7.4 * Math.min(1, 1 - (1 - q) * m / 7.4) : 7.4 + (q - 1) * m); } return Math.max(0, d); };
 export { riverD };
 function raw(x, z) {
-  let h = pads(x, z, base(x, z)); h += rim(x, z) * smooth(8, 34, Math.min(...[ROADS[0]].map(r => polyDist(r.p, x, z).d)));
+  let h = pads(x, z, base(x, z)); h += rim(x, z) * smooth(8, 34, roadAt(x, z).d ?? 99);
   const r = roadAt(x, z); if (r.d < 14) h = lerp(h, r.y - .06, 1 - smooth(r.r.w + .6, r.r.w + 8, r.d));
   const d = riverD(x, z); const bank = 15; if (d < bank) { const bed = WATER - 1.7 + smooth(0, 5.5, d) * .9; h = lerp(h, bed, 1 - smooth(4.6, bank, d) ** .8); }
   return h;
 }
 const fieldAt = (x, z) => { for (const f of FIELDS) { const c = Math.cos(f.r), s = Math.sin(f.r), dx = x - f.x, dz = z - f.z; const u = dx * c - dz * s, v = dx * s + dz * c; const e = Math.max(Math.abs(u) - f.w / 2, Math.abs(v) - f.d / 2); if (e < 2) return { f, e }; } return null; };
 export { fieldAt };
-const open = (x, z, m = 6) => { let k = 1; for (const [px, pz, r] of PADS) k = Math.min(k, smooth(r - 3, r + m, Math.hypot(x - px, z - pz))); const rd = roadAt(x, z); k = Math.min(k, smooth(.6, 4, rd.e ?? 99)); k = Math.min(k, smooth(8.5, 13, riverD(x, z))); const f = fieldAt(x, z); if (f) k *= smooth(0, 2, f.e); return k; };
+const open = (x, z, m = 6) => { let k = 1; for (const [px, pz, r] of PADS) { const w = r + m; if (x - px > w || px - x > w || z - pz > w || pz - z > w) continue; k = Math.min(k, smooth(r - 3, w, Math.hypot(x - px, z - pz))); if (!k) return 0; } const rd = roadAt(x, z); k = Math.min(k, smooth(.6, 4, rd.e ?? 99)); k = Math.min(k, smooth(8.5, 13, riverD(x, z))); const f = fieldAt(x, z); if (f) k *= smooth(0, 2, f.e); return k; };
 export function forestAt(x, z) {
-  const nw = smooth(-14, -62, z) * smooth(-24, -70, x), ne = smooth(120, 150, x) * smooth(-20, -70, z) * .55, n = smooth(-120, -170, z) * .6, sw = smooth(-120, -190, x) * smooth(120, 190, z) * .7, e = smooth(180, 205, Math.max(Math.abs(x), Math.abs(z))) * .8;
-  const v = fbm(x * .016 + 5, z * .016 + 1, 3) + Math.max(nw * .75, ne, n, sw, e) - .16; return smooth(.02, .3, v) * open(x, z);
+  const nw = smooth(-14, -62, z) * smooth(-24, -70, x) * (1 - .86 * smooth(-206, -240, x)), ne = smooth(120, 150, x) * smooth(-20, -70, z) * .55, n = smooth(-120, -170, z) * .6 * smooth(-236, -200, x), sw = smooth(-120, -190, x) * smooth(120, 190, z) * .7 * smooth(-270, -210, x) * smooth(300, 220, z), e = Math.max(smooth(362, 392, Math.max(x, Math.abs(z))) * .8 * smooth(-330, -250, x), smooth(276, 306, x) * .72, smooth(-215, -262, z) * smooth(-226, -190, x) * smooth(250, 226, x) * .55);
+  const v = fbm(x * .016 + 5, z * .016 + 1, 3) + Math.max(nw * .75, ne, n, sw, e) - .16 - .16 * smooth(-215, -260, x); return smooth(.02, .3, v) * open(x, z);
 }
+const BODEN = [['schilf', 13, 6, 3, .8], ['eiche', 14, 6, 3, .85], ['koehler', 13, 5, 3, .95], ['zeidler', 9, 4, 3, .7], ['auenhof', 16, 5, 3, .85], ['heppenheim', 18, 8, 3, .7], ['burcheldon', 29, 18, 3, .8]];
 export class Terrain {
   constructor() {
     this.bau = new Uint8Array(S * S); this.S = S;
@@ -47,21 +58,20 @@ export class Terrain {
   slope(x, z) { const e = 1.2; return Math.hypot(this.height(x + e, z) - this.height(x - e, z), this.height(x, z + e) - this.height(x, z - e)) / (2 * e); }
   splat() {
     // A: Gras, Moos, Waldboden, Weg · B: Fels, Pflaster, Acker, Kies
-    const A = new Uint8Array(S * S * 4), B = new Uint8Array(S * S * 4), D = this.density = new Float32Array(S * S); const P = PLACES;
+    const A = new Uint8Array(S * S * 4), B = new Uint8Array(S * S * 4), D = this.density = new Float32Array(S * S); const P = PLACES, w = new Float64Array(8), cover = (l, a) => { if (!(a > 0)) return; if (a > 1) a = 1; for (let q = 0; q < 8; q++) w[q] *= 1 - a; w[l] += a; };
     for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
       const x = (i + .5) / S * SIZE - HALF, z = (j + .5) / S * SIZE - HALF, n = fbm(x * .11, z * .11, 3), n2 = noise(x * .5, z * .5), k = j * S + i;
       const f = forestAt(x, z), sl = this.slope(x, z), rd = roadAt(x, z), dr = riverD(x, z), h = this.height(x, z);
-      let w = [1, smooth(-.1, .5, fbm(x * .03 + 7, z * .03, 3) + f * .35) * .8, f * 3.4 * smooth(-.7, .1, n + .3), 0, smooth(.55, .95, sl + n * .25) * 3, 0, 0, 0];
-      const cover = (l, a) => { a = clamp(a); w = w.map(v => v * (1 - a)); w[l] += a; };
+      w[0] = 1; w[1] = smooth(-.1, .5, fbm(x * .03 + 7, z * .03, 3) + f * .35) * .8; w[2] = f * 3.4 * smooth(-.7, .1, n + .3); w[3] = 0; { const o = smooth(270, 300, x) * .42; w[4] = smooth(.55 + o, .95 + o * 1.3, sl + n * (.25 + o * .7)) * 3; if (o) { w[1] += smooth(.3, .8, sl) * 1.3 * o; w[2] += smooth(.45, .9, sl) * 1.6 * o; } } w[5] = w[6] = w[7] = 0;
       const vd = Math.hypot(x - P.dorf.x, z - P.dorf.z), sd = Math.hypot(x - P.stadt.x, z - P.stadt.z), bd = Math.hypot(x - P.burg.x, z - P.burg.z);
       cover(3, smooth(30, 8, vd + n * 14) * .75); for (const q of ['hof1', 'hof2', 'hof3']) cover(3, smooth(15, 5, Math.hypot(x - P[q].x, z - P[q].z) + n * 7) * .85);
       cover(1, smooth(24, 14, Math.hypot(x - P.kloster.x, z - P.kloster.z) + n * 6) * .8); cover(3, smooth(19, 9, Math.hypot(x - P.lager.x, z - P.lager.z) + n * 8) * .9); cover(2, smooth(12, 6, Math.hypot(x - P.kreis.x, z - P.kreis.z) + n * 5) * .5);
-      if (rd.d < 9) cover(3, smooth(rd.r.w + .9, rd.r.w - .7, rd.d + n * 1.5 + n2 * .35));
+      if (rd.d < 9) cover(3, smooth(rd.r.w + .9, rd.r.w - .7, rd.d + n * 1.5 + n2 * .35)); if (rd.r?.k === 'steinweg') cover(5, smooth(2.2, 1.2, rd.d + n * 1.4) * .7);
       cover(5, smooth(29, 22, sd + n * 9)); if (rd.r?.k === 'haupt' && sd < 50) cover(5, smooth(3.6, 2.4, rd.d + n));
       cover(5, smooth(33, 28, bd + n * 5) * .55 + smooth(12, 6, Math.hypot(x - P.burg.x, z - (P.burg.z + 14)) + n * 5) * .5);
       const fd = fieldAt(x, z); if (fd) cover(6, smooth(.6, -.6, fd.e + n));
-      cover(7, smooth(8.4, 6.2, dr + n * 1.6)); cover(3, smooth(10.5, 8, dr + n * 2.5) * smooth(5, 7, dr) * .6);
-      const s = w.reduce((a, b) => a + b); for (let q = 0; q < 4; q++) { A[k * 4 + q] = Math.round(w[q] / s * 255); B[k * 4 + q] = Math.round(w[q + 4] / s * 255); }
+      cover(7, smooth(8.4, 6.2, dr + n * 1.6)); if (x < -230 && z < -170) cover(1, smooth(3, 0, h) * .55); for (const [q, r0, r1, l, k] of BODEN) { const P2 = P[q], e = Math.hypot(x - P2.x, z - P2.z) + n * 7; if (e < r0) cover(l, smooth(r0, r1, e) * k); } cover(3, smooth(10.5, 8, dr + n * 2.5) * smooth(5, 7, dr) * .6);
+      const s = w[0] + w[1] + w[2] + w[3] + w[4] + w[5] + w[6] + w[7]; for (let q = 0; q < 4; q++) { A[k * 4 + q] = Math.round(w[q] / s * 255); B[k * 4 + q] = Math.round(w[q + 4] / s * 255); }
       D[k] = clamp((w[0] + w[1] * .9) / s * 1.25 - w[2] / s * .5) * (h > WATER + .35 ? 1 : 0) * smooth(1, .6, sl) * clamp(.65 + n);
     }
     const mk = d => { const t = new THREE.DataTexture(d, S, S, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }; this.A = mk(A); this.B = mk(B); this.sA = A; this.sB = B;
@@ -85,16 +95,17 @@ precision highp sampler2DArray;uniform sampler2DArray tAlb,tNor;uniform sampler2
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}`)
         .replace('#include <map_fragment>', `{vec2 su=(vW.xz+${HALF}.)/${SIZE}.;vec4 a=texture2D(wA,su),b=texture2D(wB,su);float w[8];w[0]=a.r;w[1]=a.g;w[2]=a.b;w[3]=a.a;w[4]=b.r;w[5]=b.g;w[6]=b.b;w[7]=b.a;
+vec3 an=abs(vWN);vec2 fu=an.y>.7?vW.xz:an.x>an.z?vW.zy:vW.xy,fx=dFdx(vW.xz),fy=dFdy(vW.xz);{vec3 ax=dFdx(vW),ay=dFdy(vW);if(an.y<=.7){fx=an.x>an.z?ax.zy:ax.xy;fy=an.x>an.z?ay.zy:ay.xy;}}
 float sc[8];sc[0]=.42;sc[1]=.3;sc[2]=.4;sc[3]=.36;sc[4]=.2;sc[5]=.36;sc[6]=.4;sc[7]=.45;vec2 uv=vW.xz,dx=dFdx(uv),dy=dFdy(uv);vec3 c=vec3(0.),n=vec3(0.);float t=0.;
 float macro=vn(uv*.045)*.6+vn(uv*.17)*.4;
-for(int i=0;i<8;i++){if(w[i]<.015)continue;float s=sc[i];vec3 q=textureGrad(tAlb,vec3(uv*s,float(i)),dx*s,dy*s).rgb;vec3 m=textureGrad(tNor,vec3(uv*s,float(i)),dx*s,dy*s).rgb;
+for(int i=0;i<8;i++){if(w[i]<.015)continue;float s=sc[i];vec2 U=i==4?fu:uv,DX=i==4?fx:dx,DY=i==4?fy:dy;vec3 q=textureGrad(tAlb,vec3(U*s,float(i)),DX*s,DY*s).rgb;vec3 m=textureGrad(tNor,vec3(U*s,float(i)),DX*s,DY*s).rgb;
 if(i<3){vec2 u2=mat2(.8,.6,-.6,.8)*uv*s*.31;q=mix(q,textureGrad(tAlb,vec3(u2,float(i)),dx*s*.31,dy*s*.31).rgb,.42);}
 float lum=dot(q,vec3(.33));float k=pow(w[i],1.4)*(.35+lum*1.6);c+=q*k;n+=vec3(m.rg*2.-1.,m.b)*k;t+=k;}
 c/=t;n/=t;c*=mix(.74,1.22,macro);float gr=a.r+a.g;c=mix(c,c*vec3(1.12,1.04,.72),gr*smoothstep(.5,.85,vn(uv*.021+7.)));
 float wet=uWet*(1.-.4*n.b);diffuseColor.rgb=c*mix(1.,.62,wet);gN=vec3(n.x,0.,-n.y);gR=mix(clamp(n.b*1.1+.2,.72,1.),.32,wet*.75);}`)
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gR;')
         .replace('#include <normal_fragment_maps>', 'normal=normalize((viewMatrix*vec4(normalize(normalize(vWN)+gN*1.15),0.)).xyz);'); };
-    const W = N + 1, C = 10, Q = N / C; const nor3 = (i, j) => { const h = (a, b) => this.H[clamp(b, 0, N) * W + clamp(a, 0, N)]; const v = [h(i - 1, j) - h(i + 1, j), 2 * CELL, h(i, j - 1) - h(i, j + 1)], l = Math.hypot(...v); return v.map(q => q / l); };
+    const W = N + 1, C = 14, Q = N / C; const nor3 = (i, j) => { const h = (a, b) => this.H[clamp(b, 0, N) * W + clamp(a, 0, N)]; const v = [h(i - 1, j) - h(i + 1, j), 2 * CELL, h(i, j - 1) - h(i, j + 1)], l = Math.hypot(...v); return v.map(q => q / l); };
     this.chunks = [];
     for (let cj = 0; cj < C; cj++) for (let ci = 0; ci < C; ci++) { const lods = [1, 2, 4].map(st => { const p = [], n = [], ix = [], q = Q / st, R = q + 1; for (let j = 0; j <= q; j++) for (let i = 0; i <= q; i++) { const gi = ci * Q + i * st, gj = cj * Q + j * st; p.push(gi * CELL - HALF, this.H[gj * W + gi], gj * CELL - HALF); n.push(...nor3(gi, gj)); }
         for (let j = 0; j < q; j++) for (let i = 0; i < q; i++) { const a = j * R + i; ix.push(a, a + R, a + 1, a + 1, a + R, a + R + 1); }
@@ -108,6 +119,8 @@ float wet=uWet*(1.-.4*n.b);diffuseColor.rgb=c*mix(1.,.62,wet);gN=vec3(n.x,0.,-n.
   water(U) {
     const p = [], a = [], ix = [], X = 12; let r = 0; for (let z = -HALF; z <= HALF; z += 3, r++) for (let i = 0; i <= X; i++) { const x = riverX(z) + (i / X * 2 - 1) * 12.5; p.push(x, WATER, z); a.push(WATER - this.height(x, z)); }
     for (let j = 0; j < r - 1; j++) for (let i = 0; i < X; i++) { const k = j * (X + 1) + i; ix.push(k, k + X + 1, k + 1, k + 1, k + X + 1, k + X + 2); }
+    const netz = (x0, x1, z0, z1, nx, nz, tief) => { const o = p.length / 3; for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = lerp(x0, x1, i / nx), z = lerp(z0, z1, j / nz); p.push(x, WATER, z); a.push(x < -HALF + 1 || Math.abs(z) > HALF - 1 ? tief : WATER - this.height(x, z)); } for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const k = o + j * (nx + 1) + i; ix.push(k, k + nx + 1, k + 1, k + 1, k + nx + 1, k + nx + 2); } };
+    for (const [x, z, u, v] of SEEN) netz(x - u - 5, x + u + 5, z - v - 5, z + v + 5, Math.ceil(u / 1.1), Math.ceil(v / 1.1), 1); netz(-HALF, -366, -HALF, HALF, 27, 280, 2); netz(-760, -HALF, -900, 900, 10, 40, 3);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aD', new THREE.Float32BufferAttribute(a, 1)); g.setIndex(ix); g.computeBoundingSphere();
     // kachelbare Wellennormalen
     const T = 256, d = new Uint8Array(T * T * 4), R = rng(5), W = Array.from({ length: 26 }, () => { const fx = Math.round((R() - .5) * 16), fy = Math.round((R() - .5) * 16) || 1; return [fx, fy, R() * 6.28, 1 / Math.hypot(fx, fy)]; }); for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) { let nx = 0, ny = 0; for (const [fx, fy, ph, am] of W) { const c = Math.cos((x * fx + y * fy) / T * 6.2832 + ph) * am; nx += c * fx; ny += c * fy; } const l = Math.hypot(nx * .13, ny * .13, 1), k = (y * T + x) * 4; d[k] = 127.5 - nx * .13 / l * 127; d[k + 1] = 127.5 - ny * .13 / l * 127; d[k + 2] = 127.5 + 127 / l; d[k + 3] = 255; }
@@ -146,8 +159,8 @@ if(aC>1.5)vCol=vec3(.75,.5,.05);else if(aC>.5){float k=v1(w*.09+20.);vCol=k<.42?
   /** Ferne Bergkette: Ring um die Region mit eigener Luftperspektive */
   berge(U) {
     const A = 320, Q = 52, p = [], n = [], ix = [], rg = (x, z, o) => { let s = 0, a = .55, f = 1; for (let i = 0; i < o; i++) { const v = 1 - Math.abs(noise(x * f + i * 7.3, z * f + i * 3.1)); s += a * v * v; a *= .5; f *= 2.07; } return s; };
-    const hf = (x, z) => { const m = Math.max(Math.abs(x), Math.abs(z)), r = Math.hypot(x, z); if (m < 236) return -40; const k = smooth(300, 900, r), t = smooth(-.35, .35, noise(x * .0011 + 4, z * .0011 + 2)); const hill = 14 + 16 * smooth(240, 420, r) + fbm(x * .008, z * .008, 4) * 22; return hill + k * (rg(x * .0026 + 11, z * .0026 + 5, 5) ** 1.75 * (130 + 120 * t)); };
-    for (let j = 0; j <= Q; j++) { const r = 238 * Math.pow(1500 / 238, j / Q); for (let i = 0; i <= A; i++) { const a = i / A * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r, e = r * .012; p.push(x, hf(x, z), z); const v = new THREE.Vector3(hf(x - e, z) - hf(x + e, z), 2 * e, hf(x, z - e) - hf(x, z + e)).normalize(); n.push(v.x, v.y, v.z); } }
+    const hf = (x, z) => { const m = Math.max(Math.abs(x), Math.abs(z)), r = Math.hypot(x, z); if (m < 410 || x < -400 && x > -760) return -14; const rand = x < 0 && Math.abs(z) < 900 && x < -760 ? smooth(-760, -900, x) : smooth(410, 500, m); const k = smooth(300, 900, r), t = smooth(-.35, .35, noise(x * .0011 + 4, z * .0011 + 2)); const w = smooth(-.25, -.8, x / r), ost = smooth(.2, .7, x / r); const hill = (14 + 16 * smooth(420, 640, r) + fbm(x * .008, z * .008, 4) * 22) * (1 - w * .92) + ost * 46 * smooth(418, 560, r); return lerp(-14, hill + k * (rg(x * .0026 + 11, z * .0026 + 5, 5) ** 1.75 * (130 + 120 * t)) * (1 - w * .72) * (1 - .35 * ost) * (.34 + .66 * smooth(-.1, .6, x / r)), rand); };
+    for (let j = 0; j <= Q; j++) { const r = 418 * Math.pow(1700 / 418, j / Q); for (let i = 0; i <= A; i++) { const a = i / A * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r, e = r * .012; p.push(x, hf(x, z), z); const v = new THREE.Vector3(hf(x - e, z) - hf(x + e, z), 2 * e, hf(x, z - e) - hf(x, z + e)).normalize(); n.push(v.x, v.y, v.z); } }
     for (let j = Q - 1; j >= 0; j--) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i, b = a + A + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setIndex(ix);
     const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, depthWrite: false, fog: false, uniforms: { uSun: U.uSun, uSunC: U.uSunC, uHor: U.uHor, uZen: U.uZen, uNight: U.uNight, uD: U.uDunst },
