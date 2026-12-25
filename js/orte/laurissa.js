@@ -2,7 +2,7 @@
 import { glutbett, flammen } from './feuerstelle.js';
 import { rosenstock, rundbeet, bluete } from './blumen.js';
 import * as THREE from 'three';
-import { M4, boxG, latheG, wallG } from '../build.js'; import { Bau, saeuleG, bogenG, bildG } from '../bauhof.js'; import { rng } from '../util.js'; import { pflanze } from './lindenau.js';
+import { schober } from './heu.js'; import { M4, boxG, latheG, wallG } from '../build.js'; import { Bau, saeuleG, bogenG, bildG } from '../bauhof.js'; import { rng } from '../util.js'; import { pflanze } from './lindenau.js';
 const PI = Math.PI, WEISS = [1, .97, .9], ROT = [.86, .62, .5], HOLZ = [.62, .54, .46];
 const flip = g => { const p = g.index.array; for (let i = 0; i < p.length; i += 3) { const a = p[i + 1]; p[i + 1] = p[i + 2]; p[i + 2] = a; } const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i)); return g; };
 const pyramide = (r, h) => { const g = new THREE.ConeGeometry(r * Math.SQRT2, h, 4, 1); g.rotateY(PI / 4); g.translate(0, h / 2, 0); const n = g.toNonIndexed(); n.computeVertexNormals(); const u = n.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * r * 3, u.getY(i) * h * .4); return n; };
@@ -135,7 +135,7 @@ function hof(W, L, R, frei) {
     const [b, i] = einfach(W, L, 'kl_mu', 26, -46, 34, -38, 3.2, { s: { loch: [t(4, 1.5, 2.2), f(6.6)] }, w: { loch: [f(4)] }, o: { loch: [{ u: 4, w: .5, h: .5, y: 1, glas: false }] } }, { achse: 'z' }); for (const [r, h, yy] of [[1.05, .32, .55], [1, .28, .9]]) i.add(latheG([[.14, 0], [r, 0], [r, h], [.14, h]], 26), 'sandstein', L.m(30.6, yy, -42), { tint: WEISS }); i.box(2.6, .5, 2.6, 'plank', 30.6, y, -42, 0, { tint: HOLZ }); W.solid(L, 30.6, -42, 1.3, 1.3, -1, 1.3, 0, { cam: false }); i.add(new THREE.CylinderGeometry(.5, .16, .6, 12, 1, true), 'plank', L.m(30.6, 1.7, -42), { tint: HOLZ }); for (let k = 0; k < 6; k++) i.prop('Bag', 27, -45 + k * .85, k, { y }); i.licht(28, 2.3, -40, { int: 9 }); i.fertig(26); W.spot('kl_mueller', L, 28.6, -40.4, .8, y); frei(26, -46, 36, -38); W.rad = { x: L.x + 35.2, z: L.z - 42, y: L.y + .5 }; b.box(3.4, .25, .25, 'beam', 34.8, 1.3, -42); for (const z of [-43.6, -40.4]) b.box(.3, 2.6, .3, 'beam', 36.3, -1, z); }
   for (const [x, z] of [[-34, -8], [-24, -11], [-45, 9], [-22, -24], [2, -30], [26, 6], [22, 44]]) W.torch(L, x, z);
 }
-const heu = (W, i, x, z) => { i.add(latheG([[.95, 0], [.85, .5], [.5, 1.1], [0, 1.4]], 14, 1), 'heu', i.F.m(x, .05, z), { tint: [.8, .72, .56] }); W.solid(i.F, x, z, .6, .6, -1, 1.2, 0, { cam: false }); };
+const heu = (W, i, x, z) => { i.add(schober(), 'heu', i.F.m(x, .05, z, x * 3 + z, .9), { tint: [.9, .85, .76] }); W.solid(i.F, x, z, .6, .6, -1, 1.2, 0, { cam: false }); };
 function gaerten(W, L, R, frei) {
   const B = W.B, H = (x, z) => W.t.height(...L.p(x, z)) - L.y, K = [[.2, .3, .1], [.16, .26, .16], [.3, .36, .2], [.12, .22, .08], [.26, .3, .12], [.2, .24, .22]], BL = [[.5, .3, .62], [.85, .78, .3], [.86, .84, .78], [.66, .2, .24], [.35, .4, .72]];
   // Kräutergarten: vier mal vier Beete, umzäunt

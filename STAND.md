@@ -104,6 +104,7 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Schlafplätze** (`Bau.lager` in `js/bauhof.js`): Strohsack, Wolldecke und Kissen mit Falten statt flacher Kästen, eingesetzt in Laurissa, Burcheldon und im Schilflager.
 - **Lagerplatz des Heeres** (`Terrain.zertreten`, `heerteil.wiese`): Ohne Lager wächst dort Wiese mit Blumen, mit Lager ist der Boden zwischen den Zelten zertreten.
 - **Fensterläden** (`v_laden` in `js/materials.js`): lösen sich auf, sobald sie zwischen Kamera und Figur stehen.
+- **Heu** (`js/orte/heu.js`): Heuschober mit Halmen und Stange statt glatter Haufen; Heuboden mit Stiege in den Scheunen von Lindenau und im Auenhof, Licht fällt durch die Bretterritzen, oben kann man schlafen. Probelauf aller 144 Prüfungen (Stand Biber/Innenlicht): drei Meldungen, zwei davon im Prüfprogramm `tierbuch` (kannte die zehnte Seite nicht, ergänzt), eine nicht wiederholbar (Eichhörnchen lief weg).
 - **Holz**: Maserung läuft an Balken und schmalen Brettern immer längs (`faser` in `js/build.js`).
 - **Freie Sicht**: Gras direkt vor der Kamera duckt sich, Stämme direkt an der Kamera verschwinden ganz.
 - **Bögen**: Steinlagen laufen in Tor- und Fensterleibungen am Bogen entlang (`leibung` in `js/build.js`).

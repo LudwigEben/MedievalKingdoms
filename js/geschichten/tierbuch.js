@@ -31,7 +31,7 @@ const nodes = {
     { l: '[Hier auf den Abend warten]', if: G => G.q(id) === 3 && !abend(G), do: G => { G.gesch.tierbuch.los = 1; }, end: 1 },
     { l: 'Welche Seite?', if: G => G.q(id) === 99 && gemalt(G).length === K.length && !D(G).ihr, to: 'i1' },
     { l: 'Zeigt mir das Buch.', if: G => gemalt(G).length > 0, do: G => { G.gesch.tierbuch.auf = -1; }, end: 1 },
-    { l: 'Was fehlt Euch noch?', to: 'w1', if: G => G.q(id) && gemalt(G).length + gesehen(G).length < 9 },
+    { l: 'Was fehlt Euch noch?', to: 'w1', if: G => G.q(id) && gemalt(G).length + gesehen(G).length < K.length },
     { l: 'Ich lasse Euch arbeiten.', end: 1 }] },
   a1: { t: 'Ich habe noch nie einen gesehen. Ich war fünf, als mein Vater mich an der Pforte abgegeben hat. Seitdem kenne ich vierzehn Katzen, einen Ochsen und die Tauben. Bei den Tauben bin ich sehr gut.', o: [{ l: 'Und Ihr malt ein Buch über Tiere?', to: 'a2' }] },
   a2: { t: 'Der Abt hat es bestellt. Bruder Odalrich sagt, ein Bild muss nicht stimmen, es muss fertig werden. Seht Euch im alten Buch den Löwen an. Der hat das Gesicht von Bruder Ekbert.', o: [{ l: '[Den Löwen ansehen]', to: 'a3' }, { l: 'Und wenn ich für Euch hinsehe?', to: 'a4' }] },
