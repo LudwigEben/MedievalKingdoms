@@ -15,11 +15,20 @@ export function bogenG(L, y0, y1, n, w, th, s = .33) { const sh = new THREE.Shap
 /** Fläche mit Bild (0..1 je Wiederholung) */
 export function bildG(w, h, nx = 1, ny = 1) { const g = new THREE.PlaneGeometry(w, h, 1, 1), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * nx, 1 - (1 - u.getY(i)) * ny); return g; }
 /** Hängendes Tuch mit Falten: oben gerafft, unten weiter; Ursprung unten in der Mitte */
+/** Höhe eines gestopften Sacks: pralle Mitte, runde Kanten, Beulen; u und v von −1 bis 1 */
+const beule = (u, v, h, s) => h * Math.max(0, (1 - Math.abs(u) ** 5) * (1 - Math.abs(v) ** 9)) ** .36 * (.9 + .07 * Math.sin(u * 4.1 + s * 3 + v * 2.3) + .06 * Math.sin(v * 7.3 + s * 1.7) - .08 * Math.exp(-(u * u * 5 + (v + .1) ** 2 * 1.6)));
+const hoehenG = (n, m, f) => { const g = new THREE.PlaneGeometry(2, 2, n, m), p = g.attributes.position, t = g.attributes.uv; for (let i = 0; i < p.count; i++) { const [x, y, z] = f(p.getX(i), -p.getY(i)); p.setXYZ(i, x, y, z); t.setXY(i, x * 1.6, z * 1.6); } g.computeVertexNormals(); return g; };
+/** Strohsack, Kopfende bei −z */
+export const sackG = (w, l, h, s = 0) => hoehenG(12, 22, (u, v) => { const e = 1 + .02 * Math.sin(v * 11 + s) * Math.abs(u) ** 3; return [u * w / 2 * e, beule(u, v, h, s), v * l / 2]; });
+/** Wolldecke, über den Sack gebreitet: Falten längs und quer, die Ränder hängen herab */
+export const wolldeckeG = (w, l, h, s = 0) => hoehenG(20, 22, (u, v) => { const q = -.3 + (v + 1) / 2 * 1.31, a = Math.min(1, Math.abs(u) * 1.09), rand = Math.max(0, Math.abs(u) - .9) * 10, um = Math.max(0, .1 - (v + 1) / 2) * 10; return [u * w / 2 * 1.075 + .012 * Math.sin(q * 9 + s), Math.max(.012, beule(Math.sign(u) * Math.min(a, .985), Math.min(q, .985), h, s) + .02 + .009 * Math.sin(u * 7 + q * 5 + s) * Math.sin(q * 11 + s * 2) + um * (1 - um) * .07 - rand * h * .35), q * l / 2 + .02 * Math.sin(u * 3.1 + s) * (1 - q)]; });
 export function tuchG(w, h, falten = 7, saat = 1) { const g = new THREE.PlaneGeometry(w, h, falten * 6, 6), p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) { const x = p.getX(i) / w + .5, t = .5 - p.getY(i) / h, a = x * falten * PI * 2 + Math.sin(x * 9 + saat) * 1.3; p.setXYZ(i, p.getX(i) + Math.cos(a) * .012, p.getY(i) + h / 2 + Math.sin(a * .5 + saat) * .012 * t, Math.sin(a) * (.022 + .035 * t) + Math.sin(x * 5 + saat) * .03 * t); u.setXY(i, x * w * 1.4, (1 - t) * h * 1.4); } g.computeVertexNormals(); return g; }
 export class Bau {
   /** set: eigene Gruppe für Innenräume, nur in der Nähe sichtbar */
   constructor(W, F, o = {}) { this.W = W; this.F = F; this.set = o.set; this.mat = o.mat || 'stone'; this.tint = o.tint; this.th = o.th || .7; this.glas = o.glas === 'haut' ? ['lichthaut', 'pergament'] : ['lichtglas', 'glass']; }
   add(g, mat, m, o = {}) { this.W.B.add(g, mat, m, { ...(this.set && o.set === undefined ? { set: this.set } : {}), ...o }); }
+  /** Schlafplatz: Strohsack, Wolldecke, Kissen. Kopfende bei −z */
+  lager(x, y, z, ry = 0, o = {}) { const { w = .95, l = 1.9, h = .17, s = x * 3.1 + z * 1.7, sack = [.74, .66, .5], deck = [.5, .46, .38], kissen = [.8, .75, .63], ...r } = o, m = this.F.m(x, y, z, ry), q = m.clone().multiply(new THREE.Matrix4().makeRotationY(.12 * Math.sin(s * 5)).setPosition(0, h * .8, -l * .38)); this.add(sackG(w, l, h, s), 'decke', m, { tint: sack, noShadow: true, ...r }); this.add(wolldeckeG(w, l, h, s), 'decke', m, { tint: deck, ...r }); this.add(sackG(w * .62, l * .17, .1, s + 2), 'decke', q, { tint: kissen, noShadow: true, ...r }); }
   box(w, h, d, mat, x, y, z, ry = 0, o = {}) { this.add(boxG(w, h, d, o.s || .4, false), mat, this.F.m(x, y, z, ry), o); }
   /** Wand von a nach b. loch: u = Abstand von a, y ab Boden, tuer = begehbar */
   wand(x0, z0, x1, z1, h, o = {}) {
