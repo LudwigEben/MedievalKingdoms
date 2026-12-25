@@ -1,7 +1,7 @@
 // Klang: Musik, Umgebung, Geräusche. Startet erst nach einer Nutzereingabe.
 import { SYN, erzeuge, imArbeiter } from './klang.js';
 const SETS = { swing: 4, clash: 4, thud: 2, grunt: 5, die: 2, grass: 4, stone: 4, wood: 3, growl: 2 };
-const MUS = ['m_explore', 'm_battle', 'm_inn', 'm_bard', 'm_harvest'], AMB = ['birds', 'crickets', 'fire', 'river', 'rain', 'wind', 'crowd', 'grollen', 'choral', 'sturm'];
+const MUS = ['m_explore', 'm_battle', 'm_inn', 'm_bard', 'm_harvest', 'm_titel', 'm_still', 'm_trauer', 'm_dunkel', 'm_aufbruch', 'm_wunder'], AMB = ['birds', 'crickets', 'fire', 'river', 'rain', 'wind', 'crowd', 'grollen', 'choral', 'sturm'];
 const EINZELN = ['coins', 'book', 'page', 'door', 'cloth', 'belt', 'latch', 'click', 'draw', 'chop', 'item', 'lock', 'stones', 'whine', 'chest', 'anvil', 'thunder'], UHR = () => performance.now() / 1000;
 /** Eine Sekunde Stille als WAV: hält unter iPadOS die Tonausgabe auch dann offen, wenn der Browser die neuere Einstellung audioSession nicht kennt */
 const stille = () => { const n = 8000, b = new Uint8Array(44 + n), d = new DataView(b.buffer), s = (o, t) => [...t].forEach((c, i) => (b[o + i] = c.charCodeAt(0))); s(0, 'RIFF'); d.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); s(36, 'data'); d.setUint32(40, n, true); b.fill(128, 44); return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); };

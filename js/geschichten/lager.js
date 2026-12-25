@@ -65,7 +65,7 @@ export const lager = {
     get steht() { return !!this.G.S?.fl?.heerda; }
     get sperrt() { return !!(this.filmt || this.zeit); }
     fort() { super.fort(); this.H?.weg(); this.H = null; this.filmt = 0; this.zeit = 0; this.rosse = null; this.nah2 = 0; }
-    film(L, ende) { this.filmt = 1; this.K.szene(L, () => { this.filmt = 0; ende?.(); }); }
+    film(L, ende, musik) { this.filmt = 1; this.K.szene(L, () => { this.filmt = 0; ende?.(); }, musik); }
     /** Ein Dienst ist getan */
     dienst(k, w, seite, t) { const G = this.G; F(G)['h_' + k] = w; if (seite) G.wende(seite, t); G.xp(150); G.S.track = 'lager'; this.K.nach(1.2, () => G.step('lager', 1)); }
     // ---------- Einzug des Heeres
@@ -84,7 +84,7 @@ export const lager = {
           { d: 3.6, v: [() => new V3(W.p.x + 1.4, W.p.y + 2.6, W.p.z - 2)], a: [() => new V3(W.p.x, W.p.y + 2.4, W.p.z)], fov: [38, 32], wer: 'Wezilo', t: 'Ist da etwas, Hauptmann?', dabei: this.redet(W) },
           { d: 6.4, v: [() => new V3(HV.p.x + Math.sin(HV.ry + .3) * 2.6, HV.p.y + 2.55, HV.p.z + Math.cos(HV.ry + .3) * 2.6), () => new V3(HV.p.x + Math.sin(HV.ry + .25) * 2.1, HV.p.y + 2.55, HV.p.z + Math.cos(HV.ry + .25) * 2.1)], a: [() => new V3(HV.p.x, HV.p.y + 2.42, HV.p.z)], fov: [34, 26], wer: 'Volkmar', t: '(Er schaut. Lange.) Nichts. Ein Reh.', licht: () => new V3(HV.p.x + Math.sin(HV.ry + .8) * 2, HV.p.y + 3, HV.p.z + Math.cos(HV.ry + .8) * 2), dabei: this.redet(V) },
           { d: 5.4, zu: 1, v: [this.K.o(HL.x - 40, HL.z - 26, 9), this.K.o(HL.x - 36, HL.z - 22, 12)], a: [this.K.o(HL.x, HL.z, 3), this.K.o(HL.x, HL.z + 4, 4)], fov: [50, 56], t: 'Am Abend stehen die Zelte. Und an Eurem Sattel steckt eine blaue Feder.', los: s => { this.K.uhr(20.3, 'klar'); HV.steh('idle'); } }
-        ], () => { this.abraeum(V, W, HV, HW); this.H?.weg(); this.H = null; p.f.g.visible = true; G.musik = undefined; this.K.uhr(t0 < 6 || t0 > 20 ? 8 : t0, 'klar'); G.S.day = G.E.sky.day; p.place(...h0.slice(0, 3), h0[3]); p.cam.init = 0; los(); G.save('auto', true); });
+        ], () => { this.abraeum(V, W, HV, HW); this.H?.weg(); this.H = null; p.f.g.visible = true; G.musik = undefined; this.K.uhr(t0 < 6 || t0 > 20 ? 8 : t0, 'klar'); G.S.day = G.E.sky.day; p.place(...h0.slice(0, 3), h0[3]); p.cam.init = 0; los(); G.save('auto', true); }, 'm_dunkel');
       });
     }
     /** Aufspritzendes Wasser an der Furt */
@@ -113,7 +113,7 @@ export const lager = {
         { d: 3.6, v: [() => new V3(p.p.x + Math.sin(a + PI + .3) * 1.7, p.p.y + 1.6, p.p.z + Math.cos(a + PI + .3) * 1.7)], a: [() => new V3(p.p.x, p.p.y + 1.58, p.p.z)], fov: [36, 30], los: () => { p.ry = a + PI; }, t: 'Er hat Euch erkannt. Ihr seht es an seinen Schultern. Sie werden ganz weich.' },
         { d: 8.6, v: [() => new V3(v.p.x + Math.sin(a - .3) * 1.6, v.p.y + 1.62, v.p.z + Math.cos(a - .3) * 1.6)], a: [this.kopf(v, 1.62)], fov: [30, 25], wer: 'Volkmar', t: '(Zu einem Knecht, ohne den Blick abzuwenden:) Gebt dem neuen Fourier etwas Warmes. Er sieht aus, als hätte er lange nicht zu Hause gegessen.', licht: this.lampe(v), dabei: this.redet(v) },
         { d: 3.4, zu: 1, v: [() => new V3(v.p.x + Math.sin(a - .3) * 1.6, v.p.y + 1.62, v.p.z + Math.cos(a - .3) * 1.6), () => new V3(v.p.x + Math.sin(a - .4) * 3.4, v.p.y + 1.9, v.p.z + Math.cos(a - .4) * 3.4)], a: [this.kopf(v, 1.6)], fov: [30, 40], t: 'Dann liest er weiter.', dabei: () => { v.ry = a - 1.2; } }
-      ], () => { G.musik = undefined; p.cam.init = 0; G.xp(60); G.give('braten'); G.S.hp = p.maxHp; });
+      ], () => { G.musik = undefined; p.cam.init = 0; G.xp(60); G.give('braten'); G.S.hp = p.maxHp; }, 'm_dunkel');
     }
     // ---------- 2: Das Gespräch an der Linde
     an2() { const G = this.G; this.ex(LI[0] + 2.4, LI[1] + 2.4, 'Unter der Linde auf den Mittag warten', () => { G.fest('Vor dem Gespräch an der Linde'); this.linde(); }, { r: 6, pr: 2 }); G.ui.read('Zwei Zettel, derselbe Satz', 'Der eine kam mit einem Reiter, der andere mit einem Frosch in einem Korb. Auf beiden steht: „Morgen Mittag an der Linde. Ohne Waffen. Bringt den aus der Aue mit, dem glauben beide nicht, das ist gerecht.“'); }
@@ -131,7 +131,7 @@ export const lager = {
           this.gross(I, 'Ida', 'Über die Hühner. (Ihr Mund zuckt.) Gut. Wie viele Hühner, Herr Vogt?', { w: -.4, d: 5 }),
           { d: 5.6, v: [new V3(x + 9, y + 2, z + 9.6), new V3(x + 8, y + 1.7, z + 8.6)], a: [new V3(x + 2.4, y + 1.3, z + 3.8)], fov: [42, 36], t: 'Und dann lachen sie. Zuerst Wezilo, dann Marten, dann alle. Es ist das beste Geräusch seit Wochen.', los: s => { if (!s) { for (const q of [W, M, B]) q.spiel('yes', { speed: .9 }); V.spiel('talk'); } } },
           { d: 2.6, v: [new V3(x - 36, y + 3.2, z - 25), new V3(x - 33, y + 3, z - 23)], a: [new V3(x + 2, y + 1.6, z + 3)], fov: [34, 14], t: 'Erst wenn sie lachen.', los: s => { if (!s) { G.A.play('belt', { v: .8 }); G.A.play('herz', { v: 1 }); G.A.dumpf = 700; } } }
-        ], () => this.entscheid(LAE));
+        ], () => this.entscheid(LAE), 'm_still');
       });
     }
     /** Vier Sekunden: Wen decken? */
@@ -148,7 +148,7 @@ export const lager = {
         this.gross(V, 'Der Vogt', 'Das war keiner von meinen! Das war … Wer steht da drüben? Wer hat da drüben die Wache?', { w: .5, d: 5 }),
         ...(k === 'ida' ? [{ d: 5, v: [this.vorn(I, 1.6, .5)], a: [this.kopf(I)], fov: [36, 30], wer: 'Wezilo', t: '(Vom Boden, zwischen den Zähnen.) Der Hauptmann. Der Hauptmann hat da drüben die Wache.', licht: this.lampe(I) }] : [this.gross(W, 'Wezilo', '(Er ist weiß wie das Tuch in seiner Hand.) Der Hauptmann, Herr. Der Hauptmann hat da drüben die Wache.', { w: -.4, d: 5 })]),
         { d: 6.6, zu: 1, v: [this.K.o(x + 12, z + 14, 2.4), this.K.o(x + 26, z + 30, 12)], a: [new V3(x + 2, y + 1.4, z + 4), new V3(x + 1, y + 4, z + 2)], fov: [44, 56], t: 'Sie gehen auseinander, rückwärts, bis sie außer Schussweite sind. Die Bienen sind noch da. Es sind Hühner übrig geblieben, über die keiner mehr redet.', los: s => { if (!s) { G.A.play('horn', { v: .5, rate: .8 }); I.geh(x - 30, z + 8, 1.6); B.geh(x - 30, z + 10, 1.6); V.geh(x + 34, z, 1.6); if (k !== 'ida') W.geh(x + 34, z + 2, 1.6); } } }
-      ], () => { F(G).weziloZweifel = (F(G).weziloZweifel || 0) + 1; F(G).lindeOpfer = nm2; if (k === 'ida') G.wende(-.8, 'Ihr habt Ida gedeckt'); else if (k === 'vogt') G.wende(.8, 'Ihr habt den Vogt gedeckt'); G.xp(180); p.f.an.stop(0); p.cam.init = 0; G.musik = undefined; G.leise(() => { D(G).linde = 0; this.K.uhr(20.6, 'klar'); G.E.sky.cloud = .42; G.S.day = G.E.sky.day; G.setQ('lager', 3); G.save('auto', true); }); });
+      ], () => { F(G).weziloZweifel = (F(G).weziloZweifel || 0) + 1; F(G).lindeOpfer = nm2; if (k === 'ida') G.wende(-.8, 'Ihr habt Ida gedeckt'); else if (k === 'vogt') G.wende(.8, 'Ihr habt den Vogt gedeckt'); G.xp(180); p.f.an.stop(0); p.cam.init = 0; G.musik = undefined; G.leise(() => { D(G).linde = 0; this.K.uhr(20.6, 'klar'); G.E.sky.cloud = .42; G.S.day = G.E.sky.day; G.setQ('lager', 3); G.save('auto', true); }); }, 'm_dunkel');
     }
     // ---------- 3: Die Nacht vor der Schlacht
     an3() {
@@ -252,7 +252,7 @@ export const zeuge = {
         { d: 4.6, v: [() => new V3(x + 3, y + 1.4, z + 4.6)], a: [() => new V3(S.p.x, S.p.y + 1.5, S.p.z)], fov: [44, 36], wer: goz ? 'Der Fremde' : 'Ein Bogenschütze', t: 'Ihr sprecht wieder mit dem Holz, Herr.', los: s => { S = this.S = this.stat(goz ? { ...KN.gozwin } : RIED(0, { weapon: null, bow: 'bogen', hood: 1, cloak: '#15130f' }), x - 4.4, z - 1.2, 1.2, { n: goz ? 'Der Fremde' : 'Ein Bogenschütze' }); if (!s) { G.A.play('stones', { v: .5 }); V.steh('idle'); } }, licht: () => new V3(S.p.x + 1, S.p.y + 2, S.p.z + 1) },
         { d: 7.4, v: [this.vorn(V, 1.9, .5), this.vorn(V, 1.5, .4)], a: [this.kopf(V)], fov: [38, 30], wer: 'Volkmar', t: '(Seine Stimme ist jetzt eine andere.) Wenn sie miteinander reden, reden sie irgendwann über mich. Also: an der Linde. Erst wenn sie lachen. Wer lacht, sieht nicht zu den Erlen.', dabei: this.redet(V), licht: this.lampe(V), los: s => { V.ry = -1.2; } },
         ...(mit ? [{ d: 5.6, v: [() => new V3(W.p.x - 1.7, W.p.y + .75, W.p.z - 1.9)], a: [() => new V3(W.p.x, W.p.y + .98, W.p.z)], fov: [38, 30], t: 'Neben Euch hat Wezilo aufgehört zu atmen. Er hält seinen Helm mit beiden Händen fest, damit er nicht klappert.', licht: () => new V3(W.p.x - 1.5, W.p.y + 1.7, W.p.z - 1) }] : [])
-      ], () => { this.filmt = 0; this.wahl(V, S, W, mit); });
+      ], () => { this.filmt = 0; this.wahl(V, S, W, mit); }, 'm_trauer');
     }
     wahl(V, S, W, mit) {
       const G = this.G, N = { n: '', D: { r: '' }, p: V.p, headY: 1.5 }; S.geh(KR[0] - 26, KR[1] - 14, 2); V.ry = -.6; const aus = (w, s, t) => { this.K.nach(1.2, () => G.leise(() => { F(G).eid = mit ? 2 : 1; if (mit) F(G).weziloZweifel = (F(G).weziloZweifel || 0) + 3; G.musik = undefined; this.K.uhr(5.8, 'klar'); G.S.day = G.E.sky.day; G.pl.f.an.base('idle', .1); G.setQ('zeuge', 99); G.gesch.lager.dienst('zeuge', w, s, t); if (mit) this.K.nach(4, () => G.ui.read('Wezilos Zettel', '„Ich habe heute Nacht alles aufgeschrieben und von zwei Mann unterschreiben lassen, die nicht lesen können. Sie haben gefragt, was es ist. Ich habe gesagt: ein Rezept. Behaltet das. Wenn es so weit ist, sage ich es laut. W.“')); })); };
@@ -317,7 +317,7 @@ export const pferde = {
           { d: 4.4, v: [() => M().add(new V3(-9, 3.2, 9))], a: [() => M().add(new V3(0, 1, 0))], fov: [56, 50], wackel: .04, dabei: dt => this.hufe(dt, L), t: 'Dreißig Pferde haben denselben Gedanken.' },
           { d: 5.6, v: [this.K.o(-21, 251, .7), this.K.o(-24, 252, .9)], a: [() => M().add(new V3(0, 1, 0))], fov: [50, 42], dabei: dt => this.hufe(dt, L), los: () => { L.forEach((h, i) => { if (h.p.x > 26) { h.place(10 + (i % 5) * 2.8, 261 + (i % 3) * 1.8, -PI / 2); h.v0 = 9; h.kk = 5; h.gg(); } }); } },
           { d: 6, zu: 1, v: [this.K.o(-92, 304, 1.1), this.K.o(-96, 306, 2.2)], a: [() => M().add(new V3(0, 1.2, 0)), () => M().add(new V3(0, 2.4, 0))], fov: [46, 40], dabei: dt => this.hufe(dt, L), los: () => { L.forEach((h, i) => { if (h.p.x > -44) { h.place(-40 + (i % 5) * 2.8, 270 + (i % 3) * 2.4, -PI / 2); h.v0 = 9; h.kk = 7; h.gg(); } }); }, t: 'Sie laufen über die Wiese, in das erste Licht und hinaus aus dieser Geschichte. Keiner holt sie ein. Es versucht auch keiner.' }
-        ], () => { this.wild = 0; G.musik = undefined; F(G).h_pferde = 1; const q = this.G.E.world.spots.lg_wart; void q; p.place(HL.x + 42, HL.z + 10, .5); p.cam.init = 0; G.setQ('pferde', 99); G.gesch.lager.dienst('pferde', 1, -1.2, 'Die Pferde sind frei'); });
+        ], () => { this.wild = 0; G.musik = undefined; F(G).h_pferde = 1; const q = this.G.E.world.spots.lg_wart; void q; p.place(HL.x + 42, HL.z + 10, .5); p.cam.init = 0; G.setQ('pferde', 99); G.gesch.lager.dienst('pferde', 1, -1.2, 'Die Pferde sind frei'); }, 'm_aufbruch');
       });
     }
     hufe(dt, L) { const G = this.G; if ((this.ht = (this.ht || 0) - dt) > 0) return; this.ht = .06; for (let k = 0; k < 4; k++) { const h = L[R() * L.length | 0]; if (h.v0 < 3) continue; const nass = Math.abs(h.p.x - FU[0]) < 8 && Math.abs(h.p.z - FU[1]) < 12; if (nass) for (let i = 0; i < 6; i++) G.E.fx.emit({ x: h.p.x + R() - .5, y: .7, z: h.p.z + R() - .5, vx: -2 - R() * 2, vy: 2 + R() * 2.4, vz: (R() - .5) * 2.4, g: -8, s0: .06, s1: .18, l: .7, a: .55, r: .75, gC: .82, b: .86 }); else G.E.fx.burst(h.p.x, h.p.y + .1, h.p.z, 'staub'); } if (R() < .5) G.A.play('thud', { v: .28, rate: 1.1 + R() * .5 }); }

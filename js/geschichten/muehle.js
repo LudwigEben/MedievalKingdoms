@@ -107,7 +107,7 @@ class Ablauf extends Geschichte {
         { d: 5, v: [o(.35, .52, -.5), o(.22, .46, -.42)], a: [o(-.03, 0, -.12)], fov: [36, 30], wer: 'Großmutter Ava', t: '„Mühle.“', los: () => { v[0] = 0; v[1] = 1; v[14] = 0; this.steine(v); G.A.play('stones', { v: .6, rate: 1.9 }); G.A.play('herz', { v: .4 }); }, dabei: () => { A.redet = 1; } },
         { d: 6.5, v: [o(1.9, .7, -1.5), o(2.3, .8, -1.9)], a: [o(-.25, .4, .35)], fov: [46, 44], wer: 'Bruder Rothard', t: '„Gut gespielt. Noch eine?“', dabei: () => { O.redet = 1; } },
         { d: 7.5, zu: 1, v: [o(-3, 1.1, -5), o(-4.6, 3.2, -9)], a: [o(0, .3, .5), o(0, 1.1, 2)], fov: [46, 52], t: 'Die Kaiserin, Kunigunde und der Bischof sahen zu. Keiner von ihnen hat gebissen.' }
-      ], () => { this.film = 0; A.weg?.(); O.weg?.(); a.hidden = r.hidden = false; this.K.uhr(19.6); G.S.fl.muTag = G.E.sky.day; G.give('hornknopf'); if (fl(G, 'muAbt') === 'heimlich') G.wende(-.4, 'Einen Mönch entführt'); else G.wende(.3, 'Um Erlaubnis gefragt'); this.ende('Zwei alte Leute sitzen am Weiher und spielen. Es steht eins zu null.', { titel: 'Der neunte Stein', xp: 260 }); });
+      ], () => { this.film = 0; A.weg?.(); O.weg?.(); a.hidden = r.hidden = false; this.K.uhr(19.6); G.S.fl.muTag = G.E.sky.day; G.give('hornknopf'); if (fl(G, 'muAbt') === 'heimlich') G.wende(-.4, 'Einen Mönch entführt'); else G.wende(.3, 'Um Erlaubnis gefragt'); this.ende('Zwei alte Leute sitzen am Weiher und spielen. Es steht eins zu null.', { titel: 'Der neunte Stein', xp: 260 }); }, 'm_still');
     });
   }
   /** Der Knopf weicht dem echten Stein */

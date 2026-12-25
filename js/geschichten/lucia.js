@@ -33,7 +33,7 @@ export class Lucia extends Geschichte {
   get sperrt() { return [1, 3, 8, 9, 10, 11, 12].includes(this.st) || !!this.filmt; }
   get P() { return this.G.pl; }
   tod() { this.G.probe = null; }
-  szene(L, ende) { this.filmt = 1; this.K.szene(L, () => { this.filmt = 0; ende?.(); }); }
+  szene(L, ende, musik) { this.filmt = 1; this.K.szene(L, () => { this.filmt = 0; ende?.(); }, musik); }
   fort() {
     const G = this.G; super.fort(); this.filmt = 0; if (!this.aktiv) return; this.aktiv = 0; this.S1 = null; G.ui.lage(null); for (const f of this.sprn || []) G.winter.hebe(f); this.sprn = []; for (const c of this.kol || []) c.on = false; this.kol = []; this.V = this.B = this.E = this.M = this.Vr = this.Gr = null; this.baelle = []; G.wurf = null; G.leihRoss = 0; G.probe = null; if (G.pl.last) G.pl.last = 0; G.winter.sturm = 0; const f = document.querySelector('#frost'); if (f) f.style.opacity = 0; if (G.hartwig && this.hartwigWeg) { G.hartwig.hidden = false; this.hartwigWeg = 0; } G.pl.f.g.visible = true; this.eisWeg(); this.schein_ = null; this.ex9 = this.ex12 = this.ex14 = this.ex3 = null; this.fertig3 = this.kr = this.falsch = this.aus14 = this.gs = 0; this.nt = this.b11 = this.b12 = undefined; if (this.sonne) { G.E.sky.u.uHa.value = 0; this.sonne = 0; } this.filmt = 0;
   }
@@ -95,7 +95,7 @@ export class Lucia extends Geschichte {
       const x = p.p.x, z = p.p.z; p.f.g.visible = false; for (const b of this.baelle) this.meshweg(b.m); this.baelle = []; const nase = () => new V3(B.p.x + Math.sin(B.ry) * .12, B.p.y + 1.5, B.p.z + Math.cos(B.ry) * .12); V.place(X(4.6), Z(3), -2.3); V.steh('idle'); let klecks;
       this.szene([
         { d: 2.6, v: [this.vorn(B, 3.6, .2, 1.4), this.vorn(B, 2.7, .15, 1.45)], a: [this.kopf(B, 1.45)], fov: [40, 36], wer: 'Bertha', t: 'So, ihr zwei. Das Essen ist f', licht: this.lampe(B), dabei: (dt, k) => { this.redet(B)(dt); this.fliegt(dt); if (k > .72 && !klecks) { klecks = 1; const n = nase(), s = this.vorn(B, 5, .1, 1.8)(); this.ball({ p: new V3(s.x, B.p.y, s.z), ry: B.ry + PI }, n, 16); } } },
-        { d: 4.2, v: [this.vorn(B, 1.5, .12, 1.48)], a: [nase], fov: [34, 30], licht: this.lampe(B), los: s => { for (const b of this.baelle) this.meshweg(b.m); this.baelle = []; const k = this.sn = new THREE.Mesh(haufen(.05, .042, .035, 6), schneeMat()); k.position.copy(nase()); k.position.y += .02; this.mesh(k); if (!s) { const n = nase(); this.platz(n.x, n.y, n.z); G.musik = null; } }, dabei: (dt, k) => { if (k > .6) this.sn.position.y -= dt * .5; } },
+        { d: 4.2, v: [this.vorn(B, 1.5, .12, 1.48)], a: [nase], fov: [34, 30], licht: this.lampe(B), los: s => { for (const b of this.baelle) this.meshweg(b.m); this.baelle = []; const k = this.sn = new THREE.Mesh(haufen(.05, .042, .035, 6), schneeMat()); k.position.copy(nase()); k.position.y += .02; this.mesh(k); if (!s) { const n = nase(); this.platz(n.x, n.y, n.z); G.musik = null; } }, dabei: (dt, k) => { if (k > .6 && k < 1) this.sn.position.y -= dt * .5; } },
         { d: 3, v: [this.vorn(B, 1.5, .12, 1.48)], a: [nase], fov: 32, wer: 'Bertha', t: 'Wer war das?', licht: this.lampe(B), dabei: this.redet(B), los: () => { this.meshweg(this.sn); } },
         this.gross(V, 'Volkmar', 'Das war ich. Ich bin der Ältere. Ich nehme das auf mich.', { d: 5, los: s => { if (!s) this.K.nach(3.2, () => V.spiel('yes', { speed: 1 })); } }),
         this.gross(B, 'Bertha', 'Dir glaubt man auch alles, Volkmar von der Aue. (Sie wischt sich die Nase ab und lacht.) Zehn Minuten. Und Schnee von den Stiefeln!', { d: 6.4 })
@@ -119,7 +119,7 @@ export class Lucia extends Geschichte {
       { d: 2.4, v: [this.vorn(this.E, 1.7, .5, 1.5)], a: [this.kopf(this.E)], fov: 36, licht: this.lampe(this.E), los: s => { if (!s) G.musik = null; } },
       { d: 6, v: [() => new V3(T.x + 1.2, h.p.y + 1, T.z + 8), () => new V3(T.x + .8, h.p.y + 1.25, T.z + 5)], licht: () => new V3(T.x + 1.6, h.p.y + 2.2, T.z + 3), a: [() => new V3(h.p.x, h.p.y + 1.35, h.p.z)], fov: [44, 36], t: 'Am Tor steht eine Stute. Sie dampft. Die Zugriemen hängen zerrissen im Schnee.', los: s => { if (!s) this.K.nach(1, () => G.A.play('wiehern', { v: .5, rate: .85 })); } },
       this.gross(this.E, 'Emicho', 'Grete. (Er bekreuzigt sich.) Das ist unsere Grete. Die hat man uns im September aus dem Stall gestohlen.', { d: 5.6 })
-    ], () => { p.f.g.visible = true; this.weiter(3); });
+    ], () => { p.f.g.visible = true; this.weiter(3); }, 'm_dunkel');
   }
   /** Zerrissenes Zuggeschirr: Kummet, zwei schleifende Riemen */
   geschirr(h) { const m = new THREE.MeshStandardMaterial({ color: 0x3a2413, roughness: .8 }), g = new THREE.Group(), k = new THREE.Mesh(new THREE.TorusGeometry(.36, .055, 8, 22), m); k.scale.set(.82, 1.12, 1); k.position.set(0, 1.12, .52); k.rotation.x = -.35; g.add(k); for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([[s * .3, 1.1, .5], [s * .36, .95, 0], [s * .38, .62, -.55], [s * .42, .06, -1], [s * .5 + .1, .03, -1.7 - s * .3]].map(v => new V3(...v))); const t = new THREE.Mesh(new THREE.TubeGeometry(c, 18, .018, 5), m); t.castShadow = true; g.add(t); } h.f.g.add(g); return g; }
@@ -142,7 +142,7 @@ export class Lucia extends Geschichte {
       a: { t: 'Emicho sagt, wir sollen die Riegel vorlegen. Es sind Diebe, sagt er. Er hat recht. Es sind Diebe.', o: [{ l: 'Da draußen ist ein Kind, Volkmar.', to: 'b' }, { l: 'Es ist dein Pferd. Und deine Entscheidung.', to: 'c' }, { l: '[Nach Norden sehen, wo es dunkel wird]', to: 'd' }] },
       b: { t: 'Ja. (Er steckt den Fäustling unter das Hemd, dahin, wo es warm ist.) Diebe frieren auch. Sattel Alma, ich nehme den Braunen.', o: [{ l: '[Zum Stall gehen]', end: 1 }] }, c: { t: 'Mein Pferd. (Er streicht Grete über die Nase.) Sie ist drei Stunden durch den Schnee nach Hause gelaufen. Dann werden wir wohl eine nach draußen schaffen. Sattel Alma.', o: [{ l: '[Zum Stall gehen]', end: 1 }] },
       d: { t: 'Ich weiß. Ich sehe es auch. (Er holt schon den Sattel.) Mutter hätte uns beide verdroschen, wenn wir jetzt essen gingen. Sattel Alma.', o: [{ l: '[Zum Stall gehen]', end: 1 }] }
-    }, 'a', () => { this.D.f4 = 1; this.vorbereitet(); }); });
+    }, 'a', () => { this.D.f4 = 1; this.vorbereitet(); }); }, 'm_still');
   }
   /** Eines passt noch hinter den Sattel */
   vorbereitet() {
@@ -189,7 +189,7 @@ export class Lucia extends Geschichte {
     ], () => { p.f.g.visible = true; this.meshweg(b); V.steh('idle'); this.stell(L.p.x - 2.6, L.p.z + 1.6, 1.9); this.sprich(V, {
       a: { t: 'Weiter. Sie hat zwei Stunden Vorsprung und die kürzeren Beine.', o: [{ l: 'Was war das für ein Brief?', to: 'b', do: () => { this.D.brief = 'gefragt'; } }, { l: '[Schweigen und die Laterne heben]', to: 'c', do: () => { this.D.brief = 'gesehen'; } }] },
       b: { t: 'Ein Geleitbrief vom Falkenstein. Bei einem, der kein Paar Handschuhe hat. (Er zuckt die Achseln.) Gefunden, wahrscheinlich. Ich bringe ihn dem Grafen. Komm.', o: [{ l: '[Den kleinen Spuren folgen]', end: 1 }] }, c: { t: '(Er sieht Euch einen Augenblick zu lange an.) Nichts, was heute wichtig ist. Komm. Und bleib im Licht.', o: [{ l: '[Den kleinen Spuren folgen]', end: 1 }] }
-    }, 'a', () => { G.A.play('heulen', { v: .9, rate: 1.05 }); this.wart(1, () => G.leise(() => this.weiter(8))); }); });
+    }, 'a', () => { G.A.play('heulen', { v: .9, rate: 1.05 }); this.wart(1, () => G.leise(() => this.weiter(8))); }); }, 'm_dunkel');
   }
 }
 for (const T of [Eis, Sturm]) for (const k of Object.getOwnPropertyNames(T.prototype)) if (k !== 'constructor') Object.defineProperty(Lucia.prototype, k, Object.getOwnPropertyDescriptor(T.prototype, k));

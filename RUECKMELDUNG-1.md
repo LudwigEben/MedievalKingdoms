@@ -26,3 +26,7 @@ Was gefällt und bleiben soll: die Geschichte, die Spurensuche, die guten Erklä
 ## Arbeitsweise
 
 Du darfst und sollst alle kostenlosen und legalen Ressourcen und KI-Dienste nutzen, ohne dass mir Kosten entstehen; für alles im Spiel gelten die Lizenzregeln in A.5 des Auftrags. Veröffentliche jeden behobenen Punkt sofort auf main (vorher node tools/fassung.mjs ausführen), damit ich ihn am iPad testen kann. Sage offen, was du ohne iPad nicht prüfen kannst, und nenne mir dafür die Testschritte. Danach arbeite nach STAND.md weiter.
+
+## Nachtrag
+
+Beim Speichersparen soll die sichtbare Grafikqualität auf meinem iPad erhalten bleiben. Spare zuerst dort, wo man nichts sieht (Ton, ungenutzte oder ferne Inhalte, Puffer, Texturkompression). Ist eine sichtbare Einbuße unvermeidlich, zeige mir vorher Vergleichsbilder und frage mich. Die sparsame Stufe bleibt ein Notbehelf, nicht der Normalfall.

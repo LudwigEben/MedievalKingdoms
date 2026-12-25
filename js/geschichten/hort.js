@@ -134,7 +134,7 @@ class Ablauf extends Geschichte {
         { d: 6, v: [o(-.2, 1.65, .4), o(-.55, 1.6, .1)], a: [o(-1.8, 1.45, -1.1), o(-1.8, 1.45, -.2)], fov: [44, 38], t: 'Auf dem Brett stehen sieben kleine Schiffe. Eines für jedes Jahr.' },
         { d: 5.6, v: [o(.95, 1.4, -2.75), o(.8, 1.4, -2.65)], a: [kopf], fov: [38, 32], wer: 'Ein alter Mann', t: '„Ich habe ihn wieder. Seit Ostern. Ich sage es ihr morgen.“', dabei: redet, licht: o(.6, 1.9, -2.7), los: () => W.spiel('interact', { speed: .5 }) },
         { d: 4.2, v: [o(.3, 1.6, 2.6), o(.3, 1.6, 2)], a: [kopf], fov: [44, 40], wer: 'Ein alter Mann', t: '„Ihr könnt hereinkommen. Da draußen zieht es.“', los: () => { W.ry = F.r; W.sync?.(); }, dabei: redet }
-      ], () => { const [a, b] = F.p(.25, .35); this.stell(a, b, F.r + PI, F.y + .06); W.ry = F.r; this.film = 0; this.film2 = 1; this.beichte(W); });
+      ], () => { const [a, b] = F.p(.25, .35); this.stell(a, b, F.r + PI, F.y + .06); W.ry = F.r; this.film = 0; this.film2 = 1; this.beichte(W); }, 'm_still');
     });
   }
   beichte(W) {
@@ -165,7 +165,7 @@ class Ablauf extends Geschichte {
         { d: 3.6, v: [rel(A, -4.5, 1.1, -3), rel(A, -4, 1, -2)], a: [rel(A, 0, .4, 0)], fov: [48, 52], wackel: .05, wer: 'Bodo', t: '„Nach Regen, Herr.“', los: x => { if (!x) for (const b of [A, B]) b.see = 1.5; } },
         { d: 3.4, schwarz: 0, wackel: .06, v: [V(-396, .3, 24)], a: [V(-430, -.8, 38)], fov: [40, 34], los: x => { if (!x) { donner(1); G.A.play('platsch', { v: 1 }); this.K.nach(.5, () => um()); } else um(); }, t: 'Dann ist nur noch eine Laterne da. Dann keine.' },
         { d: 6, v: [this.vorn(Gi, 1.9, .5), this.vorn(Gi, 1.6, .4)], a: [this.kopf(Gi)], fov: [40, 35], wer: 'Gisla', t: '„In den Kahn! Bringt sie zum Licht, dort ist Grund! Und denkt daran: zuerst den, der nicht ruft!“', dabei: this.redet(Gi), licht: this.lampe(Gi) }
-      ], () => { um(); this.film = 0; Ru.weg(); this.fig = this.fig.filter(q => q !== Ru); this.start4({ Li, Bo, Gr, Gi }); });
+      ], () => { um(); this.film = 0; Ru.weg(); this.fig = this.fig.filter(q => q !== Ru); this.start4({ Li, Bo, Gr, Gi }); }, 'm_dunkel');
     });
   }
   start4({ Li, Bo, Gr, Gi }) {
@@ -196,7 +196,7 @@ class Ablauf extends Geschichte {
         { d: 6, v: [this.vorn(Gi, 1.5, -.35, 1.5), this.vorn(Gi, 1.3, -.3, 1.5)], a: [this.kopf(Gi, 1.5)], fov: [36, 31], wer: 'Gisla', t: d.gisla ? '„Ich weiß. Ich weiß es seit gestern. Ich wollte, dass du es sagst.“' : '„Sieben Jahre Aale, Vater. Sieben Jahre, und nicht ein einziger Aal.“', dabei: rd(Gi), licht: this.lampe(Gi, -.8) },
         { d: 6.4, v: [o(3.5, 1.55, 6.6), o(2.9, 1.5, 6.2)], a: [o(.3, 1.3, 4.9)], fov: [44, 38], wer: 'Hartlieb', t: '„Er lag im Netz. Zwischen zwei Barben.“ Er macht die Hand auf.', dabei: rd(W), los: x => { if (!x) W.spiel('interact', { speed: .6 }); } },
         { d: 7.5, titel: 1, zu: 1, v: [o(5, 1.6, 12), o(9, 3.4, 20)], a: [o(0, 1.6, 4)], fov: [48, 46], t: 'Irgendwann hört es auf zu regnen. Es merkt keiner.', los: () => { G.E.sky.setWeather('klar'); } }
-      ], () => { this.film = 0; this.film0 = 0; this.K.uhr(6.6, 'klar'); G.S.hp = Math.max(G.S.hp, G.pl.maxHp * .6); if (tot) G.wende(-.2, 'Bodo ist ertrunken'); G.xp(tot ? 120 : 220); const [x, z] = F.p(1.6, 5.2); this.stell(x, z, F.r + PI); this.weiter(5); });
+      ], () => { this.film = 0; this.film0 = 0; this.K.uhr(6.6, 'klar'); G.S.hp = Math.max(G.S.hp, G.pl.maxHp * .6); if (tot) G.wende(-.2, 'Bodo ist ertrunken'); G.xp(tot ? 120 : 220); const [x, z] = F.p(1.6, 5.2); this.stell(x, z, F.r + PI); this.weiter(5); }, 'm_trauer');
     });
   }
   an5() { const G = this.G; G.gisla.hidden = false; const b = G.boote.hol('laurissa'); if (dist2(G.pl.p.x, G.pl.p.z, INSEL.x, INSEL.z) < 70 && b && dist2(b.p.x, b.p.z, INSEL.x, INSEL.z) > 60 && G.pl.mount !== b) { b.p.set(-476.4, WATER, 100.6); b.ry = -PI / 2; b.setze(0); } }
@@ -210,7 +210,7 @@ class Ablauf extends Geschichte {
         { d: 6.5, auf: 1, v: [V(-372, 2.6, 33), V(-376, 2, 30)], a: [V(-392, -.6, 20)], fov: [48, 42], t: 'Sie sind aus dem Kloster gekommen, aus Lindenau, sogar aus Heppenheim. Jeder trägt ein Brettchen und eine Kerze.' },
         { d: 5.6, v: [V(-396.8, .7, 21.4), V(-396.4, .75, 21)], a: [this.kopf(this.FW)], fov: [42, 36], wer: 'Hartlieb', t: '„Für Irmingard. Du musst dich nicht beeilen.“', dabei: this.redet(this.FW), los: x => { this.FW.spiel('pickup', { speed: .8 }); if (!x) this.K.nach(1.4, () => G.A.play('platsch', { v: .15, rate: 1.7 })); this.li.setz(this.li.L[0], -396, 19); } },
         ...(tot ? [{ d: 5.4, v: [() => V(this.FL.p.x - 1.9, this.FL.p.y + 1.4, 26), () => V(this.FL.p.x - 1.6, this.FL.p.y + 1.4, 26.3)], a: [this.kopf(this.FL)], fov: [40, 34], wer: 'Ladewig', t: '„Für Bodo. Du hattest recht. Es hat nach Regen gerochen.“', dabei: this.redet(this.FL), licht: this.lampe(this.FL) }] : [])
-      ], () => { this.film = 0; this.meins = 1; this.K.nach(.1, () => this.sprich(this.FG, { a: { t: '(Gisla gibt Euch ein Brettchen. Die Kerze darauf brennt schon.) Ihr müsst nicht sagen, für wen. Die meisten sagen es trotzdem.', o: [...(tot ? [{ l: '„Für Bodo.“', do: () => { d.fuer = 'bodo'; }, end: 1 }] : []), { l: '„Für einen, dem ich nicht helfen konnte.“', do: () => { d.fuer = 'einer'; }, end: 1 }, { l: '„Für alle, die noch unterwegs sind.“', do: () => { d.fuer = 'alle'; }, end: 1 }, { l: '[Das Licht aufs Wasser setzen und schweigen]', do: () => { d.fuer = 'still'; }, end: 1 }] } }, 'a', () => this.schluss())); });
+      ], () => { this.film = 0; this.meins = 1; this.K.nach(.1, () => this.sprich(this.FG, { a: { t: '(Gisla gibt Euch ein Brettchen. Die Kerze darauf brennt schon.) Ihr müsst nicht sagen, für wen. Die meisten sagen es trotzdem.', o: [...(tot ? [{ l: '„Für Bodo.“', do: () => { d.fuer = 'bodo'; }, end: 1 }] : []), { l: '„Für einen, dem ich nicht helfen konnte.“', do: () => { d.fuer = 'einer'; }, end: 1 }, { l: '„Für alle, die noch unterwegs sind.“', do: () => { d.fuer = 'alle'; }, end: 1 }, { l: '[Das Licht aufs Wasser setzen und schweigen]', do: () => { d.fuer = 'still'; }, end: 1 }] } }, 'a', () => this.schluss())); }, 'm_trauer');
     });
   }
   schluss() {
@@ -221,7 +221,7 @@ class Ablauf extends Geschichte {
       { d: 9, v: [V(-404, -.55, 36), V(-416, -.4, 40)], a: [V(-440, -.9, 30), V(-470, -.4, 60)], fov: [56, 60], los: x => { this.li.streu(); if (!x) this.K.nach(3, () => G.A.play('glocke', { v: .35, rate: 1.18, x: -503, z: 95, weit: 1 })); } , t: 'Drüben auf der Insel brennt die Laterne. Heute ist sie nicht allein.' },
       { d: 6.4, v: [V(-393.9, .75, 16.6), V(-393.6, .75, 16.9)], a: [V(-392.9, .55, 19.5)], fov: [42, 35], t: ri, licht: V(-394.4, 1.5, 17.6) },
       { d: 11, titel: 1, zu: 1, linear: 1, v: [V(-398, 1, 14), V(-384, 21, -8)], a: [V(-424, -1, 30), V(-446, -4, 52)], fov: [52, 58], t: 'Das Lied vom versunkenen Gold hat sechstausend Tote. Dieses hier hat hundert Lichter. Es wird nie jemand aufschreiben.' }
-    ], () => { this.film = 0; this.meins = 0; const li = this.li; this.li = null; d.nacht = G.E.sky.day; G.musik = undefined; G.give('schiffchen8'); this.ende('Das Licht auf der Insel brennt weiter. Wer nachts auf dem Rhein ist, hält darauf zu.', { titel: 'Das Licht auf dem Wasser', xp: 300, gold: 0 }); this.K.nach(.05, () => { if (this.li) li.weg(); else this.li = li; }); this.stell(-391.6, 20.2, -PI / 2, WATER + .5); G.ui.note('Der Kahn liegt am Steg. Rudert ruhig noch einmal hinaus.', ''); });
+    ], () => { this.film = 0; this.meins = 0; const li = this.li; this.li = null; d.nacht = G.E.sky.day; G.musik = undefined; G.give('schiffchen8'); this.ende('Das Licht auf der Insel brennt weiter. Wer nachts auf dem Rhein ist, hält darauf zu.', { titel: 'Das Licht auf dem Wasser', xp: 300, gold: 0 }); this.K.nach(.05, () => { if (this.li) li.weg(); else this.li = li; }); this.stell(-391.6, 20.2, -PI / 2, WATER + .5); G.ui.note('Der Kahn liegt am Steg. Rudert ruhig noch einmal hinaus.', ''); }, 'm_titel');
   }
   // ---------- Wettfahrt gegen Gisla
   wette() {

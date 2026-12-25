@@ -13,7 +13,7 @@ export class Geschichten {
   constructor(G) { this.G = G; this.L = []; for (const m of MODULE) if (m.Ablauf) { const a = this[m.id] = new m.Ablauf(G); a.id = m.id; this.L.push(a); } }
   start() { const G = this.G; G.S.g ??= {}; for (const a of this.L) { a.fort(); a.st = undefined; } }
   leer() { for (const a of this.L) { a.fort(); a.st = undefined; } }
-  update(dt) { const G = this.G; if (G.regie.aus && !this.immer) return; for (const a of this.L) { const st = G.q(a.id); if (st !== a.st) { const alt = a.st; if (a['bleibt' + st] !== alt || alt === undefined) a.fort(); a.st = st; a.uhr = 0; a['an' + st]?.(alt); } a.uhr += dt; if (a.st) { for (const x of [...a.abl]) if (!x.aus) x.update?.(dt); a['takt' + a.st]?.(dt); } a.immer?.(dt); } }
+  update(dt) { const G = this.G; if (G.regie.aus && !this.immer) return; for (const a of this.L) { const st = G.q(a.id); if (st !== a.st) { const alt = a.st; if (a['bleibt' + st] !== alt || alt === undefined) a.fort(); a.st = st; a.uhr = 0; a['an' + st]?.(alt); } if (!G.regie.wartet) a.uhr += dt; if (a.st) { for (const x of [...a.abl]) if (!x.aus) x.update?.(dt); a['takt' + a.st]?.(dt); } a.immer?.(dt); } }
   tod() { for (const a of this.L) if (a.st && a.st !== 99) a.tod?.(); }
   /** Läuft gerade etwas, das sich nicht speichern lässt? */
   get sperrt() { return this.L.some(a => a.sperrt); }

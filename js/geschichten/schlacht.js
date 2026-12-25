@@ -17,7 +17,7 @@ export const schlacht = {
   Ablauf: class extends Geschichte {
     get sperrt() { return this.st > 0 && this.st < 99; }
     fort() { super.fort(); const G = this.G; this.H?.weg(); this.H = null; this.OL = this.RL = null; this.filmt = 0; this.an_ = 0; this.V = this.HV = this.I = this.B = this.VO = this.W = null; if (this.nebel) { G.E.sky.nebelPlus = 0; this.nebel = 0; } G.ui?.lage?.(null); if (this.weg0) { for (const p of this.weg0) p.hidden = false; this.weg0 = null; } }
-    film(L, ende) { this.filmt = 1; this.K.szene(L, () => { this.filmt = 0; ende?.(); }); }
+    film(L, ende, musik) { this.filmt = 1; this.K.szene(L, () => { this.filmt = 0; ende?.(); }, musik); }
     tod() { this.G.musik = undefined; }
     beginn(wo) { const G = this.G; this.D.wo = wo; const k = kraefte(G); this.D.o = k.o; this.D.r = k.r; G.setQ('schlacht', 1); }
     // ---------- Aufstellung
@@ -47,7 +47,7 @@ export const schlacht = {
         { d: 6, v: [this.vorn(VO, 2, -.5, 1.6), this.vorn(VO, 1.6, -.4, 1.6)], a: [this.kopf(VO)], fov: [40, 32], wer: 'Der Vogt', t: 'Stellt Euch zu mir, von der Aue. Ich richte Euch danach. Vielleicht irre ich mich diesmal nicht.', licht: this.lampe(VO, -.8), dabei: this.redet(VO) },
         { d: 5.4, v: [() => new V3(HV.p.x - 2.6, HV.p.y + 2.5, HV.p.z + 1), () => new V3(HV.p.x - 2, HV.p.y + 2.5, HV.p.z + .8)], a: [() => new V3(HV.p.x, HV.p.y + 1.95, HV.p.z)], fov: [36, 28], t: 'Volkmar sagt nichts. Er sieht Euch an und schüttelt ganz leicht den Kopf. Geh nach Hause, heißt das. Das hieß es schon immer.', licht: () => new V3(HV.p.x - 1.8, HV.p.y + 3, HV.p.z + 1.6) },
         { d: 5, zu: 1, v: [this.K.o(M[0] + 5, M[1] + 9, 1.4), this.K.o(M[0] + 14, M[1] + 28, 13)], a: [this.K.o(M[0] + 1.4, M[1] + 3.4, 1.4), this.K.o(M[0], M[1], 2)], fov: [44, 60], t: 'Und Ihr steht unter der Linde. Genau in der Mitte.' }
-      ], los);
+      ], los, 'm_dunkel');
     }
     takt1(dt) {
       const G = this.G, p = G.pl.p; if (!this.frei || this.filmt || G.talkTo) return; this.wz = (this.wz || 0) + dt; if (this.wz > 45 && !this.g1) { this.g1 = 1; G.ui.bark(this.I, '„Wir warten auf Euch! Aber nicht ewig, mir schlafen die Füße ein!“'); } if (this.wz > 80 && !this.g2) { this.g2 = 1; G.A.play('horn', { v: .7 }); G.ui.note('Beide Seiten werden unruhig. Entscheidet Euch.', 'schlecht'); }
@@ -63,7 +63,7 @@ export const schlacht = {
         { d: 4.4, v: [this.vorn(w, 1.8, .4, 1.6), this.vorn(w, 1.5, .3, 1.6)], a: [this.kopf(w)], fov: [38, 30], t: o ? 'Ida sagt nichts. Sie steckt die zweite Feder langsam wieder ein.' : 'Der Vogt nickt, als hätte er eine Zahl eingetragen. Dann setzt er den Helm auf.', licht: this.lampe(w) },
         { d: 3.6, v: [() => new V3(V.p.x - 2.2, V.p.y + 2.5, V.p.z + .7)], a: [() => new V3(V.p.x, V.p.y + .55, V.p.z)], fov: [32, 26], t: 'Volkmar macht die Augen zu. Nur kurz.', licht: () => new V3(V.p.x - 1.8, V.p.y + 3, V.p.z + 1.6) },
         { d: 4.2, zu: 1, v: [this.K.o(M[0], M[1] + 36, 16), this.K.o(M[0], M[1] + 30, 12)], a: [this.K.o(M[0], M[1], 1)], fov: [58, 52], t: 'Dann blasen beide Hörner zugleich, und es klingt fast wie Musik.', los: s => { if (s) return; G.A.play('horn', { v: 1 }); G.A.play('horn', { v: .8, rate: 1.24 }); for (const t of this.OL) t.geh(t.x - 9, t.z, 1.6); for (const t of this.RL) t.geh(t.x + 9, t.z, 1.7); } }
-      ], () => { this.weiter(2); });
+      ], () => { this.weiter(2); }, 'm_aufbruch');
     }
     // ---------- 2: Pfeile, dann das Handgemenge
     leute() {
@@ -86,7 +86,7 @@ export const schlacht = {
         { d: 4.6, v: [() => new V3(HV.p.x - 3, HV.p.y + 2.6, HV.p.z + 1.8), () => new V3(HV.p.x - 2.4, HV.p.y + 2.5, HV.p.z + 1.4)], a: [() => new V3(HV.p.x, HV.p.y + 1.9, HV.p.z)], fov: [40, 32], t: 'Hinter den Reihen sitzt Volkmar auf seinem Pferd. Er hat das Schwert nicht einmal gezogen.', licht: () => new V3(HV.p.x - 1.8, HV.p.y + 3, HV.p.z + 1.6) },
         { d: 5, v: [this.K.o(OST - 2, 279, 1.5), this.K.o(OST, 278, 1.7)], a: [() => new V3(HV.p.x, HV.p.y + 1.9, HV.p.z)], fov: [46, 30], t: 'Dann wendet er. Nach Osten, zur Bergstraße. Dorthin, wo über dem Wald der Turm des Burcheldon steht.', los: s => { if (!s) { G.A.play('wiehern', { v: .7, x: HV.p.x, z: HV.p.z }); HV.geh(4, 262, 8.4); } } },
         ...(o ? [{ d: 4.6, v: [() => new V3(w.p.x + Math.sin(w.ry + .4) * 1.8, w.p.y + 1.6, w.p.z + Math.cos(w.ry + .4) * 1.8)], a: [() => new V3(w.p.x, w.p.y + 1.6, w.p.z)], fov: [38, 32], wer: 'Wezilo', t: 'Wo reitet er hin? … Wo reitet mein Hauptmann hin?', dabei: this.redet(w) }] : [])
-      ], () => { this.abraeum(V, HV); this.V = this.HV = null; this.reiter(reiter, f.h_furt); });
+      ], () => { this.abraeum(V, HV); this.V = this.HV = null; this.reiter(reiter, f.h_furt); }, 'm_trauer');
     }
     /** Der Reiterangriff: gelungen, im Schlamm stecken geblieben oder ausgefallen */
     reiter(da, furt) {
@@ -95,11 +95,11 @@ export const schlacht = {
         this.film([
           { d: 4.8, v: [this.K.o(fx - 13, fz - 5, 1.3), this.K.o(fx - 14, fz - 4, 1.4)], a: [this.K.o(fx + 14, fz, 1.6), this.K.o(fx, fz, 1.4)], fov: [48, 42], t: 'Das Horn ruft die Reiter. Sie folgen den weißen Tüchern, wie man es ihnen gesagt hat.', los: s => { if (s) return; P.x = fx + 26; P.z = fz; for (const q of P.L) { P.ort(q); q.x = q.zx; q.z = q.zz; } P.geh(fx + 1, fz + 3, 5.4); G.A.play('horn', { v: .9 }); }, dabei: dt => this.spritz(dt, P) },
           { d: 5.6, v: [this.K.o(fx - 9, fz + 9, 1.5), this.K.o(fx - 8, fz + 8, 1.3)], a: [this.K.o(fx + 1, fz + 3, .8)], fov: [44, 36], t: 'Der Schlamm ist geduldig. Er nimmt erst die Hufe, dann die Knie, dann den Schwung. Niemand ertrinkt. Aber keiner kommt an.', los: s => { if (s) return; P.halt(); G.A.play('wiehern', { v: 1 }); G.A.play('platsch', { v: 1 }); this.ablauf({ get lang() { return true; }, update: dt => { for (const q of P.L) q.oy = Math.max(this.h(q.x, q.z) - .75, (q.oy ?? this.h(q.x, q.z)) - dt * .22); } }); }, dabei: dt => { for (const q of P.L) q.y = q.oy; this.spritz(dt, P); } }
-        ], ab); return; }
+        ], ab, 'm_battle'); return; }
       void L; this.film([
         { d: 5, v: [this.K.o(fx - 12, fz - 6, 1.1), this.K.o(fx - 14, fz - 5, 1.2)], a: [this.K.o(fx + 12, fz, 1.6), this.K.o(fx - 4, fz, 1.6)], fov: [50, 44], wackel: .02, t: furt === 'richtig' ? 'Das Horn ruft die Reiter. Zwischen den weißen Tüchern ist der Grund fest, und sie werden nicht einmal langsamer.' : 'Das Horn ruft die Reiter. In der Furt verlieren sie drei Pferde und die halbe Ordnung. Aber sie kommen.', los: s => { if (s) return; P.x = fx + 30; P.z = fz; P.ry = -PI / 2; for (const q of P.L) { P.ort(q); q.x = q.zx; q.z = q.zz; } P.pfad([[fx - 8, fz], [-44, 276]], 8.6); G.A.play('horn', { v: 1 }); }, dabei: dt => this.spritz(dt, P) },
         { d: 4.4, v: [this.K.o(-52, 281, .8), this.K.o(-54, 282, .9)], a: [() => new V3(P.x, this.h(P.x, P.z) + 1.4, P.z)], fov: [44, 52], wackel: .07, t: 'Man hört sie nicht mit den Ohren. Man hört sie mit den Füßen.', los: s => { if (!s) for (let i = 0; i < 6; i++) this.K.nach(i * .5, () => { G.A.play('pauke', { v: .4 + i * .1 }); G.shake(.08 + i * .03); }); }, dabei: dt => this.spritz(dt, P) }
-      ], ab);
+      ], ab, 'm_dunkel');
     }
     spritz(dt, P) { const G = this.G; if ((this.st_ = (this.st_ || 0) - dt) > 0) return; this.st_ = .06; for (let k = 0; k < 4; k++) { const q = P.L[R() * P.L.length | 0]; if (!q || q.v < .5) continue; const nass = Math.abs(q.x - FU[0]) < 7; if (nass) for (let i = 0; i < 6; i++) G.E.fx.emit({ x: q.x + R() - .5, y: .7, z: q.z + R() - .5, vx: -1.5 - R() * 2, vy: 1.8 + R() * 2.2, vz: (R() - .5) * 2.4, g: -8, s0: .06, s1: .17, l: .65, a: .55, r: .75, gC: .82, b: .86 }); else G.E.fx.burst(q.x, this.h(q.x, q.z) + .1, q.z, 'staub'); } if (R() < .4) G.A.play('thud', { v: .3, rate: 1 + R() * .5 }); }
     // ---------- 3: Der Weg zum Banner
@@ -152,7 +152,7 @@ export const schlacht = {
           { d: 6.6, v: [this.K.o(M[0] - 20, M[1] + 22, 2.2), this.K.o(M[0] - 8, M[1] + 20, 2.4)], a: [this.K.o(M[0] - 6, M[1] + 32, 1.2), this.K.o(M[0] + 8, M[1] + 32, 1.2)], fov: [48, 44], t: o ? 'Es wird nicht gejubelt. Die Männer gehen über die Wiese und rufen Namen. Manchmal antwortet einer.' : 'Sie haben gewonnen und wissen nicht, wie das geht. Einer fängt an zu singen. Er hört wieder auf. Er sucht seinen Bruder.' },
           o ? this.gross(wer, 'Wezilo', '(Er setzt sich neben Euch, schwer wie ein Sack.) Der Rechner aus dem Ried lag am Bach. Reimund. Er hatte seine Liste in der Hand. Vierzig Namen. Er hat noch angefangen, sie durchzustreichen. Er ist bis elf gekommen.', { d: 11, w: .4 }) : sen ? { d: 8.4, v: [() => new V3(wer.p.x + 3, wer.p.y + 1.3, wer.p.z + 3.4), () => new V3(wer.p.x + 2.2, wer.p.y + 1.2, wer.p.z + 2.6)], a: [() => new V3(wer.p.x, wer.p.y + .9, wer.p.z)], fov: [42, 34], t: 'Ida gräbt. Sie hat es geschworen. Der Mann hieß Kaspar, er kam aus Lindenau, er hatte sechs Kinder und eine Sau. Niemand darf ihr helfen.' } : this.gross(wer, 'Ida', 'Vierzig. Ich habe gezählt. Einunddreißig. Ich habe noch einmal gezählt. (Sie hält die Hände, als trüge sie etwas.) Es bleibt bei einunddreißig.', { d: 8 }),
           { d: 6.4, zu: 1, v: [new V3(282, 66, 32), new V3(296, 70, 20)], a: [new V3(340, 68, -30), new V3(338, 72, -32)], fov: [46, 34], t: 'Im Osten, hoch über dem Wald, brennt auf dem Burcheldon ein Licht. Nur eins. Jemand ist nach Hause gekommen.', los: s => { if (!s) { G.A.play('horn', { v: .3, rate: .7 }); this.licht(335.6, -33.6, 75.4, { abs: 1, flame: 1, int: 60, range: 40 }); } } }
-        ], () => { void Y; p.f.an.base('idle', .2); if (o) F(G).reimundTot = 1; else if (sen) F(G).kasparTot = 1; F(G).schlachttag = G.E.sky.day; F(G).heerda = 0; G.E.world.heerteil?.zeige(false); G.xp(500); G.setQ('schlacht', 99); G.musik = undefined; this.K.nach(.5, () => (o ? G.gesch.ordnung : G.gesch.sturm)?.beginn?.()); });
+        ], () => { void Y; p.f.an.base('idle', .2); if (o) F(G).reimundTot = 1; else if (sen) F(G).kasparTot = 1; F(G).schlachttag = G.E.sky.day; F(G).heerda = 0; G.E.world.heerteil?.zeige(false); G.xp(500); G.setQ('schlacht', 99); G.musik = undefined; this.K.nach(.5, () => (o ? G.gesch.ordnung : G.gesch.sturm)?.beginn?.()); }, 'm_trauer');
       });
     }
   }

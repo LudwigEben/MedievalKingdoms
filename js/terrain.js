@@ -1,6 +1,6 @@
 // Gelände: Höhenfeld, Oberflächenmischung, Gras und Fluss
 import { SNBODEN, SN } from './winter.js';
-import * as THREE from 'three';
+import * as THREE from 'three'; import { frei } from './build.js';
 import { clamp, lerp, smooth, fbm, noise, rng } from './util.js'; import { VORAUS } from './voraus.js';
 import { SIZE, HALF, WATER, riverX, BRIDGE, PADS, ROADS, FIELDS, PLACES, SEEN, rheinX, KOLKE, FURTEN, BURG, INSEL } from './layout.js';
 const N = 560, CELL = SIZE / N, S = 896;
@@ -70,6 +70,8 @@ export function inselH(x, z, bett = -2.85) {
 }
 // Mitte x, z, halbe Breite, halbe Tiefe, Drehung, höchste Geländehöhe
 const GRUBEN = [[-85, 29, 3, 4, 0, 2.12], [-96, 18, 2, 3, .7, 2.42], [-41, 150, 4, 6, 1.57, 2.08], [-43, 64, 3, 4, -3.02, 2.08], [-21, 112.4, 3, 4, -3.04, 3.04], [-66, 111, 2, 3, 1.87, 2.18], [3, 60, 2, 3, 1.67, 1.02], [364.6, -40.4, 5, 2.4, .22, 55.95], [364.8, -7.4, 4.6, 2.7, 2.94, 55.95], [371.6, -33.4, 2.1, 1.7, -.45, 55.98], [-323, -301.4, 1.5, .95, 0, -.02]];
+/** Normalen in halber Größe, für das Auge gleich */
+const knorm = n => { const L = n.length / 3, q = new Int16Array(L * 4); for (let i = 0; i < L; i++) for (let k = 0; k < 3; k++) q[i * 4 + k] = Math.round(n[i * 3 + k] * 32767); return new THREE.BufferAttribute(q, 4, true); };
 export class Terrain {
   constructor() {
     this.bau = new Uint8Array(S * S); this.S = S;
@@ -159,11 +161,11 @@ if(gP>.01){float ds=length(vViewPosition),k=uPk>.5?smoothstep(.45,.2,abs(vW.y-uP
         for (let j = 0; j < q; j++) for (let i = 0; i < q; i++) { const a = j * R + i; ix.push(a, a + R, a + 1, a + 1, a + R, a + R + 1); }
         const edge = (f) => { for (let i = 0; i < q; i++) { const a = f(i), b = f(i + 1), o = p.length / 3; p.push(p[a * 3], p[a * 3 + 1] - 1.2, p[a * 3 + 2], p[b * 3], p[b * 3 + 1] - 1.2, p[b * 3 + 2]); n.push(...n.slice(a * 3, a * 3 + 3), ...n.slice(b * 3, b * 3 + 3)); ix.push(a, b, o, b, o + 1, o); } };
         edge(i => q - i); edge(i => q * R + i); edge(i => i * R); edge(i => (q - i) * R + q);
-        const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); ge.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); ge.setIndex(ix); ge.computeBoundingSphere(); return ge; });
+        const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); ge.setAttribute('normal', knorm(n)); ge.setIndex(ix); ge.computeBoundingSphere(); return frei(ge); });
       const m = new THREE.Mesh(lods[0], mat); m.receiveShadow = true; m.matrixAutoUpdate = false; g.add(m); this.chunks.push({ m, lods, x: (ci + .5) * Q * CELL - HALF, z: (cj + .5) * Q * CELL - HALF }); }
     { // Insel im Rhein, eigenes Netz mit demselben Boden
       const p = [], n = [], ix = [], d = 1.55, nx = Math.ceil((INSEL.x1 - INSEL.x0) / d), nz = Math.ceil((INSEL.z1 - INSEL.z0) / d); for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = INSEL.x0 + i * d, z = INSEL.z0 + j * d, a = inselH(x - .7, z) - inselH(x + .7, z), b = inselH(x, z - .7) - inselH(x, z + .7), l = Math.hypot(a, 1.4, b); p.push(x, inselH(x, z), z); n.push(a / l, 1.4 / l, b / l); if (i < nx && j < nz) { const k = j * (nx + 1) + i; ix.push(k, k + nx + 1, k + 1, k + 1, k + nx + 1, k + nx + 2); } }
-      const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); ge.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); ge.setIndex(ix); const m = this.inselM = new THREE.Mesh(ge, mat); m.receiveShadow = true; m.matrixAutoUpdate = false; g.add(m);
+      const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); ge.setAttribute('normal', knorm(n)); ge.setIndex(ix); frei(ge); const m = this.inselM = new THREE.Mesh(ge, mat); m.receiveShadow = true; m.matrixAutoUpdate = false; g.add(m);
       const IN = 256, q = this.inselD = new Uint16Array(IN * IN * 2), toH = THREE.DataUtils.toHalfFloat; for (let j = 0; j < IN; j++) for (let i = 0; i < IN; i++) { const x = lerp(INSEL.x0, INSEL.x1, (i + .5) / IN), z = lerp(INSEL.z0, INSEL.z1, (j + .5) / IN), h = inselH(x, z); q[(j * IN + i) * 2] = toH(h); q[(j * IN + i) * 2 + 1] = toH(smooth(WATER + .3, WATER + .95, h) * clamp(.8 + noise(x * .13, z * .13) * .6)); } const t = this.HI = new THREE.DataTexture(q, IN, IN, THREE.RGFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
     }
     this.group = g; g.add(this.water(U)); return g;

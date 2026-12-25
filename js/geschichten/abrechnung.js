@@ -14,7 +14,7 @@ export class Burgkampf extends Geschichte {
   leute0(an) { const G = this.G; for (const k of LEUTE) if (G[k]) G[k].hidden = an; if (G.gesch?.burg) G.gesch.burg.auf = 0; for (const p of G.people) if (p.D?.g === 'burgwacht') p.hidden = an; }
   tor(id, an) { const G = this.G, t = G.pforten.L.find(t => t.id === id); if (!t) return; t.ist = t.plan?.(G) ? 1 : 0; G.S.lade['auf_' + id] = an ? G.E.sky.day : -1; if (G.pforten.offen(t) !== an) G.pforten.schalte(t, an); }
   fort() { const G = this.G; super.fort(); this.H?.weg(); this.H = null; this.LE = []; this.filmt = 0; this.V = null; this.halt = null; if (G.S && this.versteckt) { this.leute0(false); this.versteckt = 0; } G.ui?.lage?.(null); G.musik = undefined; }
-  film(L, ende) { this.filmt = 1; this.K.szene(L, () => { this.filmt = 0; ende?.(); }); }
+  film(L, ende, musik) { this.filmt = 1; this.K.szene(L, () => { this.filmt = 0; ende?.(); }, musik); }
   stellB(x, z, ry, y = 0) { const [a, b] = BP(x, z); this.stell(a, b, ry, Y0 + y); }
   sb(l, x, z, ry, o = {}) { const [a, b] = BP(x, z), { y = 0, ...r } = o; return this.stat(l, a, b, ry, { y: Y0 + y, ...r }); }
   hb(l, x, z, o = {}) { const [a, b] = BP(x, z), { y = 0, ...r } = o; return this.helfer(l, a, b, { y: Y0 + y, sicht: 22, heim: 1, ...r }); }
@@ -55,7 +55,7 @@ export class Burgkampf extends Geschichte {
       { d: 6.6, auf: 1, v: [O(-34, 6, 23), O(-29, 0, 21)], a: [O(-14.4, -9.6, 17), O(-14.4, -9.6, 18.4)], fov: [50, 42], t: 'Im Osten wird der Himmel hell. Auf dem Turm steht einer und sieht nach Westen.', los: s => { if (!s) { G.A.play('streicher', { v: .6, vary: 0 }); G.A.play('wind', { v: .6 }); } } },
       { d: 5.6, v: [O(-12.6, -7.4, 19.6), O(-13, -7.5, 19.5)], a: [Vk], fov: [44, 36], t: 'Zwischen Berg und Ebene liegt Nebel. Dahinter, ganz schmal, der Rhein.' },
       { d: 6.4, v: [O(-18.6, -7.4, 19.5), O(-18.3, -7.6, 19.45)], a: [Vk], fov: [38, 30], wer: 'Volkmar', t: 'Man kann von hier den Auenhof sehen. Wenn man weiß, wohin man schauen muss. Der helle Strich da. Das ist das Dach vom Stall.', licht: () => new V3(V.p.x - 1.2, V.p.y + 2.2, V.p.z + 1.2), dabei: this.redet(V) }
-    ], () => { V.fest = { ...V.fest, ry: PI / 2 }; V.ry = PI / 2; this.beweis(ende); });
+    ], () => { V.fest = { ...V.fest, ry: PI / 2 }; V.ry = PI / 2; this.beweis(ende); }, 'm_still');
   }
   /** Jeder Beweis nimmt ihm etwas von seiner Fassung; wer genug hat, braucht kein Schwert */
   beweise() {
@@ -87,7 +87,7 @@ export class Burgkampf extends Geschichte {
       { d: 12, v: [this.vorn(V, 1.75, 1.05, 1.5), this.vorn(V, 1.4, .95, 1.55)], a: [this.kopf(V, 1.5)], fov: [42, 32], t: SATZ, licht: this.lampe(V), los: s => { V.ry = -PI / 2; if (!s) { this.K.uhr(5.24, 'klar'); G.A.play('streicher', { v: .8, vary: 0 }); } } },
       { d: 6.4, v: [O(-12.4, -6.4, 19.8), O(-11.6, -5.6, 20.4)], a: [O(-20, -12, 18.6)], fov: [44, 52], t: 'Die Sonne kommt über den Odenwald. Weit draußen wird der helle Strich zu Silber. Er schaut hin. Er hat schon immer hingeschaut.' },
       this.gross(V, 'Volkmar', 'Er hat es gewusst. (Er lacht und weint, beides, und man kann es nicht auseinanderhalten.) Er hat es die ganze Zeit gewusst, dass ich da sitze. Er hätte es mir doch sagen können. Einmal. Ein einziges Mal.', { d: 10.5, w: 1 })
-    ], () => { G.xp(300); if (!G.has('testament')) G.give('testament'); G.take('halbtest'); this.urteil(ende); }); } }] } });
+    ], () => { G.xp(300); if (!G.has('testament')) G.give('testament'); G.take('halbtest'); this.urteil(ende); }, 'm_titel'); } }] } });
   }
   zieht(ende) {
     const G = this.G, V = this.V; this.sprich(V, { a: { t: '(Er nickt langsam, wie bei einer Rechnung, die fast stimmt.) Das ist nicht genug, Kleiner. Damit gehst du zum Vogt, und ich weine ein bisschen, und du hängst. (Er zieht das Schwert. Es ist das gute, das vom Vater.) Heb deins auf. Ich will nicht, dass du es ohne tust.', o: [{ l: '[Kämpfen]', dann: () => this.kampf(ende) }] } });
@@ -99,6 +99,6 @@ export class Burgkampf extends Geschichte {
   urteil(ende) {
     const G = this.G, V = this.V; this.sprich(V, { a: { t: 'Und jetzt? (Er steht auf und zieht sich den Rock gerade, wie vor der Kirche.) Sag du es. Du bist jetzt der mit dem Hof.', o: [{ l: 'Du kommst mit hinunter und sagst es allen. Ich gehe neben dir.', to: 'u' }, { l: 'Geh. Nach Westen, über den Rhein. Und komm nicht wieder.', to: 'g' }, { l: '[Das Schwert ziehen] Für Hartwig. Für Markward.', to: 't' }] },
       u: { t: '(Er sieht noch einmal nach Westen.) Neben mir. Gut. (Er geht zur Treppe. An der ersten Stufe bleibt er stehen und dreht sich um.) Die vierte von oben wackelt. Pass auf.', o: [{ l: '[Mit ihm hinuntergehen]', dann: () => ende('urteil') }] }, g: { t: 'Das ist schlimmer. Weißt du das? (Er denkt nach.) Ja. Du weißt es. (Er legt das Holzpferd auf die Mauer, das mit den drei Beinen.) Gib Bertha einen Kuss. Sag nicht, von wem.', o: [{ l: '[Ihn gehen lassen]', dann: () => ende('gnade') }] },
-      t: { t: 'Ja. (Er kniet sich hin, mit dem Gesicht nach Westen.) Darf ich dabei hinschauen?', o: [{ l: '[Zustoßen]', dann: () => { this.film([{ d: 3.2, v: [O(-10.4, -4.6, 21)], a: [O(-24, -16, 17)], fov: [40, 46], t: 'Der Rhein. Der helle Strich vom Stalldach. Ein Vogel.', los: s => { if (!s) G.A.play('wind', { v: .9 }); } }, { d: 5, zu: 1, v: [O(-24, 4, 26), O(-34, 16, 34)], a: [O(-14.4, -9.6, 18)], fov: [40, 50], t: 'Es ist sehr still auf dem Turm. Dann kräht unten im Hof ein Hahn, wie jeden Morgen.', los: () => { V.fest = null; V.leg(1); } }], () => { F(G).bruder = 1; ende('tot'); }); } }, { l: '[Das Schwert sinken lassen] … Nein. Steh auf.', to: 'u' }] } });
+      t: { t: 'Ja. (Er kniet sich hin, mit dem Gesicht nach Westen.) Darf ich dabei hinschauen?', o: [{ l: '[Zustoßen]', dann: () => { this.film([{ d: 3.2, v: [O(-10.4, -4.6, 21)], a: [O(-24, -16, 17)], fov: [40, 46], t: 'Der Rhein. Der helle Strich vom Stalldach. Ein Vogel.', los: s => { if (!s) G.A.play('wind', { v: .9 }); } }, { d: 5, zu: 1, v: [O(-24, 4, 26), O(-34, 16, 34)], a: [O(-14.4, -9.6, 18)], fov: [40, 50], t: 'Es ist sehr still auf dem Turm. Dann kräht unten im Hof ein Hahn, wie jeden Morgen.', los: () => { V.fest = null; V.leg(1); } }], () => { F(G).bruder = 1; ende('tot'); }, 'm_titel'); } }, { l: '[Das Schwert sinken lassen] … Nein. Steh auf.', to: 'u' }] } });
   }
 }

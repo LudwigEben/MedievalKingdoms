@@ -32,7 +32,7 @@ export class Sturm {
     this.szene([
       { d: 5, auf: 1, v: [new V3(x + 4, this.h(x, z) + 1.4, z + 6), new V3(x + 2.6, this.h(x, z) + 1.5, z + 4)], a: [() => new V3(V.p.x - .5, V.p.y + 1.3, V.p.z)], fov: [46, 38], t: 'Die Pferde sind fort. Der Sturm kommt zurück, und diesmal meint er es ernst.', los: s => { if (!s) G.A.play('wind', { v: 1 }); }, dabei: () => this.huckepack(M, V) },
       this.gross(V, 'Volkmar', 'Hör doch. Hörst du das? (Ganz fern, ganz dünn: eine Glocke.) Laurissa läutet. Das tun sie, wenn einer draußen ist. Es ist immer einer draußen.', { d: 9, licht: this.lampe(V), los: s => { if (!s) { this.K.nach(.8, () => G.A.play('glocke', { v: .35, rate: .8, vary: 0 })); this.K.nach(5, () => G.A.play('glocke', { v: .4, rate: .8, vary: 0 })); } } })
-    ], los);
+    ], los, 'm_dunkel');
   }
   /** Volkmar mit dem Kind auf dem Rücken, hält sich an die Spur der Figur */
   hinterher(dt, v = 3) { const V = this.V, p = this.G.pl.p; if (!V) return; const d = this.d(V); if ((this.nt = (this.nt || 0) - dt) < 0) { this.nt = .3; if (d > 2.6) V.geh(p.x, p.z, clamp(d * .8, 1.2, v)); else if (V.ziel) V.steh('idle'); } if (d > 19) { const w = this.G.pl.ry; V.place(p.x - Math.sin(w) * 6, p.z - Math.cos(w) * 6, w); } if (this.M) this.huckepack(this.M, V); }
@@ -49,7 +49,7 @@ export class Sturm {
       a: { t: `Nimm die Kleine. Es ist nicht mehr weit, man riecht schon den Weihrauch. Ihr schickt mir jemanden. Hartwig oder wen sie übrig haben. Geh, ${held(G.S.fl.held).n}.`, o: [{ l: 'Ich lasse dich nicht hier. Leg den Arm um mich.', to: 'b' }, { l: 'Ich bringe sie hinein und komme zurück.', to: 'c' }] },
       b: { t: 'Du bist ein Esel. (Er legt den Arm um Euch. Er ist schwer wie ein nasses Pferd.) Das hast du nicht von mir.', o: [{ l: '[Gehen, Schritt für Schritt]', end: 1, do: () => { this.D.sturm = 'geblieben'; } }] },
       c: { t: 'Gut. Das ist richtig. (Er zieht den Mantel um sich.) Ich pfeife. Solange du es hörst, bin ich noch schlecht gelaunt.', o: [{ l: '[Das Kind auf den Rücken nehmen]', end: 1, do: () => { this.D.sturm = 'gegangen'; } }] }
-    }, 'a', () => G.leise(() => this.weiter(12))); });
+    }, 'a', () => G.leise(() => this.weiter(12))); }, 'm_trauer');
   }
   // ---------- 12: Bleiben oder gehen
   an12() {
@@ -103,7 +103,7 @@ export class Sturm {
     if (this.D.f14) return los(); this.D.f14 = 1; p.f.g.visible = false;
     this.szene([
       { d: 6.4, auf: 1, v: [new V3(b.x + .75, b.y + 1.85, b.z - .55), new V3(b.x + .3, b.y + 1.42, b.z - .16)], a: [() => f.position.clone().add(new V3(-.1, 0, .06))], fov: [44, 34], frei: 1, t: 'Das Bett ist leer. Auf der Decke liegen ein halbes Brot und eine blaue Feder.', licht: new V3(b.x + 1, b.y + 2, b.z) }
-    ], los);
+    ], los, 'm_still');
   }
   takt14(dt) { const G = this.G; const u = G.E.sky.u.uHa; if (this.sonne) u.value = damp(u.value, G.E.indoor > .5 ? 0 : 1.25, .7, dt); if (!this.aus14 && this.V && !G.regie.S && !G.talkTo && this.d(this.V) < 15) { this.aus14 = 1; this.brief(); } }
   /** Volkmar hält etwas gegen das Licht */
@@ -112,7 +112,7 @@ export class Sturm {
     this.szene([
       { d: 6.6, v: [() => new V3(V.p.x - Math.sin(w) * 3.4 + Math.cos(w) * .5, V.p.y + 1.5, V.p.z - Math.cos(w) * 3.4 - Math.sin(w) * .5), () => new V3(V.p.x - Math.sin(w) * 2.2 + Math.cos(w) * .42, V.p.y + 1.62, V.p.z - Math.cos(w) * 2.2 - Math.sin(w) * .42)], a: [() => new V3(V.p.x + Math.sin(w) * 8, V.p.y + 3.4, V.p.z + Math.cos(w) * 8)], fov: [56, 50], t: 'Über dem Schnee stehen drei Sonnen. Volkmar hält etwas dagegen, um das Siegel besser zu sehen.' },
       { d: 3, v: [this.vorn(V, 1.7, .5, 1.5)], a: [this.kopf(V)], fov: 38, licht: this.lampe(V), los: () => { this.meshweg(b); V.steh('idle'); }, t: 'Als er Euch hört, ist nichts mehr in seiner Hand.' }
-    ], () => { p.f.g.visible = true; this.meshweg(b); V.steh('idle'); });
+    ], () => { p.f.g.visible = true; this.meshweg(b); V.steh('idle'); }, 'm_wunder');
   }
   schluss14() {
     const G = this.G, V = this.V, p = G.pl; this.sprich(V, {
@@ -124,7 +124,7 @@ export class Sturm {
       this.szene([
         { d: 9, v: [new V3(x - Math.sin(w) * 5, V.p.y + 1.3, z - Math.cos(w) * 5), new V3(x - Math.sin(w) * 6.4, V.p.y + 2.6, z - Math.cos(w) * 6.4)], a: [new V3(x + Math.sin(w) * 9, V.p.y + 2.6, z + Math.cos(w) * 9)], fov: [58, 52], t: 'Jemand hatte Eure Feder an den Sattelgurt gebunden, damit Ihr sie nicht verliert. Ihr habt nie gefragt, wer es war.' },
         { d: 8, zu: 1, titel: 1, v: [new V3(x - Math.sin(w) * 6.4, V.p.y + 2.6, z - Math.cos(w) * 6.4), new V3(x - Math.sin(w) * 9, V.p.y + 5.4, z - Math.cos(w) * 9)], a: [new V3(x + Math.sin(w) * 9, V.p.y + 2.6, z + Math.cos(w) * 9), new V3(x + Math.sin(w) * 12, V.p.y + 6, z + Math.cos(w) * 12)], fov: [52, 50], t: 'Fünf Monate später verschwand das Silber des Abts.' }
-      ], () => this.fertig());
+      ], () => this.fertig(), 'm_trauer');
     });
   }
   fertig() { const G = this.G, D = this.D; G.E.sky.u.uHa.value = 0; this.sonne = 0; G.S.q.lucia = { st: 99, n: 0 }; const E = { fertig: 1, brief: D.brief || 'gesehen', sturm: D.sturm || 'geblieben', wort: D.wort || 'still', mit: D.mit || 'decke' }; G.luciaEnde?.(E); }

@@ -28,7 +28,7 @@ export class Statist extends Actor {
 }
 /** Verbündeter: sucht Gegner, kämpft, geht zu Boden, steht wieder auf */
 export class Helfer extends Actor {
-  constructor(G, spec, x, z, o = {}) { super(G, typeof spec === 'string' ? G.cast.animal(spec, o.tint) : G.cast.make(spec)); this.helfer = true; this.beast = typeof spec === 'string'; Object.assign(this, { n: 'Gefährte', max: 120, dmg: 9, spd: 4.4, folgt: false, sicht: 17, D: { r: '' } }, o); this.hp = this.max; this.home = new V3(x, 0, z); this.place(x, z, o.ry ?? 0, o.y ?? null); this.home.copy(this.p); this.cd = Math.random() * 1.2; this.state = 'ruhe'; this.t = 0; this.side = Math.random() < .5 ? 1 : -1; if (this.beast) this.h = .9; this.r = .34; if (!this.versteckt) G.helfer.push(this); }
+  constructor(G, spec, x, z, o = {}) { super(G, typeof spec === 'string' ? G.cast.animal(spec, o.tint) : G.cast.make(spec)); this.helfer = true; this.beast = typeof spec === 'string'; Object.assign(this, { n: 'Gefährte', max: 120, dmg: 9, spd: 4.4, folgt: false, sicht: 17, D: { r: '' } }, o); this.hp = this.max; this.home = new V3(x, 0, z); this.place(x, z, o.ry ?? 0, o.y ?? null); this.home.copy(this.p); this.cd = Math.random() * 1.2; this.state = 'ruhe'; this.t = 0; this.side = Math.random() < .5 ? 1 : -1; if (this.beast) { this.h = .9; this.f.durch = 1; } this.r = .34; if (!this.versteckt) G.helfer.push(this); }
   get headY() { return this.beast ? 1 : 1.62; }
   face(q) { return Math.atan2(q.x - this.p.x, q.z - this.p.z); }
   loco(s, k) { const an = this.f.an; if (this.beast) an.base(s < .2 ? 'idle' : s < 2.6 ? 'walk' : 'run', .16, s < .2 ? 1 : s < 2.6 ? s / 1.5 : s / 5); else an.base(s < .2 ? (k ? 'swordidle' : 'idle') : s < 2.4 ? 'walk' : 'jog', .18, s < .2 ? 1 : s < 2.4 ? s / 1.45 : s / 4.1); }

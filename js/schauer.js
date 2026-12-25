@@ -14,7 +14,7 @@ export class Schauer {
     const r = this.regen, G = this.G; if (r > .3 && !this.nass) { this.nass = 1; this.ruf = 1 + R() * 2; } else if (r < .12 && this.nass) { this.nass = 0; this.ruf = 1.5 + R() * 2; this.nach = 1; }
     if (!this.nass && !this.nach || (this.ruf -= dt) > 0) return; this.ruf = this.nach ? 6 : 16 + R() * 14; if (G.talkTo || G.regie.S || G.pl.combat > 0) return;
     const L = G.people.filter(p => p.folk && !p.off && !p.schlaeft && p._f?.g.visible && (this.nach ? p.war : p.unter) && dist2(p.p.x, p.p.z, G.pl.p.x, G.pl.p.z) < 14), p = L[R() * L.length | 0]; if (!p) { if (this.nach && this.ruf > 5) { this.nach++; if (this.nach > 4) this.nach = 0; } return; }
-    const k = this.nach ? 'aus' : p.unter === 2 ? 'steh' : 'los', W = RUFE[k]; this.i = (this.i ?? R() * 9 | 0) + 1; G.ui.bark(p, W[this.i % W.length]); if (this.nach) this.nach = 0;
+    const k = this.nach ? 'aus' : p.unter === 2 ? 'steh' : 'los', W = RUFE[k]; this.i = (this.i ?? R() * 9 | 0) + 1; G.ui.bark(p, W[this.i % W.length], 1); if (this.nach) this.nach = 0;
   }
   /** Trockene Stellen an den Hauswänden, dicht am Sockel unter dem Vorsprung */
   stellen() { if (this.S) return this.S; const S = this.S = [], W = this.G.E.world, P = this.G.E.phys; for (const id in W.haeuser) { const h = W.haeuser[id]; for (const s of [1, -1]) for (let x = -h.w / 2 + .9; x < h.w / 2 - .6; x += 1.15) S.push({ h, x, z: s * (h.d / 2 + .42), ry: h.F.r + (s > 0 ? 0 : Math.PI) }); for (const s of [1, -1]) for (let z = -h.d / 2 + .9; z < h.d / 2 - .6; z += 1.15) S.push({ h, x: s * (h.w / 2 + .42), z, ry: h.F.r + s * Math.PI / 2 }); } for (const s of S) { const [x, z] = s.h.F.p(s.x, s.z); s.x = x; s.z = z; } return S; }

@@ -35,7 +35,7 @@ Eigene Arbeiten: Gelände, Burg-, Brücken- und Ruinengeometrie, Helme, Rund- un
 | `v_*`, `p_*`, `c_*` | Texturen der oben genannten Pakete, umgefärbt; Normalkarten der Figuren daraus abgeleitet | Quaternius | CC0 1.0 |
 | `w_*`, `s_*`, `pl_*`, `g_waren*` | Texturen der oben genannten Scans | Poly Haven | CC0 1.0 |
 
-Alle Texturen wurden verkleinert (höchstens 1024 px), teils farblich angepasst und als WebP gespeichert. `assets/tex/gpu.bin` enthält dieselben Texturen im Format KTX2 (Basis Universal, ETC1S), erzeugt mit `tools/ktx.mjs`, `tools/ktxpack.mjs` und dem npm-Paket ktx2-encoder (MIT).
+Alle Texturen wurden verkleinert (höchstens 1024 px), teils farblich angepasst und als WebP gespeichert. `assets/tex/gpu.bin` enthält dieselben Texturen im Format KTX2 (Basis Universal, ETC1S), erzeugt mit `tools/ktx.mjs`; `assets/tex/boden.bin` enthält die Bodentexturen im Format KTX2 (UASTC), erzeugt mit `tools/ktx-boden.mjs`, `tools/ktxpack.mjs` und dem npm-Paket ktx2-encoder (MIT).
 
 ## Ton (`assets/audio/`)
 
@@ -48,6 +48,7 @@ Glocke, Horn, Herzschlag, Wolfsgeheul, Pauke, Grollen, Raunen, Wiehern, Streiche
 | `m_inn` | Medieval: The Old Tower Inn | RandomMind | CC0 | opengameart.org/content/medieval-the-old-tower-inn |
 | `m_bard` | Medieval: The Bard's Tale | RandomMind | CC0 | opengameart.org/content/medieval-the-bards-tale |
 | `m_harvest` | Medieval: Harvest Season | RandomMind | CC0 | opengameart.org/content/medieval-harvest-season |
+| `m_titel`, `m_still`, `m_trauer`, `m_dunkel`, `m_aufbruch`, `m_wunder` | eigene Stücke | für dieses Spiel komponiert und berechnet (`tools/musik.py`), keine fremden Aufnahmen | CC0 | – |
 | `swing*` | 20 Sword Sound Effects | StarNinjas | CC0 | opengameart.org/content/20-sword-sound-effects-attacks-and-clashes |
 | `clash*`, `thud*` | Medieval sound effects – Weapon impacts | MedicineStorm | CC0 | opengameart.org/content/medieval-sound-effects-weapon-impacts |
 | `grunt*`, `die*` | Grunts of male death and pain | thebardofblasphemy | CC0 | opengameart.org/content/grunts-male-death-and-pain |

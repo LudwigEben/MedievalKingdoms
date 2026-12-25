@@ -52,7 +52,7 @@ export class Eis {
     ], () => { p.f.g.visible = true; this.sprich(V, {
       a: { t: 'Mich trägt es nicht. Ich wiege mehr als wir beide zusammen, seit Bertha kocht. (Er versucht zu lachen. Es geht nicht.) Du musst nicht. Hörst du? Ich finde einen Ast. Ich finde irgendetwas.', o: [{ l: 'Ich gehe.', to: 'b' }, { l: 'Halt die Laterne hoch, damit ich zurückfinde.', to: 'b' }] },
       b: { t: this.D.mit === 'seil' ? '(Er knotet Euch das Seil um die Brust, dreimal, viel zu fest.) Füße flach. Kein Schritt, bevor der andere steht. Hell trägt, dunkel nicht. Wenn ich ziehe, ziehe ich.' : 'Füße flach. Kein Schritt, bevor der andere steht. Hell trägt, dunkel nicht. Und wenn es singt, bleibst du stehen, bis es fertig ist.', o: [{ l: '[Auf das Eis gehen]', end: 1 }] }
-    }, 'a', an); });
+    }, 'a', an); }, 'm_wunder');
   }
   seil() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(24 * 3), 3)); this.sl = this.mesh(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xb09868 }))); this.sl.frustumCulled = false; }
   seilzieh() { const s = this.sl, V = this.V, p = this.G.pl.p; if (!s || !V) return; const a = s.geometry.attributes.position, d = this.d(V); for (let i = 0; i < 24; i++) { const u = i / 23; a.setXYZ(i, lerp(p.x, V.p.x, u), Math.max(EIS + .03, lerp(p.y + 1.15, V.p.y + 1, u) - Math.sin(u * PI) * (1.1 + d * .02)), lerp(p.z, V.p.z, u)); } a.needsUpdate = true; }
@@ -122,6 +122,6 @@ c*=exp(-max(d-3.,0.)*.085);gl_FragColor=vec4(c,1.);}` })); eis.rotation.x = PI /
       { d: 5.4, auf: 1, v: [new V3(x - 1.5, EIS + 1.1, z + 5.4), new V3(x - 1, EIS + .95, z + 4.7)], a: [new V3(x + .15, EIS + .72, z + 2.4)], fov: [44, 38], wer: 'Volkmar', t: selbst ? 'Ich habe dich. Ich habe dich. (Er ist nass bis zur Brust. Er hält Euch am Kragen fest und lässt nicht los.) Ich habe dich immer.' : '(Er hat das Eis mit der Faust durchschlagen.) Ich habe dich. Ich habe dich. Ich habe dich immer.', licht: new V3(x - 1, EIS + 2, z + 4), los: s => { if (!s) { G.A.play('keuchen', { v: 1 }); G.A.play('platsch', { v: .7 }); this.K.nach(1.4, () => G.A.play('keuchen', { v: .9 })); } } },
       { d: 3, v: [this.vorn(M, 1.5, .3, .85)], a: [this.kopf(M, 1.42)], fov: 36, wer: 'Das Mädchen', t: 'Ist er tot?', licht: this.lampe(M), dabei: this.redet(M) },
       { d: 4.6, zu: 1, v: [new V3(x - .75, EIS + 1, z + 4)], a: [new V3(x + .5, EIS + .86, z + 2.4)], fov: 34, wer: 'Volkmar', t: 'Nein. Nein, er ist nur nass. (Er lacht, und dann hört er eine Weile nicht mehr auf damit.)', licht: new V3(x - 1, EIS + 2, z + 4), los: s => { if (!s) G.A.play('wind', { v: .8 }); } }
-    ], () => { p.f.g.visible = true; V.fest = null; this.filmt = 0; this.weiter(11); });
+    ], () => { p.f.g.visible = true; V.fest = null; this.filmt = 0; this.weiter(11); }, 'm_still');
   }
 }
