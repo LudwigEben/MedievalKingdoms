@@ -78,8 +78,10 @@ transformed.y-=_face.x*uFace.x*.0105+_face.y*uFace.y*.0085;transformed.z+=_face.
   }
   /** Teile einer Figur nach Material zusammenfassen und zwischenspeichern */
   merged(s, parts, lod) {
-    const by = {}; for (const p of parts) for (const q of this.src[s].parts[p + (lod ? '_L1' : '')] || []) (by[q.mat] ??= []).push([p, q.g]); const out = []; for (const m in by) { const key = `${s}|${m}|${lod}|${by[m].map(q => q[0])}`; let g = this.geo.get(key); if (!g) { g = by[m].length > 1 ? mergeGeometries(by[m].map(q => q[1])) : by[m][0][1]; this.geo.set(key, g); } out.push([m, g]); } return out;
+    const by = {}; for (const p of parts) for (const q of this.src[s].parts[p + (lod ? '_L1' : '')] || []) (by[q.mat] ??= []).push([p, q.g]); const out = []; for (const m in by) { const key = `${s}|${m}|${lod}|${by[m].map(q => q[0])}`; let g = this.geo.get(key); if (!g) { g = by[m].length > 1 ? mergeGeometries(by[m].map(q => q[1])) : by[m][0][1]; if (parts[0] === 'guertel') g = this.taille(s, g); this.geo.set(key, g); } out.push([m, g]); } return out;
   }
+  /** Der Gürtel folgt nur Becken und Rücken, nicht den Schenkeln */
+  taille(s, q) { const N = this.src[s].names, b = N.indexOf('pelvis'), g = q.clone(), I = g.attributes.skinIndex; for (let i = 0; i < I.count; i++) for (let k = 0; k < 4; k++) if (/thigh|calf/.test(N[I.getComponent(i, k)])) I.setComponent(i, k, b); return g; }
   helmet(kind) {
     if ((this.hg ??= {})[kind]) return this.hg[kind]; const G = []; const add = (g, x = 0, y = 0, z = 0) => { g = g.isBufferGeometry ? g : (() => { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(g.pos, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(g.nor, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(g.uv, 2)); b.setIndex([...g.idx]); return b; })(); g.scale(.83, .92, 1.0); g.translate(x, y, z); G.push(g); };
     if (kind === 'nasal') { add(latheG([[.128, -.01], [.131, .035], [.124, .035], [.121, .09], [.09, .15], [.04, .192], [0, .205]], 28)); const b = new THREE.BoxGeometry(.026, .115, .012); b.translate(0, -.045, .128); add(b); }
