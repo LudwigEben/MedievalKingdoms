@@ -12,6 +12,13 @@ vec4 kS(sampler2D t){return mix(textureGrad(t,kU+kA,kX,kY),textureGrad(t,kU+kB,k
     .replace('#include <map_fragment>', `{kU=vMapUv;kX=dFdx(kU);kY=dFdy(kU);float k=kn(kU*.42+3.7)*6.,i=floor(k);kF=k-i;kA=vec2(kh(i),${hoch ? 'kh(i+31.)' : '0.'});kB=vec2(kh(i+1.),${hoch ? 'kh(i+32.)' : '0.'});vec4 a=textureGrad(map,kU+kA,kX,kY),b=textureGrad(map,kU+kB,kX,kY);kF=smoothstep(.3,.7,kF-.35*dot(a.rgb-b.rgb,vec3(1.)));vec4 sampledDiffuseColor=mix(a,b,kF);float w=kn(kU*.23+9.),r=kn(vec2(kU.x*1.7,kU.y*.16)+4.);sampledDiffuseColor.rgb*=mix(.74,1.18,w)*mix(.86,1.06,r);sampledDiffuseColor.rgb=mix(sampledDiffuseColor.rgb,sampledDiffuseColor.rgb*vec3(.86,.95,.74),smoothstep(.56,.85,kn(kU*.35+21.))*.7);diffuseColor*=sampledDiffuseColor;}`)
     .replace('#include <normal_fragment_maps>', um('normal_fragment_maps')).replace('#include <roughnessmap_fragment>', um('roughnessmap_fragment')).replace('#include <metalnessmap_fragment>', um('metalnessmap_fragment')).replace('#include <aomap_fragment>', um('aomap_fragment'));
 };
+/** Verwitterung großer Dachflächen: helle und dunkle Felder, Laufspuren, Moospolster; überdeckt die Wiederholung der Bildkachel */
+const dachalt = s => {
+  s.fragmentShader = s.fragmentShader.replace('#include <map_pars_fragment>', `#include <map_pars_fragment>
+float dh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float dn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(dh(i),dh(i+vec2(1,0)),f.x),mix(dh(i+vec2(0,1)),dh(i+vec2(1,1)),f.x),f.y);}`)
+    .replace('#include <map_fragment>', `#include <map_fragment>
+{vec2 d=vMapUv;float a=dn(d*.37+2.)*.6+dn(d*1.1+7.)*.4,r=dn(vec2(d.x*3.1,d.y*.22)+5.),l=dot(diffuseColor.rgb,vec3(.33)),m=smoothstep(.52,.74,dn(d*.8+31.)*.55+dn(d*3.7+3.)*.3+dn(d*11.)*.15);diffuseColor.rgb*=mix(.62,1.32,a)*mix(.8,1.1,r);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.115,.135,.045)*(.45+2.6*l),m*.62);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.4,.33)*(.4+1.6*l),smoothstep(.66,.8,dn(d*6.3+51.))*smoothstep(.45,.7,dn(d*.6+17.))*.2);}`);
+};
 /** Gestampfter Boden und Beeterde: Krume, Steinchen und verstreute Halme, in Metern der Welt gerechnet */
 const krume = s => {
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vE;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvE=(modelMatrix*vec4(position,1.)).xyz;');
@@ -69,6 +76,6 @@ vec3 k=mix(vec3(.018,.014,.012),vec3(.2,.18,.165),smoothstep(.25,.6,fu)*step(.35
     const o = { map: T(k, { srgb: true }), roughness: ROUGH[k] ?? 1, metalness: NOARM.has(k) ? 0 : 1 }; if (k !== 'v_metal') o.normalMap = T(k + '_n'); else { o.roughness = .45; o.metalness = .85; }
     if (!NOARM.has(k) && k !== 'v_metal') { const arm = T(k + '_a', { max: 512 }); o.roughnessMap = o.metalnessMap = arm; if (k[0] !== 'w') { o.aoMap = arm; } }
     if (k === 'slate') o.color = 0xf6e4c6; // der Himmel färbt Schatten schon blau genug
-    if (k === 'beam' || k === 'plank') o.metalness = 0; if (k in MAUER) return MAUER[k] ? this.std(o, s => { wetTop(s); kachelfrei(s, 1); }) : this.std(o, s => { wetTop(s); kachelfrei(s, 0); }); return this.std(o, wetTop);
+    if (k === 'beam' || k === 'plank') o.metalness = 0; if (k in MAUER) return MAUER[k] ? this.std(o, s => { wetTop(s); kachelfrei(s, 1); }) : this.std(o, s => { wetTop(s); kachelfrei(s, 0); }); if (k === 'shingle' || k === 'slate') return this.std(o, s => { wetTop(s); dachalt(s); }); return this.std(o, wetTop);
   }
 }
