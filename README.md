@@ -4,6 +4,8 @@
 
 Dazu kommen ein Vorspann in Spielgrafik, inszenierte Szenen an Wendepunkten, zufällige Begegnungen auf den Straßen und im Wald, ein tierischer Gefährte, Schatzkarten, ein Rätsel, ein Würfelspiel, ein Wettschießen, ein Pferderennen und eine Chronik mit 24 Taten. Wo und wann das alles geschieht, verrät erst der Testbericht.
 
+Im Startmenü steht außerdem „Die längste Nacht“, eine abgeschlossene Wintergeschichte von etwa 20 Minuten. Sie spielt fünf Monate vor der Haupthandlung und hinterlässt dort Spuren.
+
 ## Starten auf dem iPad
 
 Voraussetzung ist, dass GitHub Pages für dieses Repository eingeschaltet ist (Settings → Pages → Deploy from a branch → `main`, Ordner `/ (root)`). Im kostenlosen Tarif geht das nur bei öffentlichen Repositorys.

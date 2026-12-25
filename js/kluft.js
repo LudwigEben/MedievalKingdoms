@@ -1,4 +1,5 @@
 // Zusammengewürfelte Kleidung für Räuber, Schläger, Schützen und Söldner, damit keine zwei gleich aussehen. Wenige gedeckte Farben, damit nicht zu viele Stoffe entstehen.
+import { SCHNEE } from './winter.js';
 const R = Math.random, W = (...L) => L[Math.random() * L.length | 0], P = q => R() < q;
 const TUCH = ['#3a3226', '#2e3328', '#42281c', '#33302e', '#4a3d28'], MANTEL = ['#241d16', '#2a2c25', '#35241a'], HAAR = ['#1d1410', '#2a1a10', '#5a3a20', '#7a5a34', '#6b665e'], HAUT = ['#ffffff', '#f1dccb', '#e3c6ae'];
 export function kluft(art) {
@@ -14,6 +15,12 @@ export function kluft(art) {
 export const ZUFALL = new Set(['raeuber', 'schlaeger', 'schuetze', 'soeldner']);
 const KITTEL = ['#5b4a2e', '#4a2a22', '#33434d', '#4b4a34', '#6a5b45', '#3c4a34', '#57402c', '#5d3a28'];
 /** Gegürteter Kittel für Männer in Bauernkleidung. Fest nach Aussehen, damit jeder seine Farbe behält. */
-export function kittel(L) {
+const WOLLE = ['#4a3a2a', '#3a3f34', '#5a4a3a', '#3b3440', '#54301f', '#2f3a44', '#4c4538', '#463028'];
+/** Winterkleidung: Umhang, Gugel oder Pelzkragen, je nach Person fest gewählt */
+export function warm(L) {
+  if (typeof L !== 'object' || L.robe || L.outfit === 'habit' || L.nackt) return L; let n = 5; for (const c of JSON.stringify([L.hair, L.hairC, L.tex, L.form, L.scale, L.gown, L.skirt])) n = (n * 33 + c.charCodeAt(0)) >>> 0; const f = WOLLE[n % 8], M = { ...L }; n = n >>> 4; if (L.cloak && (L.gugel || L.hood || L.helmet || L.haube)) return L; const kopf = L.gugel || L.hood || L.helmet || L.haube; if (!L.cloak && (n % 10 < 7 || kopf)) M.cloak = f; if (!kopf && L.sex !== 'f' && !L.mail && L.outfit !== 'guard') M.gugel = WOLLE[(n >>> 3) % 8]; if (!M.gugel && !L.mail && !L.hood && !L.kragen) M.kragen = '#6b6258'; return M;
+}
+export function kittel(L) { return SCHNEE.y > .5 ? warm(sommer(L)) : sommer(L); }
+function sommer(L) {
   if (L.outfit !== 'peasant' || L.sex === 'f' || L.surcoat !== undefined || L.apron || L.skirt || L.robe || L.mail) return L; let n = 11; for (const c of JSON.stringify(L)) n = (n * 31 + c.charCodeAt(0)) >>> 0; n = (n ^ n >>> 13) * 1540483477 >>> 0; n ^= n >>> 15; n >>>= 0; return n % 10 < 6 ? { ...L, surcoat: KITTEL[(n >>> 5) % KITTEL.length] } : L;
 }

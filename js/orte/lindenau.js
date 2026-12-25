@@ -14,7 +14,7 @@ function blaetter(R, n, l, b, auf, um, w = .02, m = 5, start = .02) {
 }
 /** Eine Gemüsepflanze: 0 Kohl, 1 Lauch, 2 Salat, Rüben und rote Melde im Wechsel */
 export function pflanze(B, R, F, u, Y, s, k, i = 0) {
-  const q = .8 + R() * .45, h = .8 + R() * .4, m = (g, t, o = {}, y = 0) => B.add(g, 'vc2', F.m(u, Y + y, s, R() * 6, q), { tint: t, detail: true, ...o });
+  const q = .8 + R() * .45, h = .8 + R() * .4, m = (g, t, o = {}, y = 0) => B.add(g, 'bluete', F.m(u, Y + y, s, R() * 6, q), { tint: t, detail: true, ...o });
     if (k === 0) { m(blaetter(R, 8, .2, .085, .5, .95, .012), [.1 * h, .2 * h, .1 * h]); m(blaetter(R, 6, .15, .08, 1.15, 1.1, .008), [.17 * h, .29 * h, .13 * h]); m(latheG([[.03, .02], [.085, .06], [.092, .12], [.06, .165], [0, .175]], 9, 3), [.27 * h, .38 * h, .17 * h]); }
     else if (k === 1) { m(latheG([[.017, 0], [.02, .1], [.016, .17]], 7, 3), [.52, .56, .38]); m(blaetter(R, 7, .4, .021, 1.42, 1.5, .002, 6, .004), [.09 * h, .23 * h, .13 * h], {}, .11); }
     else { const a = i % 3; if (a === 0) { m(blaetter(R, 10, .14, .06, .7, .8, .022), [.24 * h, .36 * h, .09 * h]); m(blaetter(R, 6, .09, .05, 1.2, .8, .018), [.36 * h, .47 * h, .14 * h]); } else if (a === 1) { m(blaetter(R, 7, .24, .042, 1.2, .9, .01), [.13 * h, .26 * h, .08 * h]); m(latheG([[.02, -.02], [.055, .01], [.05, .05], [.012, .075]], 9, 3), [.42, .16, .3]); } else { m(blaetter(R, 9, .17, .06, .85, .9, .02), [.23 * h, .1 * h, .13 * h]); m(blaetter(R, 6, .1, .045, 1.25, .8, .014), [.32 * h, .14 * h, .16 * h]); } }

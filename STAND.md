@@ -110,6 +110,9 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Freie Sicht**: Gras direkt vor der Kamera duckt sich, Stämme direkt an der Kamera verschwinden ganz.
 - **Bögen**: Steinlagen laufen in Tor- und Fensterleibungen am Bogen entlang (`leibung` in `js/build.js`).
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
+- **Winter** (`js/winter.js`, dazu Himmel, Bäume, Boden, Kleidung, Klang): Schnee auf allen Flächen nach Neigung und Deckung, kahle und verschneite Bäume, Schneefall bis zum Sturm mit Sicht unter zehn Metern, Fuß- und Hufspuren, die wieder zuschneien, zugefrorene Gewässer mit Rutschen, Atemwolken, Frost am Bildrand, Winterkleidung.
+- **Wintergeschichte „Die längste Nacht“** (`js/geschichten/lucia*.js`, Drehbuch `drehbuch/04-winter.md`): eigener Eintrag im Startmenü, etwa 20 Minuten, 13. Dezember 1183, 14 Stufen von der Schneeballschlacht bis zu den Nebensonnen. Eigener Spielstand. Der Ausgang wirkt in der Haupthandlung nach: Mila und Walpurg im Schilflager, Emicho bei der Schwertleite, zwei zusätzliche Beweise auf dem Bergfried. Prüfung: `tests/lucia.mjs`, `tests/schilf.mjs winter`.
+- **Kinderfiguren** (`kindlich` in `js/characters.js`): Mädchen tragen einen geraden Kittel statt der verkleinerten Frauenfigur.
 
 ## Offen
 
@@ -138,6 +141,7 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - Mithräum unter dem Felsenmeer: Steinbruch und Riesensäule sind römisch und echt, das Heiligtum ist erfunden. Mithräen gab es in der Gegend, etwa in Dieburg und Ladenburg.
 - Sonnenfinsternis, Komet und Nordlicht sind für den Sommer 1184 nicht belegt, sondern erfunden.
 - Nikolausinsel, Kapelle und Lichterabend sind erfunden. Der Rhein fließt in Wirklichkeit einige Kilometer westlich von Lorsch.
+- „Die längste Nacht“: Figuren und Ereignisse sind erfunden. Belegt ist, dass der Lucientag (13. Dezember) im julianischen Kalender des 12. Jahrhunderts dicht an der Wintersonnenwende lag; 1183 fiel er auf einen Dienstag. Das Läuten für Verirrte ist als Brauch bekannt, für Lorsch und 1183 aber nicht belegt. Wie streng dieser Winter war, ist nicht geprüft.
 - Der Hort im Rhein: Die Sage war 1184 mündlich verbreitet, das Nibelungenlied wurde erst um 1200 aufgeschrieben. Ladewig bringt Einzelheiten des Liedes durcheinander.
 - Eisenhut: als Grenzfall beibehalten, für 1184 nicht belegt.
 - Die Klosterruine St. Wendelin und ihre Gruft gehören zur vorhandenen Geschichte, nicht zu Lorsch.

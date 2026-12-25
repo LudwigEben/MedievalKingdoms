@@ -10,7 +10,7 @@ export class Geschichte extends Buehne {
   lampe(s, w = .8) { return () => new V3(s.p.x + Math.sin(s.ry + w) * 1.7, s.p.y + 2.1, s.p.z + Math.cos(s.ry + w) * 1.7); }
   redet(s) { return dt => { s.redet = 1; s.f?.mimic?.(dt, 1); }; }
   /** Nahaufnahme eines Sprechers */
-  gross(s, wer, t, o = {}) { const { d = Math.max(3.4, 1.7 + t.length * .058), w = .45, von = 1.9, bis = 1.55, y = 1.52, los, ...r } = o; return { d, v: [this.vorn(s, von, w, y), this.vorn(s, bis, w * .8, y + .03)], a: [this.kopf(s)], fov: [40, 33], wer, t, licht: this.lampe(s, w > 0 ? .8 : -.8), dabei: this.redet(s), los: x => { if (!x && !s.liegt && s.haltung !== 'sit') s.spiel('talk', { speed: .85 }); los?.(x); }, ...r }; }
+  gross(s, wer, t, o = {}) { const { d = Math.max(3.4, 1.7 + t.length * .058), w = .45, von = 1.9, bis = 1.55, y = 1.52, los, ...r } = o; return { d, v: [this.vorn(s, von, w, y), this.vorn(s, bis, w * .8, y + .03)], a: [this.kopf(s)], fov: [40, 33], wer, t, licht: this.lampe(s, w > 0 ? .8 : -.8), dabei: this.redet(s), los: x => { if (!x && !s.liegt && s.haltung !== 'sit' && s.haltung !== 'crouch') s.spiel('talk', { speed: .85 }); los?.(x); }, ...r }; }
   stell(x, z, ry, y) { const p = this.G.pl; if (p.mount) p.absitzen(true); p.place(x, z, ry, y); p.cam.yaw = ry; p.cam.init = 0; p.speed = 0; p.combat = 0; p.ziehT = 0; p.f.steck(true); p.f.an.base('idle', 0); }
   abraeum(...L) { for (const s of L) { s?.weg?.(); this.fig = this.fig.filter(q => q !== s); } }
   weiter(st) { this.G.setQ(this.id, st); }

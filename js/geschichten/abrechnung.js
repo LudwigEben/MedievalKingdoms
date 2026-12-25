@@ -59,7 +59,7 @@ export class Burgkampf extends Geschichte {
   }
   /** Jeder Beweis nimmt ihm etwas von seiner Fassung; wer genug hat, braucht kein Schwert */
   beweise() {
-    const G = this.G, f = F(G); return [
+    const G = this.G, f = F(G), W = f.luciaE; return [
       ['furt', f.furt === 'gehoert', '„Die Furt. Übermorgen, vor Sonnenaufgang.“ Ich lag im Schilf, Volkmar.', 'Das warst du? Ich habe eine Ente gehört. Ich habe noch gedacht: Was für eine ungeschickte Ente.', 1],
       ['messer', !!f.messer, 'Ich habe dich nachts in der Rüstkammer gesehen. Mit meinem Messer.', 'Ich habe es wirklich geschliffen. (Er sieht seine Hände an.) Das war das Einzige, was ich in jener Nacht noch konnte.', 1],
       ['kreuze', true, 'Zwanzig geübte Kreuze und vier Kuchen. Odalrich hat geredet.', 'Die Kuchen waren von Bertha. Sie hat gefragt, für wen. Ich habe gesagt, für einen Freund. … Er hat sich so gefreut. Niemand bringt Schreibern Kuchen.', 1],
@@ -68,6 +68,9 @@ export class Burgkampf extends Geschichte {
       ['schnalle', G.has('schnalle'), '[Die Schnalle mit dem Reiher hinhalten] Vater hat zwei gießen lassen. Meine habe ich noch.', '(Er greift an seinen Gürtel. Da ist ein Strick.) Ich habe drei Nächte danach gesucht. Im Wasser, mit den Händen. Ich habe mir gesagt, ich suche nach Markwards Ring.', 1.2],
       ['eid', !!f.eid, f.eid === 2 ? 'Ich war am Kreuz. Wezilo auch. Er hat jedes Wort aufgeschrieben.' : 'Ich war am Kreuz. Ich habe den Apfel gesehen.', f.eid === 2 ? 'Wezilo? (Ganz leise.) Der hat bei mir am Tisch gesessen. Er hat gefragt, ob ich gut schlafe.' : 'Er wollte ihn in Mainz essen. (Er wischt sich mit dem Ärmel übers Gesicht, wie ein Junge.) In der linken Tasche.', 1.3],
       ['hartwig', !!f.hartwigTot && f.gozwin !== undefined, 'Hartwig ist tot.', { loeffel: '(Er sagt lange nichts.) Ich habe gehört, sie haben ihm einen Holzlöffel aufs Grab gelegt. Das warst du. Ich hätte das auch getan. Ich hätte es so gern getan.', essen: '(Er sagt lange nichts.) „So. Und jetzt etwas essen.“ Das hat er immer gesagt. Nach allem. Nach Mutter auch. … Ich habe seitdem nichts gegessen, das nach etwas schmeckt.' }[f.hartwigGrab] || '(Er sagt lange nichts.) Er hat mir das Zählen beigebracht. Mit Bohnen. Ich zähle immer noch in Bohnen, wenn ich nicht schlafen kann.', 1.3],
+      // Nur wenn „Die längste Nacht“ gespielt ist
+      ['falke', !!W, 'Den ersten Geleitbrief hast du einem Erfrorenen abgenommen.', 'Ich wollte ihn dem Grafen bringen. Er lag vier Monate in der Truhe. (Pause.) Dann kam Gozwin, und ich wusste schon, wie so etwas aussieht. Man muss nur einmal hinsehen, weißt du. Danach sieht man es immer.', 1.2],
+      ['eis', !!W, 'Du hast mich aus dem Eis gezogen.', (W?.sturm === 'gegangen' ? '(Er macht die Augen zu.) Und du bist gegangen und wiedergekommen. Ich habe bis viertausend gezählt. … Seit der Furt zähle ich wieder. Da kommt aber keiner.' : '(Er macht die Augen zu.) Und du bist nicht gegangen, als ich dich geschickt habe. Ich habe damals gedacht: Dem darf nie etwas geschehen. Fünf Monate habe ich das gedacht.') + (W?.wort === 'auch' ? ' „Und ich dich“, hast du gesagt. Bist du deswegen heraufgekommen?' : ''), 1.3],
       ['vater', true, 'Vater hast du auch auf dem Gewissen.', 'Nein. (Er richtet sich auf.) Vater ist in seinem Bett gestorben, und ich habe seine Hand gehalten. Drei Tage. Du warst beim Pferderennen. Sag so etwas nicht noch einmal.', -1],
       ['kalt', true, 'Du hast mich nie leiden können.', '(Er lacht, und auf einmal steht er wieder ganz sicher.) Das glaubst du selbst nicht. Ich habe dich auf den Schultern durch die Weschnitz getragen. Jedes Jahr. Bis du schwerer warst als ich.', -.7]
     ].filter(b => b[1]);
