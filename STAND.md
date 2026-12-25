@@ -88,6 +88,9 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Wind**: Böen laufen als Wellen über Gras, Korn und Wiesenboden (gleiches Rauschfeld in `js/terrain.js` und `js/vegetation.js`).
 - **Regen** (`js/schauer.js`): Volk rennt mit der Hand über dem Kopf unter die nächste Hauswand, wartet dort und kommt danach wieder hervor. Leute mit festem Weg eilen. Test: `tests/schauer.mjs`.
 - **Feuerstellen** (`js/orte/feuerstelle.js`): gemauerte Wandkamine mit Rauchhaube in Schenke, Gasthof und Burgsaal, Glutbetten mit Scheiten in Häusern, Schmiede, Kloster und Spital. Das Material `glut` atmet. Steinzeugkrug statt Porzellan, angeschnittener Käselaib.
+- **Flammen**: Keine Flamme schwebt mehr. `halter()` gibt freien Flammen beim Bau eine Hängeschale, einen Wandarm mit Feuerkorb oder einen Pfahl; `kerzen()` setzt Kerzenflammen auf den Docht, mehrarmige Leuchter bekommen je Docht eine.
+- **Schlafen** (`js/schlaf.js`): Rücken- und Seitenlage mit Atembewegung, eine Decke, die sich als gespanntes Höhenfeld über den Körper legt, geschlossene Augen, Schlafmütze statt Helm, Waffen abgelegt. Ist ein Bett belegt, legt `Tagwerk.lager()` einen Strohsack daneben.
+- **Putz und Baugruben**: Putzflächen tragen ein berechnetes Relief (`putzrelief()`), Spitalbetten Vorhänge mit Falten (`tuchG()`). `GRUBEN` in `js/terrain.js` senkt das Gelände unter elf Häusern am Hang, damit kein Erdreich durch die Dielen ragt; `js/actors.js` hält die Kamera unter Deckenbalken.
 - **Holz**: Maserung läuft an Balken und schmalen Brettern immer längs (`faser` in `js/build.js`).
 - **Freie Sicht**: Gras direkt vor der Kamera duckt sich, Stämme direkt an der Kamera verschwinden ganz.
 - **Bögen**: Steinlagen laufen in Tor- und Fensterleibungen am Bogen entlang (`leibung` in `js/build.js`).
