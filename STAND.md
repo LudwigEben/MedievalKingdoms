@@ -49,14 +49,28 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **F.1 bis F.3**: Heldenwahl (`js/auswahl.js`), Prolog (`js/geschichten/knappe.js`), Seitenbalken (`js/seite.js`), Ächtung mit Fahndung, Verkleidung, Asyl, Fürsprechern und Streifen (`js/acht.js`), Anpassung der Falkenstein-Handlung (`js/geschichten/aechtung.js`), „Der letzte Wille“ (`js/geschichten/wille.js`). Alte Spielstände holen den Prolog als Rückblende nach.
 - **F.6, Grundlage**: `festAlt` in `js/game.js` nimmt einen ruhigen Augenblick 22 bis 130 Sekunden vor der Gefahr als Festpunkt.
 
+- **F.4**: zwei Lager mit je einer Reihe von Diensten und der Schlacht auf der Weschnitzwiese (`js/geschichten/lager.js`, `heerleute.js`, `schlacht.js`), Ende der Ordnung (`ordnung.js`), Ende der Räuber (`sturm.js`), Vorzeichen in der Welt (`vorzeichen.js`), Zuhause nach dem Ende (`js/heimstatt.js`).
+- **F.5**: Gewalt und Folgen (`js/gewalt.js`, `js/namen.js`, `js/feuerlegen.js`), Wirkung des Seitenbalkens in der Welt (`js/seite.js`, `js/begegnung.js`).
+- **F.6**: Festpunkte vor Herausforderungen, Überfällen und beim Einschleichen (`festAlt` in `js/game.js`).
+- **F.7**: Felsenmeer im Odenwald mit Kletterfels, Seilfahrt, Kristallhöhle, See, Lichtschacht und Mithräum (`js/fels.js`, `js/klettern.js`, `js/hoehle.js`, `js/orte/felsenmeer.js`), Geschichte „Das Steinmeer“ (`js/geschichten/steinmeer.js`). Prüfung: `tests/klettern.mjs`, `tests/steinmeer.mjs`.
+
+- **F.7, kleine Spiele und Funde**: Mühle mit sechs Gegnern (`js/muehle.js`) und die Geschichte „Der neunte Stein“ (`js/geschichten/muehle.js`). Prüfung: `tests/neunstein.mjs`.
+- **Himmelszeichen** (`js/himmelszeichen.js`, Zeichnung in `js/sky.js`): Nebensonnen, Nordlicht, Sonnenfinsternis, Komet vor der Schlacht, Sternschnuppen mit Laurentiusnacht auf der Schafweide, Mondhof, Gewitter mit sichtbaren Blitzen. Bewohner bleiben stehen, sehen hinauf, beten oder ducken sich und reden später davon. Zustand in `S.himmel`. Prüfung: `tests/himmel.mjs`.
+
 ## Offen
 
-- F.4 (zwei Lager, Schlacht, zwei Enden), F.5 (Gewaltfolgen), F.6 (geskriptete Festpunkte), F.7.
+- Vertiefung bis zum Ende der Frist: weitere kleine Spiele und Funde, Tiere, Stimmung, Leistung.
+- Prüfung auf einem echten iPad und über GitHub Pages (Repository ist privat).
 
 ## Entscheidungen
 
 - Die Karte wächst von 480 auf 800 Meter Kantenlänge. Der alte Teil behält seine Koordinaten. Im Westen kommt Laurissa hinzu, im Osten die Bergstraße mit dem Burcheldon und dem Odenwaldhang.
 - Neue Inhalte stehen in eigenen Modulen; vorhandene Module werden nur dort geändert, wo es nötig ist.
+
+- Volkmar und der Vogt können im Lager nicht getötet werden, weil beide Enden sie brauchen.
+- Getötete Handwerker und Händler bekommen nach einigen Tagen einen namentlich anderen Nachfolger.
+- Ein Festpunkt gehört zu genau einem Durchgang (`S.lauf`) und überlebt das Neuladen.
+- Das Felsenmeer liegt als Hohlraum unter der Karte (y unter −20). Fels und Höhle sind ein Abstandsfeld; Netz, Kollision und Griffe entstehen daraus.
 
 ## Bewusste Abweichungen von der Geschichte
 
@@ -64,6 +78,8 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - Abstände zwischen den Orten sind stark verdichtet.
 - Lindenau, Königsfurt, Falkenstein und St. Wendelin sind erfunden. Eine ummauerte Stadt dieser Größe ist hier für 1184 nicht belegt.
 - Fachwerk mit Schmuckformen, Ziegeldächer in Dorf und Stadt sowie Himmelbetten wirken jünger als 1184.
+- Mithräum unter dem Felsenmeer: Steinbruch und Riesensäule sind römisch und echt, das Heiligtum ist erfunden. Mithräen gab es in der Gegend, etwa in Dieburg und Ladenburg.
+- Sonnenfinsternis, Komet und Nordlicht sind für den Sommer 1184 nicht belegt, sondern erfunden.
 - Eisenhut: als Grenzfall beibehalten, für 1184 nicht belegt.
 - Die Klosterruine St. Wendelin und ihre Gruft gehören zur vorhandenen Geschichte, nicht zu Lorsch.
 

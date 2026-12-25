@@ -150,3 +150,15 @@ Auch hier nur Suchauszüge, keine Volltexte.
   [Baunetz Wissen](https://www.baunetzwissen.de/bauen-im-bestand/fachwissen/baualtersstufen/baualtersstufe-fachwerkhaeuser-148196)
 - **Langaxt („Dänenaxt“):** im 12. Jahrhundert noch in Gebrauch, etwa bei Lincoln 1141. **belegt**
   [Dane axe](https://en.wikipedia.org/wiki/Dane_axe)
+
+## 10. Felsenmeer, Mithras, Mühlespiel
+
+Nur Suchauszüge, keine Volltexte.
+
+- **Felsenmeer:** römischer Steinbruch, Arbeiten ins 2. bis 4. Jahrhundert gesetzt. Riesensäule etwa 9,3 m lang und rund 27,5 t schwer, mit begonnenen Sägeschnitten. **belegt**, genaue Datierung offen.
+  [Wikipedia](https://de.wikipedia.org/wiki/Felsenmeer_(Lautertal)) · [Bergstraße-Odenwald](https://www.bergstrasse-odenwald.de/detail/id=5f2ba26963033a4560d99e97)
+- **Mithräen in der Gegend:** Dieburg (1926 entdeckt, etwa 11 × 6,5 m, umlaufende Bänke) und Ladenburg. **belegt**
+  [Lupa, Mithras und Sol](https://lupa.at/25600) · [CIMRM 1271, Dieburg](https://mithras.tertullian.org/display.php?page=cimrm1271)
+- **Heiligtum unter dem Felsenmeer, Spiegelbahn, Strahlenkrone:** erfunden. Für eine Lichtführung in Dieburg oder Ladenburg wurde kein Beleg gefunden.
+- **Mühlespiel:** im Mittelalter verbreitet, eingeritzte Bretter mit drei Quadraten sind gefunden. **belegt**, ein Fund von 1184 aus der Gegend ist **ungeprüft**.
+  [Taflgeschichte](https://leikmot.net/deutsch/dMuehle.html)
