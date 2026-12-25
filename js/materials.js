@@ -68,6 +68,7 @@ vec3 k=mix(vec3(.018,.014,.012),vec3(.2,.18,.165),smoothstep(.25,.6,fu)*step(.35
     if (k === 'laeufer') { const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#5c1210'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#a88436'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.save(); g.translate(16 + i * 32, 16 + j * 32); g.rotate(Math.PI / 4); g.fillRect(-4, -4, 8, 8); g.restore(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return this.std({ map: t, roughness: 1 }); }
     const o = { map: T(k, { srgb: true }), roughness: ROUGH[k] ?? 1, metalness: NOARM.has(k) ? 0 : 1 }; if (k !== 'v_metal') o.normalMap = T(k + '_n'); else { o.roughness = .45; o.metalness = .85; }
     if (!NOARM.has(k) && k !== 'v_metal') { const arm = T(k + '_a', { max: 512 }); o.roughnessMap = o.metalnessMap = arm; if (k[0] !== 'w') { o.aoMap = arm; } }
+    if (k === 'slate') o.color = 0xf6e4c6; // der Himmel färbt Schatten schon blau genug
     if (k === 'beam' || k === 'plank') o.metalness = 0; if (k in MAUER) return MAUER[k] ? this.std(o, s => { wetTop(s); kachelfrei(s, 1); }) : this.std(o, s => { wetTop(s); kachelfrei(s, 0); }); return this.std(o, wetTop);
   }
 }
