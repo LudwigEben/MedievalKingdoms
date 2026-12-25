@@ -1,6 +1,28 @@
 // Zentrale Materialverwaltung
 import * as THREE from 'three'; import { malerei } from './malerei.js'; import { BRAND, BRANDGLSL } from './feuerlegen.js';
 const KIT = { MI_WoodTrim: 'v_wood', MI_WoodTrim_Wear: 'v_wood', MI_RockTrim: 'v_rock', MI_Brick: 'blocks', MI_RedBrick: 'blocks', MI_UnevenBrick: 'stone', MI_Plaster: 'v_plaster', MI_RoundTiles: 'v_tiles', MI_MetalOrnaments: 'v_metal', MI_Vine: 'v_vine', MI_WindowGlass: 'glass', MI_Trim_Furniture: 'p_furniture', MI_Trim_Props: 'p_props', MI_Trim_Props_Vertex: 'p_props', MI_Trim_Metal: 'p_metal', MI_Trim_Metal_Vertex: 'p_metal', MI_Trim_Cloth: 'p_cloth', MI_Banner: 'cloth', MI_Page_Empty: 'vc', rock_moss_set_01: 's_rocka', rock_moss_set_02: 's_rockb', boulder_01: 's_boulder', tree_stump_01: 's_stump', stone_fire_pit: 's_firepit', gothic_statue: 's_statue', horse_statue_01: 's_horse', treasure_chest: 's_chest', large_iron_gate: 's_gate', large_castle_door: 's_door', spinning_wheel_01: 's_wheel', antique_estoc: 'w_estoc', ornate_medieval_mace: 'w_mace', ornate_medieval_dagger: 'w_dagger', ornate_war_hammer: 'w_hammer', kite_shield_body: 'w_kiteb', kite_shield_clamps_and_trim: 'w_kitet', wooden_axe: 'w_axe' };
+/** Große Mauern ohne sichtbare Kachelung: zwei versetzte Lagen, weich gemischt, dazu Verwitterung in Metern. v: darf auch in der Höhe springen */
+const MAUER = { castle: 1, ruin: 1, stone: 0, blocks: 0 };
+const kachelfrei = (s, hoch) => {
+  const C = THREE.ShaderChunk, um = (n, re) => C[n].replace(/texture2D\(\s*(\w+Map|map),\s*v\w+Uv\s*\)/g, 'kS($1)');
+  s.fragmentShader = s.fragmentShader.replace('#include <map_pars_fragment>', `#include <map_pars_fragment>
+vec2 kU,kA,kB,kX,kY;float kF;float kh(float n){return fract(sin(n*127.1)*43758.5453);}float kh2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float kn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(kh2(i),kh2(i+vec2(1,0)),f.x),mix(kh2(i+vec2(0,1)),kh2(i+vec2(1,1)),f.x),f.y);}
+vec4 kS(sampler2D t){return mix(textureGrad(t,kU+kA,kX,kY),textureGrad(t,kU+kB,kX,kY),kF);}`)
+    .replace('#include <map_fragment>', `{kU=vMapUv;kX=dFdx(kU);kY=dFdy(kU);float k=kn(kU*.42+3.7)*6.,i=floor(k);kF=k-i;kA=vec2(kh(i),${hoch ? 'kh(i+31.)' : '0.'});kB=vec2(kh(i+1.),${hoch ? 'kh(i+32.)' : '0.'});vec4 a=textureGrad(map,kU+kA,kX,kY),b=textureGrad(map,kU+kB,kX,kY);kF=smoothstep(.3,.7,kF-.35*dot(a.rgb-b.rgb,vec3(1.)));vec4 sampledDiffuseColor=mix(a,b,kF);float w=kn(kU*.23+9.),r=kn(vec2(kU.x*1.7,kU.y*.16)+4.);sampledDiffuseColor.rgb*=mix(.74,1.18,w)*mix(.86,1.06,r);sampledDiffuseColor.rgb=mix(sampledDiffuseColor.rgb,sampledDiffuseColor.rgb*vec3(.86,.95,.74),smoothstep(.56,.85,kn(kU*.35+21.))*.7);diffuseColor*=sampledDiffuseColor;}`)
+    .replace('#include <normal_fragment_maps>', um('normal_fragment_maps')).replace('#include <roughnessmap_fragment>', um('roughnessmap_fragment')).replace('#include <metalnessmap_fragment>', um('metalnessmap_fragment')).replace('#include <aomap_fragment>', um('aomap_fragment'));
+};
+/** Gestampfter Boden und Beeterde: Krume, Steinchen und verstreute Halme, in Metern der Welt gerechnet */
+const krume = s => {
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vE;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvE=(modelMatrix*vec4(position,1.)).xyz;');
+  s.fragmentShader = s.fragmentShader.replace('#include <map_pars_fragment>', `#include <map_pars_fragment>
+varying vec3 vE;float eh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float en(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(eh(i),eh(i+vec2(1,0)),f.x),mix(eh(i+vec2(0,1)),eh(i+vec2(1,1)),f.x),f.y);}
+float eH(vec2 p){return en(p*3.1)*.5+en(p*11.)*.3+en(p*31.)*.2;}
+float eS(vec2 p){float r=0.;for(int k=0;k<3;k++){vec2 q=p*(4.2+float(k)*1.3)+float(k)*17.3,i=floor(q),f=fract(q)-.5;float a=eh(i+3.)*6.283;f-=(vec2(eh(i+7.),eh(i+11.))-.5)*.4;f=vec2(f.x*cos(a)+f.y*sin(a),f.y*cos(a)-f.x*sin(a));r=max(r,step(.52,eh(i+19.))*smoothstep(.022,.008,abs(f.y+f.x*f.x*.35))*step(abs(f.x),.12+.22*eh(i+23.)));}return r;}
+float eK(vec2 q){vec2 i=floor(q),f=fract(q)-.5-(vec2(eh(i+5.),eh(i+9.))-.5)*.5;f.x*=1.+eh(i+1.);return step(.8,eh(i+13.))*smoothstep(.16,.1,length(f)/(.5+.5*eh(i+21.)));}
+vec2 eP;float eD,eG;`).replace('#include <map_fragment>', `eP=vE.xz+vE.y*.7;eD=1.-smoothstep(7.,16.,length(cameraPosition-vE));eG=eH(eP);float eT=eS(eP)*eD*smoothstep(.35,.6,en(eP*.55));diffuseColor.rgb*=mix(.55,1.5,eG)*mix(.8,1.15,en(eP*.7+5.));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.2,.175,.15)*(.6+.8*eh(floor(eP*6.)+2.)),eK(eP*6.)*eD);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.36,.13)*(.6+.6*eG),eT);`)
+    .replace('#include <normal_fragment_maps>', `if(eD>.01){float e=.02;vec2 g=vec2(eH(eP+vec2(e,0.))-eG,eH(eP+vec2(0.,e))-eG)/e;normal=normalize(normal-(viewMatrix*vec4(g.x,0.,g.y,0.)).xyz*.055*eD);}`);
+};
 const NOARM = new Set(['g_waren', 's_rocka', 's_rockb', 'v_wood', 'v_rock', 'v_plaster', 'v_tiles']), ROUGH = { g_waren: .72, v_wood: .82, v_rock: .9, v_plaster: .95, v_tiles: .78, s_rocka: .92, s_rockb: .92 };
 export class Materials {
   constructor(assets, U) { this.a = assets; this.U = U; this.m = {}; }
@@ -20,7 +42,7 @@ export class Materials {
     if (k === 'flame') return new THREE.MeshBasicMaterial({ color: 0xffaa44 });
     if (k === 'v_vine') { const t = T('v_vine', { srgb: true }); const m = this.std({ map: t, alphaTest: .45, side: THREE.DoubleSide, roughness: .8, color: 0x56702c }); return m; }
     if (k === 'dunkel') return this.std({ color: 0x0b0a09, roughness: 1 });
-    if (k === 'erde') return this.std({ color: 0x3a281a, roughness: 1 });
+    if (k === 'erde') return this.std({ color: 0x4a3524, roughness: 1 }, krume);
     if (k === 'zelt') { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#d9d2c4'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 90; i++) { const x = Math.random() * 256, y = Math.random() * 256, r = 14 + Math.random() * 46, q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, Math.random() < .6 ? 'rgba(96,76,48,.13)' : 'rgba(246,240,226,.12)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 256, 256); } for (let i = 0; i < 256; i += 2) { g.fillStyle = `rgba(60,48,30,${.05 + Math.random() * .07})`; g.fillRect(i, 0, 1, 256); g.fillRect(0, i, 256, 1); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return this.std({ map: t, bumpMap: t, bumpScale: .6, roughness: .96, side: THREE.DoubleSide }, s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=vColor.rgb*vec3(1.,.46,.14)*uNight*.2;'); }); }
     if (k === 'vc2') return this.std({ roughness: .95, side: THREE.DoubleSide, normalMap: T('p_cloth_n') });
     if (k === 'p_metal0') return this.std({ color: 0x3b3d42, roughness: .5, metalness: .85 });
@@ -32,6 +54,6 @@ export class Materials {
     if (k === 'laeufer') { const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#5c1210'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#a88436'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.save(); g.translate(16 + i * 32, 16 + j * 32); g.rotate(Math.PI / 4); g.fillRect(-4, -4, 8, 8); g.restore(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return this.std({ map: t, roughness: 1 }); }
     const o = { map: T(k, { srgb: true }), roughness: ROUGH[k] ?? 1, metalness: NOARM.has(k) ? 0 : 1 }; if (k !== 'v_metal') o.normalMap = T(k + '_n'); else { o.roughness = .45; o.metalness = .85; }
     if (!NOARM.has(k) && k !== 'v_metal') { const arm = T(k + '_a', { max: 512 }); o.roughnessMap = o.metalnessMap = arm; if (k[0] !== 'w') { o.aoMap = arm; } }
-    if (k === 'beam' || k === 'plank') o.metalness = 0; return this.std(o, wetTop);
+    if (k === 'beam' || k === 'plank') o.metalness = 0; if (k in MAUER) return MAUER[k] ? this.std(o, s => { wetTop(s); kachelfrei(s, 1); }) : this.std(o, s => { wetTop(s); kachelfrei(s, 0); }); return this.std(o, wetTop);
   }
 }
