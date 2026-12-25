@@ -64,6 +64,13 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Kähne und Nikolausinsel** (`js/kahn.js`, `js/orte/rheinufer.js`): drei Kähne (Rheinufer bei Laurissa, Fischerhaus Lindenau, Oberlauf), Rudern auf Rhein und Lindach auch unter der Brücke hindurch, Laterne bei Nacht mit Lichtbahnen auf dem Wasser. Insel im Rhein mit Kapelle, nur im Kahn erreichbar, eigene Karte am Westrand. Prüfung: `tests/kahn.mjs`.
 - **„Das Licht auf dem Wasser“** (`js/geschichten/hort.js`): Schatzgräber, Fischer und ein Licht auf der Insel; Rettung im Sturm, bei der einer nicht ruft; Lichterabend auf dem Rhein, danach jeden Samstag; Wettrudern gegen Gisla. Prüfung: `tests/hort.mjs`.
 - **Wald und Fernsicht**: Buchen und Tannen aus eigener Erzeugung (`js/baeume.js`, Zeichnungen mit `tools/laub.mjs`) ersetzen die Kiefern, Birken sind sommergrün. Laub mit weichen Kanten (`alphaToCoverage`) und gleichbleibender Dichte in der Ferne (`laubTafel`). Dunst von Gelände, Bäumen und Bergen folgt derselben Formel. Streifen in der Umgebungsverdeckung beseitigt (`js/post.js`).
+- **Tiere neu gebündelt**: `tools/animals.mjs` rundete Punkte zu grob, dadurch fehlten bis zu ein Viertel der Flächen (Löcher an Köpfen). Behoben. Fell kürzer an Kopf und Beinen, Farbgrenzen verlaufen, Wolf und Schwein in passenden Farben. Augen, Nüstern und Hörner ergänzt `js/fell.js` (`gesicht`).
+- **Sattel und Zaum** (`js/zaum.js`): Form aus Strahlen auf die Haut des Pferdes, Zügel folgen den Händen. Gilt für Alma und alle Pferde mit Reiter.
+- **Haar und Bart** (`js/haarpracht.js`): Strähnen vom Scheitel abwärts, dünne Schalen für den Umriss, Glanzband. Kragen wird beim Laden neu auf die Kleidung gelegt.
+- **Lockerer Stand** (`Cast.ruhe` in js/characters.js): Die mitgelieferte Ruhehaltung ist eine Kampfstellung mit breiten Beinen. Sie wird beim ersten Aufruf einmal umgerechnet: Füße nah beieinander, Knie fast gestreckt, Arme am Körper; das Atmen bleibt.
+- **Kettenhemd**: Ringe liegen nach der Lage im Stoff statt nach Bildkoordinaten, dadurch überall gleich groß und ohne Streifen.
+- **Hofgeflügel** (js/federvieh.js): Gänse, Hühner und Hähne haben durchgehend geformte Körper (`leib`), angelegte Flügel, Schwimmfüße, Kämme, Sichelfedern und ein Federmuster (`gefieder`).
+- **Burcheldon**: Brüstung unter den äußeren Zinnen des inneren Tors ergänzt.
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
 
 ## Offen

@@ -1,5 +1,5 @@
 // Bogen und Pfeile, Reitpferd, Krypta
-import * as THREE from 'three';
+import { Zaum } from './zaum.js'; import * as THREE from 'three';
 import { Actor } from './actors.js'; import { ITEMS } from './data.js';
 import { clamp, damp, dampA, wrapA, dist2, lerp } from './util.js'; import { WATER } from './layout.js';
 import { boxG, latheG, wallG } from './build.js';
@@ -37,10 +37,7 @@ export class Pfeile {
 /** Reitpferd: streift frei umher, folgt dem Pfiff, trägt den Spieler */
 export class Ross extends Actor {
   constructor(G) { super(G, G.cast.animal('horse', 0xcaa678)); this.beast = true; this.r = .62; this.h = 1.7; this.home = new V3(52, 0, 108); this.v0 = 0; this.t = 0; this.wait = 3; this.sattel(); this.place(52, 108, 1); this.tb = null; this.f.obj.traverse(o => { if (o.name.replace(/[^A-Za-z]/g, '') === 'Torso' || o.name === 'Torso') this.tb ??= o; }); }
-  sattel() { // Decke, Sitz und Riemen auf dem Rücken
-    const g = this.sg = new THREE.Group(), bogen = (w, l, y, z, r, e, mat, a = 1.25) => { const q = new THREE.CylinderGeometry(r, r, l, 18, 1, true, -a, a * 2); q.rotateX(PI / 2); q.rotateZ(PI / 2 + PI / 2); q.scale(w, e, 1); const m = new THREE.Mesh(q, mat); m.position.set(0, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; }; const M = (c, r = .85) => new THREE.MeshStandardMaterial({ color: c, roughness: r, side: THREE.DoubleSide });
-    this.M = { decke: M(0x5a1614), leder: M(0x3b2313, .6) }; bogen(1, .78, 0, 0, .335, 1, this.M.decke, 1.45); bogen(1, .5, .012, .02, .345, 1.02, this.M.leder, .85); const s = new THREE.Mesh(new THREE.TorusGeometry(.17, .035, 8, 16, PI), this.M.leder); s.position.set(0, .3, -.2); s.scale.set(1, .75, 1); g.add(s); const v = new THREE.Mesh(new THREE.CylinderGeometry(.03, .05, .13, 8), this.M.leder); v.position.set(0, .39, .24); g.add(v); g.visible = false; this.f.g.add(g);
-  }
+  sattel() { const z = this.zaum = new Zaum(this.f); this.sg = { get visible() { return !!z.S?.visible; }, set visible(b) { z.zeig(b); } }; this.sg.visible = false; }
   get eigen() { return !!this.G.S.fl.ross; }
   /** Zustand nach dem Laden eines Spielstands */
   setze() { const S = this.G.S, q = this.G.q('pferd'), a = S.ross; this.kommt = 0; if (this.eigen && a) this.place(a[0], a[1], a[2] || 0); else if (q === 99 && !this.eigen) this.place(77, 79, 2); else if (q === 2 && a) this.place(a[0], a[1], a[2] || 0); else this.place(52, 108, 1); this.home.copy(this.p); this.v0 = 0; }
@@ -53,7 +50,7 @@ export class Ross extends Actor {
     this.v0 = damp(this.v0, v, 5, dt); if (v && G.E.terrain.height(this.p.x + Math.sin(dir) * 3, this.p.z + Math.cos(dir) * 3) < WATER - .4 && !this.kommt) { dir = Math.atan2(this.home.x - this.p.x, this.home.z - this.p.z); } if (v) this.ry = dampA(this.ry, dir, 4, dt); this.walk(Math.sin(this.ry) * this.v0, Math.cos(this.ry) * this.v0, dt); this.gang(this.v0); this.f.g.visible = true; this.f.an.update(dt); this.sync(); this.sattelSitz();
   }
   gang(s) { this.f.an.base(s < .3 ? 'idle' : s < 3 ? 'walk' : 'run', .22, s < .3 ? 1 : s < 3 ? s / 1.5 : .45 + s / 15); }
-  sattelSitz() { const y = this.tb ? (this.tb.updateWorldMatrix(true, false), this.tb.getWorldPosition(a3).y - this.p.y) : 1.2; this.sy = y + .02; this.sg.position.set(0, this.sy + .0, .02); }
+  sattelSitz() { const y = this.tb ? (this.tb.updateWorldMatrix(true, false), this.tb.getWorldPosition(a3).y - this.p.y) : 1.2; this.sy = y + .02; if (this.G.pl?.mount !== this) this.zaum.zuegel(); }
   /** Setzt das Pferd hinter die Kamera, möglichst mit freier Bahn zum Reiter */
   holen(r) { const G = this.G, q = G.pl.p, c = G.pl.cam.yaw; let b = null; for (let i = 0; i < 18; i++) { const a = c + PI + (i % 2 ? 1 : -1) * i * .17, x = q.x + Math.sin(a) * r, z = q.z + Math.cos(a) * r, y = G.E.terrain.height(x, z); if (y < WATER + .3 || G.E.phys.push({ x, y, z }, .7, 1.6)) continue; const o = { x, z, a: a + PI }; b ??= o; if (G.E.phys.sees({ x, y: y + .8, z }, { x: q.x, y: q.y + .9, z: q.z })) { b = o; break; } } if (b) this.place(b.x, b.z, b.a); }
   ruf() { const G = this.G; if (G.pl.p.y < -20) return G.ui.note('Hierher kann das Pferd nicht folgen', 'schlecht'); if (G.pl.mount) return; G.pl.gesture('yes', .5, 1.6); G.A.play('whine', { v: .35, rate: 1.9 }); const q = G.pl.p, d = dist2(this.p.x, this.p.z, q.x, q.z); if (d < 3) return; if (d > 45) this.holen(24); this.nah = 1; this.q0 = 1e9; this.zoeg = 0; this.kommt = 14; G.ui.note('Alma kommt', ''); }

@@ -1,11 +1,11 @@
 // Statisten für Szenen, verbündete Kämpfer, Wolfshund
-import * as THREE from 'three';
+import { Zaum, zeug } from './zaum.js'; import * as THREE from 'three';
 import { Actor, HITS } from './actors.js';
 import { clamp, damp, dampA, wrapA, dist2 } from './util.js'; import { WATER } from './layout.js';
 const V3 = THREE.Vector3;
 /** Figur ohne eigenen Willen: folgt Anweisungen einer Szene */
 export class Statist extends Actor {
-  constructor(G, spec, x, z, ry = 0, o = {}) { super(G, typeof spec === 'string' ? G.cast.animal(spec, o.tint) : G.cast.make(spec)); this.beast = typeof spec === 'string'; this.n = o.n || ''; this.D = o.D || { r: '' }; this.id = o.id || 'statist'; this.haltung = o.an || 'idle'; this.place(x, z, ry, o.y ?? null); this.v0 = 0; this.f.an.base(this.haltung, 0); if (this.beast) { this.r = .55; this.h = .9; } G.statisten.push(this); }
+  constructor(G, spec, x, z, ry = 0, o = {}) { super(G, typeof spec === 'string' ? G.cast.animal(spec, o.tint) : G.cast.make(spec)); this.beast = typeof spec === 'string'; this.farbe = o.tint; this.n = o.n || ''; this.D = o.D || { r: '' }; this.id = o.id || 'statist'; this.haltung = o.an || 'idle'; this.place(x, z, ry, o.y ?? null); this.v0 = 0; this.f.an.base(this.haltung, 0); if (this.beast) { this.r = .55; this.h = .9; } G.statisten.push(this); }
   get headY() { return this.liegt ? .5 : this.beast ? .3 : this.mount ? 2.5 : 1.62; }
   geh(x, z, v = 1.4, dann) { this.ziel = { x, z, v, dann }; return this; }
   steh(an) { this.ziel = null; this.haltung = an || 'idle'; this.f.an.base(this.haltung, .25); return this; }
@@ -13,12 +13,12 @@ export class Statist extends Actor {
   /** Liegt fest an einem Bettplatz */
   bett(s) { this.fest = s; return this.leg(1); }
   leg(sofort) { this.liegt = 1; this.f.an.once('death', { fade: sofort ? 0 : .1, hold: true, from: sofort ? 1.6 : 0, speed: sofort ? .01 : 1.2 }); return this; }
-  auf(p) { this.reiter = p; p.mount = this; return this; }
+  auf(p) { this.reiter = p; p.mount = this; if (this.f.names?.includes('run')) this.zaum ??= new Zaum(this.f, zeug(this.farbe)); return this; }
   update(dt, d) {
     if (this.hin) return;
     const an = this.f.an; if (this.tk && this.G.talkTo !== this) { this.tk = 0; if (!this.liegt) an.base(this.haltung, .3); } if (this.G.talkTo === this && !this.liegt && !this.mount) { if (!this.tk) { this.tk = 1; an.base(this.beast ? 'idle' : 'talk', .3); } this.ry = dampA(this.ry, Math.atan2(this.G.pl.p.x - this.p.x, this.G.pl.p.z - this.p.z), 6, dt); }
     const Z = this.ziel; let v = 0; if (Z) { const q = dist2(this.p.x, this.p.z, Z.x, Z.z); if (q < (this.beast && Z.v > 2 ? .7 + Z.v * .22 : .45 + Z.v * .06) || Z.g > 1 && q < 5 || Z.g > 14) { this.ziel = null; an.base(this.haltung, .25); Z.dann?.(this); if (this.hin) return; } else { v = Z.v; /* hängt fest: seitlich ausweichen */ if ((Z.t = (Z.t ?? .6) - dt) < 0) { Z.t = .6; const w = Z.p ? dist2(this.p.x, this.p.z, ...Z.p) : 9; Z.p = [this.p.x, this.p.z]; if (v > .9 && w < v * .18) { Z.n = (Z.n || 0) + 1; Z.g = (Z.g || 0) + 1; Z.um = .9 + Z.n * .25; Z.s = Z.n % 4 < 2 ? 1 : -1; } else if (w > v * .4 && !(Z.um > 0)) Z.n = 0; } if (Z.um > 0) Z.um -= dt; this.ry = dampA(this.ry, Math.atan2(Z.x - this.p.x, Z.z - this.p.z) + (Z.um > 0 ? Z.s * 1.35 : 0), 5, dt); } }
-    if (this.mount) { const h = this.mount, g = this.f.g; this.p.copy(h.p); this.ry = h.ry; if (this.vis(d)) { an.base('idle', .2); this.f.unlook(); an.update(dt); const hz = this.hinten || 0; g.position.set(h.p.x - Math.sin(h.ry) * hz, h.p.y + (h.sy || 1.2) + .36 - .97, h.p.z - Math.cos(h.ry) * hz); g.rotation.y = h.ry; g.updateMatrixWorld(true); this.f.ritt(h.v0, this.G.S.sec); } return; }
+    if (this.mount) { const h = this.mount, g = this.f.g; this.p.copy(h.p); this.ry = h.ry; if (this.vis(d)) { an.base('idle', .2); this.f.unlook(); an.update(dt); const hz = this.hinten || 0; g.position.set(h.p.x - Math.sin(h.ry) * hz, h.p.y + (h.sy || 1.2) + .36 - .97, h.p.z - Math.cos(h.ry) * hz); g.rotation.y = h.ry; g.updateMatrixWorld(true); this.f.ritt(h.v0, this.G.S.sec); if (h.zaum && !this.hinten) { const H = h.hand ??= [new V3(), new V3()]; this.f.bones.hand_r.getWorldPosition(H[0]); this.f.bones.hand_l.getWorldPosition(H[1]); h.zaum.zuegel(H); } } return; }
     this.v0 = this.beast ? damp(this.v0, v, 4, dt) : v; if (this.v0 > .05) { this.walk(Math.sin(this.ry) * this.v0, Math.cos(this.ry) * this.v0, dt); this.steps(this.v0, dt, this.beast ? .5 : .22); const s = this.v0; if (this.beast) an.base(s < .3 ? 'idle' : s < 3 ? 'walk' : 'run', .22, s < 3 ? Math.max(.6, s / 1.5) : .45 + s / 15); else an.base(s < 2.4 ? 'walk' : 'jog', .18, s < 2.4 ? s / 1.45 : s / 4.1); } else if (this.fest) { this.p.set(this.fest.x, this.fest.y, this.fest.z); this.ry = this.fest.ry; } else if (this.beast) { this.walk(0, 0, dt); an.base('idle', .3); } else this.walk(0, 0, dt);
     if (this.vis(d)) { this.anim(dt, d); if (d < 9 && this.f.mimic) this.f.mimic(dt, this.G.talkTo === this || this.redet ? 1 : 0); } this.sync(); if (this.haengt) { const g = this.f.g; this.f.unlook(); g.updateMatrixWorld(true); const c = Math.cos(this.ry), s = Math.sin(this.ry); for (const [k, x] of [['l', 1], ['r', -1]]) this.f.ik('upperarm_' + k, 'lowerarm_' + k, 'hand_' + k, new V3(this.p.x + s * x * .07, this.p.y + 2.02, this.p.z + c * x * .07), new V3(c * x, -.5, -s * x)); } if (this.reiter) { this.tb ??= (() => { let t = null; this.f.obj.traverse(o => { if (o.name === 'Torso') t ??= o; }); return t; })(); if (this.tb) { this.tb.updateWorldMatrix(true, false); this.sy = this.tb.getWorldPosition(new V3()).y - this.p.y + .02; } }
   }
