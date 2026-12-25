@@ -17,11 +17,11 @@ export class Acht {
   constructor(G) { this.G = G; this.t = 0; this.v = 0; this.ruhe = 0; }
   get S() { return (this.G.S.fahnd ??= { heiss: {}, erkannt: 0, kerker: 0 }); }
   start() { this.J = null; this.v = 0; this.ruhe = 6; this.gesagt = {}; for (const n of this.G.people) n.arg = 0; }
-  get an() { const F = this.G.S.fl; return !!F.acht && F.prolog !== 1; }
+  get an() { const F = this.G.S.fl; return !!F.acht && F.prolog !== 1 && !this.G.S.winter; /* Gottesfriede */ }
   /** Bürgt hier jemand für die Spielfigur? */
   buerge(ort) { const G = this.G; return !!G.S.fl['buerge_' + ort] || ort !== 'strasse' && G.seite.v >= 6; }
   /** 0 = unbehelligt, sonst wie dringend man gesucht wird */
-  gesucht(ort) { const h = this.S.heiss[ort] || 0; return ort === 'schilf' ? h : Math.max(h, G0(this.G) <= -6 && !this.buerge(ort) ? 1 : 0, this.an && !this.buerge(ort) ? 1 : 0); }
+  gesucht(ort) { const h = this.S.heiss[ort] || 0; return ort === 'schilf' ? h : Math.max(h, !this.G.S.winter && G0(this.G) <= -6 && !this.buerge(ort) ? 1 : 0, this.an && !this.buerge(ort) ? 1 : 0); }
   /** Straftat oder Entkommen: Die Lage wird an diesem Ort heißer */
   heiz(ort, n = 1) { if (!ort) return; const H = this.S.heiss; H[ort] = Math.min(6, (H[ort] || 0) + n); this.S.tag = this.G.E.sky.day; }
   ort(p = this.G.pl.p) { if (this.G.gesch?.lager?.steht && dist2(PLACES.heer.x, PLACES.heer.z, p.x, p.z) < 34) return 'heer'; if (dist2(PLACES.schilf.x, PLACES.schilf.z, p.x, p.z) < 40) return 'schilf'; for (const k of ['burg', 'stadt', 'burcheldon', 'dorf', 'laurissa', 'heppenheim']) { const P = PLACES[k]; if (dist2(P.x, P.z, p.x, p.z) < P.r + 12) return k; } return 'strasse'; }

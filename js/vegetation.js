@@ -50,6 +50,8 @@ vec2 ip=instanceMatrix[3].xz;vH=fract(sin(dot(floor(ip*7.),vec2(12.98,78.23)))*4
     const rockM = {}; const rk = (n, mat, cull) => { let geo; models.scans.scene.traverse(c => { if (c.isMesh && (c.name === n || c.parent?.name === n)) geo = c.geometry; }); rockM[mat] ??= this.rock(mat); const im = new THREE.InstancedMesh(geo, rockM[mat], 120); im.count = 0; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; this.group.add(im); this.types[n] = { n, rock: true, cull, lods: [[im]], list: [] }; };
     for (let i = 1; i <= 6; i++) rk('rockA' + i, 's_rocka', 110); for (const i of ['07', '08', '10', '12']) rk('rockB' + i, 's_rockb', 110); rk('boulder', 's_boulder', 170); rk('stump', 's_stump', 80); this.kraut(models);
   }
+  /** Herbstfärbung des Laubes, 0 bis 1; jede Baumart verfärbt sich anders */
+  herbst(k) { const T = { leaf_oak: [3.6, 1.05, .2], leaf_ash: [4.1, 1.55, .18], leaf_aspen: [3.9, 1.8, .2], laub_buche: [4.2, .85, .2] }; for (const n in T) { const m = this.mats[n]; if (!m || this.winter) continue; const b = m.userData.gruen ??= m.color.clone(); m.color.setRGB(b.r * (1 + (T[n][0] - 1) * k), b.g * (1 + (T[n][1] - 1) * k), b.b * (1 + (T[n][2] - 1) * k)); } }
   /** Winterkleid: Laubbäume tragen nur noch Reisig, Kräuter sind verschwunden, Gräser strohig */
   winterkleid(an) {
     if (!!an === !!this.winter) return; this.winter = !!an; this.kl = null; this.Z.clear(); const M = this.mats; this.reis ??= Object.fromEntries([['leaf_oak', reisig(11, .85, 6)], ['leaf_ash', reisig(23, .6, 5)], ['leaf_aspen', reisig(5, .5, 7)], ['laub_buche', reisig(41, .75, 6, 1)]].map(([k, f]) => [k, laubTafel(this.a, f, 512, 512, .2)]));

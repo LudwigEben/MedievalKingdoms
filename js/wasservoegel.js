@@ -35,6 +35,8 @@ export class Wasservoegel {
     if (!unten && this.nass(p.x, p.z, .12) && p.y < WATER + .02 && !pl.tauch) W.push([0, p.x, p.z, pl.ry, .15 + pl.speed * .45]);
     G.boote?.wellen(W); G.biber?.wellen(W); for (const q of this.L) {
       const O = q.O, d = dist2(p.x, p.z, q.x, q.z); if (d > 120 || unten) continue; q.t += dt; const schwan = q.k === 'schwan'; let ziel = 0, w = q.ry, hoch = 0;
+      // Im Winter sitzen sie auf dem Eis; wo gelaufen wird, bleiben sie fort
+      if (G.winter?.an && G.winter.eisig(q.x, q.z)) { if (G.eislauf?.an && G.eislauf.eis(q.x, q.z)) continue; if (q.st === 'see') { q.schlaf = d > 9 || q.i % 3 ? 1 : 0; q.droh = damp(q.droh, schwan && d < 5 ? 1 : 0, 3, dt); if (q.droh > .3) { q.schlaf = 0; q.ry = dampA(q.ry, atan2(p.x - q.x, p.z - q.z), 1.2, dt); } q.v = 0; q.kipp = q.nick = q.roll = 0; q.y = WATER + .05; q.luft = damp(q.luft || 0, 0, 7, dt); if (d < 95) this.setz(q, dt); continue; } }
       if (q.st === 'see') {
         const sw = pl.nass ? 1.35 : 1; if (!schwan && !G.beob && d < (pl.speed > 3 ? 7.5 : 4.2) * leise * sw && !G.regie?.S) { this.auf(O); }
         const scheu = !G.beob && d < (schwan ? 7 : 12) * leise * sw && (pl.speed > .3 || d < 6); q.droh = damp(q.droh, schwan && d < 6.5 * leise ? 1 : 0, 3, dt); if (schwan && q.droh > .5 && (q.zi = (q.zi || 0) - dt) < 0) { q.zi = 3 + R() * 3; G.A.play('page', { v: .8, rate: .5, x: q.x, z: q.z }); }

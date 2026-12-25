@@ -114,6 +114,12 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Wintergeschichte „Die längste Nacht“** (`js/geschichten/lucia*.js`, Drehbuch `drehbuch/04-winter.md`): eigener Eintrag im Startmenü, etwa 20 Minuten, 13. Dezember 1183, 14 Stufen von der Schneeballschlacht bis zu den Nebensonnen. Eigener Spielstand. Der Ausgang wirkt in der Haupthandlung nach: Mila und Walpurg im Schilflager, Emicho bei der Schwertleite, zwei zusätzliche Beweise auf dem Bergfried. Prüfung: `tests/lucia.mjs`, `tests/schilf.mjs winter`.
 - **Kinderfiguren** (`kindlich` in `js/characters.js`): Mädchen tragen einen geraden Kittel statt der verkleinerten Frauenfigur.
 
+- **Jahreszeiten nach dem Ende** (`js/jahreszeit.js`): Wer eines der beiden Enden erreicht hat, kann in jedem Bett den Winter abwarten und später bis zum Frühjahr schlafen. Beide Wechsel haben einen kurzen Film: Herbstlaub am Auenhof, ein Zeitraffer, in dem Lindenau zuschneit, Tauwetter am Schilf. Im Winter ruht die Acht.
+- **„Der zweite Löffel“** (`js/geschichten/loeffel.js`, Drehbuch `drehbuch/05-loeffel.md`): Nachspiel am Christabend 1184 in sieben Stufen. Bertha verteilt zwölf geschnitzte Löffel; Schlittenfahrt, Schneeballschlacht, Rodelrennen, Lichterzug nach Laurissa, Messe, der Bruder (drei Fassungen nach dem Ausgang der Haupthandlung) und die lange Tafel unter der Linde.
+- **Rodeln** (`js/schlitten.js`, `js/rodelhang.js`): 206 Meter Bahn vom Tor des Burcheldon ins Tal, drei Schanzen, Stürze. Im Winter jederzeit frei: gegen Lutz, gegen den eigenen besten Lauf als Schatten oder nachts bei Fackeln.
+- **Eislauf** (`js/eislauf.js`): Knochenkufen und eine Stange mit Eisenspitze auf dem Weiher beim Schilflager. Freies Laufen, eine Runde auf Zeit, Wettlauf gegen Rik und das Stechen gegen Kuno.
+- **Weinberg am Burcheldon** (`rebstock` in `js/orte/burcheldon.js`): Rebzeilen mit Laub und Trauben im Sommer, kahl im Winter. Wasservögel sitzen im Winter auf dem Eis.
+
 ## Offen
 
 - Vertiefung bis zum Ende der Frist: weitere kleine Spiele und Funde, Tiere, Stimmung, Leistung.
@@ -142,6 +148,9 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - Sonnenfinsternis, Komet und Nordlicht sind für den Sommer 1184 nicht belegt, sondern erfunden.
 - Nikolausinsel, Kapelle und Lichterabend sind erfunden. Der Rhein fließt in Wirklichkeit einige Kilometer westlich von Lorsch.
 - „Die längste Nacht“: Figuren und Ereignisse sind erfunden. Belegt ist, dass der Lucientag (13. Dezember) im julianischen Kalender des 12. Jahrhunderts dicht an der Wintersonnenwende lag; 1183 fiel er auf einen Dienstag. Das Läuten für Verirrte ist als Brauch bekannt, für Lorsch und 1183 aber nicht belegt. Wie streng dieser Winter war, ist nicht geprüft.
+- „Der zweite Löffel“: Figuren, Löffel und Lichterzug sind erfunden. Belegt sind die drei Messen des Weihnachtsfestes, das Fasten bis zur Messe und befriedete Zeiten vom Advent bis nach Dreikönig in den Gottesfrieden; ob ein solcher Friede 1184 genau hier galt, ist nicht geprüft.
+- Eislauf und Stechen: William FitzStephen beschreibt um 1174 für London junge Leute, die sich Tierknochen unter die Füße binden, sich mit eisenbeschlagenen Stangen abstoßen und gegeneinander anrennen, bis einer oder beide fallen. Für den Oberrhein ist das hier nicht belegt, Knochenkufen selbst sind in Nord- und Mitteleuropa häufige Bodenfunde. Fähnchen und Zeitmessung sind erfunden.
+- Rodeln: Lastschlitten sind belegt, ein Wettrennen den Burgweg hinunter ist erfunden.
 - Der Hort im Rhein: Die Sage war 1184 mündlich verbreitet, das Nibelungenlied wurde erst um 1200 aufgeschrieben. Ladewig bringt Einzelheiten des Liedes durcheinander.
 - Eisenhut: als Grenzfall beibehalten, für 1184 nicht belegt.
 - Die Klosterruine St. Wendelin und ihre Gruft gehören zur vorhandenen Geschichte, nicht zu Lorsch.

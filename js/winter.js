@@ -72,10 +72,15 @@ export class Winter {
     karte.image = { data: H, width: NK, height: NK }; karte.dispose(); karte.needsUpdate = true;
   }
   hoehe(x, z) { if (!this.H || Math.abs(x) >= HALF || Math.abs(z) >= HALF) return -50; return THREE.DataUtils.fromHalfFloat(this.H[((z + HALF) / SIZE * NK | 0) * NK + ((x + HALF) / SIZE * NK | 0)]); }
+  /** Fläche, auf der kein Schnee liegt (unter einem Dach auf Zeit): Rechteck in Weltmaßen; null stellt den alten Zustand her */
+  frei(x0, z0, x1, z1) {
+    const H = this.H; if (this.fr) { const [a, b, w, L] = this.fr; if (H) for (let j = 0, k = 0; k < L.length; j++, k += w) H.set(L.subarray(k, k + w), (b + j) * NK + a); this.fr = null; if (H) karte.needsUpdate = true; } if (x0 === null || !H) return;
+    const q = v => (v + HALF) / SIZE * NK | 0, a = q(x0), b = q(z0), w = q(x1) - a, n = q(z1) - b, L = new Uint16Array(w * n), hoch = THREE.DataUtils.toHalfFloat(60); for (let j = 0; j < n; j++) { const o = (b + j) * NK + a; L.set(H.subarray(o, o + w), j * w); H.fill(hoch, o, o + w); } this.fr = [a, b, w, L]; karte.needsUpdate = true;
+  }
   // ---------- Schalter
   setze(an, menge = 1) {
     this.E.world.mats.get('bluete').visible = !an; if (an && !this.H) this.hoehen(); this.an = an ? 1 : 0; SCHNEE.y = this.an; SCHNEE.z = this.an; this.ziel = an ? menge : 0; SCHNEE.x = this.ziel;
-    if (!an) { this.H = null; karte.image = { data: new Uint16Array(1), width: 1, height: 1 }; karte.dispose(); karte.needsUpdate = true; }
+    if (!an) { this.H = null; this.fr = null; karte.image = { data: new Uint16Array(1), width: 1, height: 1 }; karte.dispose(); karte.needsUpdate = true; }
     const E = this.E; E.veg.winterkleid(an); this.tafeln ??= SEEN.map(([x, z, u, v]) => E.phys.flat(x, z, u + 3, v + 3, 0, WATER + .02, 0, 'eis')); for (const f of this.tafeln) f.on = !!an;
   }
   // ---------- Spuren
@@ -98,7 +103,7 @@ export class Winter {
   spuren(dt) {
     const G = this.G, p = G.pl.p, T = this.E.terrain; this.feld(p.x, p.z);
     const lauf = (a, b, l, sw, tief, st) => { const q = a.p; if (!q || a.hidden || a.weg === 1 && a !== G.pl || Math.abs(q.x - p.x) > 15 || Math.abs(q.z - p.z) > 15) return; const o = a.sn ??= { x: q.x, z: q.z, d: 0, s: 1 }, dx = q.x - o.x, dz = q.z - o.z, d = Math.hypot(dx, dz); if (d > 2.5) { o.x = q.x; o.z = q.z; return; } o.d += d; o.x = q.x; o.z = q.z; if (o.d < st || Math.abs(q.y - T.height(q.x, q.z)) > .3) return; o.d = 0; o.s = -o.s; const r = d > .001 ? Math.atan2(dx, dz) : a.ry; this.druck(q.x + Math.cos(r) * sw * o.s, q.z - Math.sin(r) * sw * o.s, r, b, l, tief); if (st > .5) this.druck(q.x - Math.cos(r) * sw * o.s + Math.sin(r) * .7, q.z + Math.sin(r) * sw * o.s + Math.cos(r) * .7, r, b, l, tief); };
-    const pl = G.pl; if (pl.mount && !pl.mount.kahn) lauf(pl.mount, .13, .15, .16, 1, .62); else if (!pl.mount) lauf(pl, .1, .2, .11, 1, .4); if (G.ross && G.ross !== pl.mount) lauf(G.ross, .13, .15, .16, 1, .62);
+    const pl = G.pl; if (pl.mount && !pl.mount.kahn) lauf(pl.mount, .13, .15, .16, 1, .62); else if (!pl.mount && !pl.spurlos) lauf(pl, .1, .2, .11, 1, .4); if (G.ross && G.ross !== pl.mount) lauf(G.ross, .13, .15, .16, 1, .62);
     for (const L of [G.people, G.foes, G.helfer, G.statisten]) for (const a of L || []) lauf(a, .1, .2, .11, .85, .42); for (const c of G.critters) { const g = /cow|horse/.test(c.k), s = c.k === 'fox' ? .05 : g ? .11 : .06; lauf(c, s, s * 1.15, g ? .16 : .08, .8, g ? .6 : .52); } if (G.hund?.p) lauf(G.hund, .055, .06, .07, .7, .32);
     this.bleibend(); const n = this.L.length, w = SCHNEE.w * 2; if (n) { const P = this.sp, U = this.su; let i = 0; for (const [x, z, ry, b, l, t] of this.L) { const u0 = x / w - Math.floor(x / w), v0 = z / w - Math.floor(z / w), R = Math.max(b, l) / w; for (const a of [0, u0 < R ? 1 : u0 > 1 - R ? -1 : 9]) for (const e of [0, v0 < R ? 1 : v0 > 1 - R ? -1 : 9]) { if (a === 9 || e === 9 || i >= this.max) continue; const c = Math.cos(ry), s = Math.sin(ry); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([h, k], j) => { const X = h * b * c + k * l * s, Z = -h * b * s + k * l * c, o = (i * 4 + j) * 3; P[o] = (u0 + a + X / w) * 2 - 1; P[o + 1] = (v0 + e + Z / w) * 2 - 1; U[o + 2] = t; }); i++; } } this.L.length = 0; this.spA.needsUpdate = this.suA.needsUpdate = true; this.sm.geometry.setDrawRange(0, i * 6); }
     this.wehT = (this.wehT || 0) + dt * (this.E.sky.schnee || 0); const weh = this.wehT > .8; if (weh) this.wehT = 0; if (n || weh) this.mal(r => { r.setRenderTarget(spurRT); if (n) r.render(this.sc, this.kam); if (weh) r.render(this.sf, this.kam); });

@@ -6,6 +6,8 @@ Dazu kommen ein Vorspann in Spielgrafik, inszenierte Szenen an Wendepunkten, zuf
 
 Im Startmenü steht außerdem „Die längste Nacht“, eine abgeschlossene Wintergeschichte von etwa 20 Minuten. Sie spielt fünf Monate vor der Haupthandlung und hinterlässt dort Spuren.
 
+Nach dem Ende der Haupthandlung lässt sich in jedem Bett der Winter abwarten. Dann beginnt das Nachspiel „Der zweite Löffel“, am Burcheldon wird gerodelt und auf dem Weiher beim Schilflager auf Knochenkufen gelaufen.
+
 ## Starten auf dem iPad
 
 Voraussetzung ist, dass GitHub Pages für dieses Repository eingeschaltet ist (Settings → Pages → Deploy from a branch → `main`, Ordner `/ (root)`). Im kostenlosen Tarif geht das nur bei öffentlichen Repositorys.

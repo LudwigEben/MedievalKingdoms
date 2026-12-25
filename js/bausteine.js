@@ -21,6 +21,8 @@ export class Buehne {
   meshweg(m) { this.G.E.scene.remove(m); this.obj = this.obj.filter(o => o !== m); }
   /** Einzelnes Bauteil für die Dauer des Auftrags */
   prop(n, x, z, ry = 0, s = 1, y = 0) { const g = new THREE.Group(); for (const m of karrenteil(this.G, n, s)) { m.matrixAutoUpdate = true; g.add(m); } g.position.set(x, this.h(x, z, y), z); g.rotation.y = ry; return this.mesh(g); }
+  /** Pfahl mit Fackel und Licht, y: Standhöhe */
+  pfahl(x, z, y = this.h(x, z), o = {}) { const m = new THREE.Mesh(Buehne.pg ??= new THREE.CylinderGeometry(.035, .05, 1.7, 7), Buehne.pm ??= new THREE.MeshStandardMaterial({ color: 0x3a2a1c, roughness: 1 })); m.position.set(x, y + .6, z); m.castShadow = true; this.mesh(m); this.prop('Torch_Metal', x, z, 0, 1, y - this.h(x, z) + 1.25); return this.licht(x, z, y + 2.05, { abs: 1, flame: .42, int: 17, range: 15, ...o }); }
   ziel(z) { (this.G.ziele ??= []).push(z); this.zie.push(z); return z; }
   ablauf(a) { this.abl.push(a); return a; }
   /** Beschriftung an einer Figur zum Ansprechen */

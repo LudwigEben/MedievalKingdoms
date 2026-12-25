@@ -1,0 +1,92 @@
+// Rodeln: Schlitten mit Hangabtrieb, Kufenhalt, Sprüngen und Stürzen; Wettfahrt den Burgsteig vom Burcheldon hinunter
+import * as THREE from 'three'; import { clamp, damp, dampA, dist2, lerp, smooth, wrapA } from './util.js'; import { boxG, M4 } from './build.js'; import { held } from './held.js'; import { kittel } from './kluft.js'; import { schneeMat } from './geschichten/lucia.js';
+const V3 = THREE.Vector3, R = Math.random, PI = Math.PI, Y = new V3(0, 1, 0);
+/** Mittellinie vom Burgtor bis zum Talboden */
+export const BAHN = new THREE.CatmullRomCurve3([[396, -14], [400, 4], [396, 40], [374, 72], [340, 88], [306, 76], [284, 46]].map(([x, z]) => new V3(x, 0, z)), false, 'centripetal'); BAHN.arcLengthDivisions = 600;
+export const LAENGE = BAHN.getLength();
+/** Schanzen: Weg ab Start, Länge der Auffahrt, Höhe */
+const SCHANZEN = [[64, 4.2, .62], [121, 5, .8], [166, 4.2, .6]].map(([s, l, h]) => { const p = BAHN.getPointAt(s / LAENGE), t = BAHN.getTangentAt(s / LAENGE); return { s, l, h, x: p.x, z: p.z, tx: t.x, tz: t.z }; });
+const schanze = (x, z) => { let h = 0; for (const q of SCHANZEN) { const dx = x - q.x, dz = z - q.z, u = dx * q.tx + dz * q.tz, v = Math.abs(dx * q.tz - dz * q.tx); if (u > -q.l && u < 0 && v < 2.5) h = Math.max(h, q.h * smooth(-q.l, 0, u) * (1 - smooth(1.7, 2.5, v))); } return h; };
+/** Zwei Kufen, Streben, Latten, Zugseil */
+export function schlittenbau(G, tint = [.62, .47, .32]) {
+  const B = G.E.world.B, add = (w, h, d, a, b, c, rx = 0, t = tint) => B.add(boxG(w, h, d, .6, false), 'plank', M4(a, b, c, 0, 1, rx, 0), { set: 'rodel', tint: t }); for (const s of [-1, 1]) { add(.045, .07, 1.12, s * .23, .015, -.08); for (const [i, a] of [.35, .8, 1.25].entries()) add(.045, .06, .2, s * .23, [.03, .11, .25][i], [.53, .68, .76][i], -a); for (const k of [-.45, .1]) add(.05, .2, .05, s * .23, .07, k); add(.05, .045, 1.2, s * .23, .26, .02); } for (const k of [-.45, .1]) add(.52, .05, .07, 0, .24, k); add(.56, .05, .06, 0, .33, .7); for (let i = 0; i < 5; i++) add(.085, .024, 1.1, -.21 + i * .105, .3, -.05, 0, tint.map(v => v * (.88 + .06 * (i * 7 % 4)))); const L = B.finish(new THREE.Group(), 'rodel'), g = new THREE.Group(); for (const m of [...L]) { m.matrixAutoUpdate = true; m.castShadow = true; g.add(m); } return g;
+}
+/** Ein Schlitten mit Fahrer; bewegt sich nach Gelände und Lenkung */
+export class Schlitten {
+  constructor(G, spec, x, z, ry, tint) { this.G = G; this.g = schlittenbau(G, tint); G.E.scene.add(this.g); this.f = G.cast.make(kittel(spec)); this.f.g.visible = true; const k = this.f.spec.scale || 1; this.sitz = .3 - .36 * k; this.f.g.position.set(0, this.sitz, -.12); this.g.add(this.f.g); this.f.an.base('sit', 0); if (this.f.spec.cloak && this.f.sex === 'm') this.f.wehe(true); this.p = new V3(x, 0, z); this.ry = ry; this.vx = this.vz = this.vy = 0; this.luft = 0; this.sturz = 0; this.nei = 0; this.q = new THREE.Quaternion(); this.setz(x, z, ry); }
+  setz(x, z, ry) { this.p.set(x, this.boden(x, z), z); this.ry = ry; this.vx = this.vz = this.vy = 0; this.luft = this.sturz = 0; this.neu = 1; this.lage(1); }
+  boden(x, z) { const T = this.G.E.terrain; return T.height(x, z) + schanze(x, z); }
+  get v() { return Math.hypot(this.vx, this.vz); }
+  /** sx: −1 links … 1 rechts, sy: −1 ducken/anschieben … 1 bremsen */
+  schritt(dt, sx = 0, sy = 0) {
+    const n = Math.max(1, Math.ceil(dt / .012)), h = dt / n; for (let i = 0; i < n; i++) this.teil(h, sx, sy); this.lage(dt);
+  }
+  teil(dt, sx, sy) {
+    const p = this.p; let s = Math.sin(this.ry), c = Math.cos(this.ry), vf = this.vx * s + this.vz * c, vl = -this.vx * c + this.vz * s; const y0 = p.y;
+    if (this.sturz > 0) { this.sturz -= dt; const k = Math.exp(-dt * 2.4); this.vx *= k; this.vz *= k; } else if (!this.luft) {
+      const e = .7, hf = (this.boden(p.x + s * e, p.z + c * e) - this.boden(p.x - s * e, p.z - c * e)) / (2 * e), hl = (this.boden(p.x - c * e, p.z + s * e) - this.boden(p.x + c * e, p.z - s * e)) / (2 * e);
+      vf += (-9.8 * hf * .8 - Math.sign(vf) * (.3 + (sy < -.2 ? .0088 : .0118) * vf * vf + (sy > .2 ? 5.2 * sy : 0))) * dt; if (sy < -.2 && vf < 2.6) vf += 3.4 * dt; if (vf < 0 && sy > .2) vf = Math.min(0, vf + 6 * dt);
+      vl += -9.8 * hl * .5 * dt; const halt = 1.9 + 1.5 * smooth(9, 2, Math.abs(vf)); vl *= Math.exp(-halt * dt); this.dr = vl; this.ry -= sx * (1.75 / (1 + Math.abs(vf) * .045)) * smooth(0, 2.5, Math.abs(vf)) * dt * (vf < -.3 ? -1 : 1); vf -= Math.abs(sx) * Math.abs(vf) * .045 * dt; s = Math.sin(this.ry); c = Math.cos(this.ry); this.vx = s * vf - c * vl; this.vz = c * vf + s * vl;
+    } else this.ry -= sx * .35 * dt;
+    const o = { x: p.x, z: p.z }; p.x += this.vx * dt; p.z += this.vz * dt; const q = { x: p.x, y: p.y, z: p.z }; if (this.G.E.phys.push(q, .42, 1.1)) { const nx = q.x - p.x, nz = q.z - p.z, l = Math.hypot(nx, nz); if (l > 1e-4) { const a = nx / l, b = nz / l, w = this.vx * a + this.vz * b; if (w < 0) { this.vx -= w * a * 1.35; this.vz -= w * b * 1.35; if (w < -4.5 && !this.sturz) this.faellt(); else if (w < -1.2) this.stoss?.(); } } p.x = q.x; p.z = q.z; } if (Math.hypot(p.x - o.x, p.z - o.z) > 2) { p.x = o.x; p.z = o.z; }
+    const y = this.boden(p.x, p.z), frei = y0 + this.vy * dt - 4.9 * dt * dt; if (frei > y + .004 && (this.luft || this.v > 5)) { p.y = frei; this.vy -= 9.8 * dt; this.luft += dt; } else { const auf = this.vy - (y - y0) / dt; if (this.luft > .14) { this.landet?.(this.luft, -auf); if (this.luft > .3 && Math.abs(this.dr || 0) > 6) this.faellt(); } this.luft = 0; p.y = y; this.vy = clamp((y - y0) / dt, -14, 9); }
+  }
+  faellt() { if (this.sturz > 0) return; this.sturz = 1.5; this.umf = R() < .5 ? -1 : 1; this.kippt?.(); }
+  lage(dt) {
+    const p = this.p, e = .55, s = Math.sin(this.ry), c = Math.cos(this.ry), n = (this.nv ??= new V3(0, 1, 0)), m = new V3(this.boden(p.x - e, p.z) - this.boden(p.x + e, p.z), 2 * e, this.boden(p.x, p.z - e) - this.boden(p.x, p.z + e)).normalize(); if (this.neu) { n.copy(m); this.neu = 0; } else n.lerp(m, 1 - Math.exp(-dt * (this.luft ? 1.5 : 14))).normalize(); void s; void c;
+    this.q.setFromUnitVectors(Y, n).multiply(new THREE.Quaternion().setFromAxisAngle(Y, this.ry)); this.g.position.copy(p); this.g.quaternion.copy(this.q); const st = this.sturz > 0 ? Math.sin(Math.min(1, (1.5 - this.sturz) / .5) * PI / 2) * smooth(0, .35, this.sturz) : 0; if (st > 0) { this.g.rotateZ(this.umf * 1.35 * st); this.g.position.y += .22 * st; }
+    const g = this.f.g; this.nei = damp(this.nei, clamp((this.lenk || 0) * .3 + (this.dr || 0) * .03, -.42, .42), 7, dt); g.rotation.set(this.duck ? damp(g.rotation.x, .3, 6, dt) : damp(g.rotation.x, -.16, 5, dt), 0, this.nei); this.f.an.update(dt);
+    this.g.updateMatrixWorld(true); if (this.f.umhang) this.f.umhang.takt(dt, { wind: { x: -this.vx * .25, z: -this.vz * .25, v: 1 }, boden: p.y });
+  }
+  /** Schneefahne hinter den Kufen, Rillen im Schnee */
+  spur(dt) {
+    const G = this.G, p = this.p, v = this.v, s = Math.sin(this.ry), c = Math.cos(this.ry); if (this.luft || v < .6) return; const q = Math.min(1, Math.abs(this.dr || 0) / 4) + (this.brems ? .8 : 0); this.fw = (this.fw || 0) + dt * (v * 2.2 + q * 34); while (this.fw > 1) { this.fw--; const a = R() < .5 ? -.23 : .23, u = -.4 - R() * .3, l = Math.sign(this.dr || .01); G.E.fx.emit({ x: p.x - c * a + s * u, y: p.y + .05, z: p.z + s * a + c * u, vx: this.vx * .35 - c * l * q * 2.4 * R() + (R() - .5), vy: .5 + R() * (.7 + q * 2), vz: this.vz * .35 + s * l * q * 2.4 * R() + (R() - .5), g: -3.4, s0: .05 + q * .05, s1: .16 + q * .4, l: .5 + R() * .4, a: .55, r: .95, gC: .98, b: 1.04, drag: 1.4 }); }
+    this.wegd = (this.wegd || 0) + v * dt; if (this.wegd > .3) { this.wegd = 0; for (const a of [-.23, .23]) G.winter.druck(p.x - c * a, p.z + s * a, this.ry, .05, .24, .75); }
+  }
+  weg() { this.G.E.scene.remove(this.g); this.f.umhang?.weg(); this.f.free?.(); }
+}
+/** Auf der Bahn mitgeführter Gegner: gleiche Kräfte, feste Linie, hält das Feld zusammen */
+class Gegner {
+  constructor(G, o, i) { this.o = o; this.s = 0; this.v = 0; this.i = i; this.quer = o.quer; const [x, z, r] = ort(0, o.quer); this.S = new Schlitten(G, o.look, x, z, r, [.5, .36, .26]); this.S.boden = (x, z) => G.E.terrain.height(x, z) + schanze(x, z); }
+  schritt(dt, meinS) {
+    const S = this.S, G = S.G, e = 1.2, a = BAHN.getPointAt(clamp((this.s - e) / LAENGE)), b = BAHN.getPointAt(clamp((this.s + e) / LAENGE)), T = G.E.terrain, st = (T.height(b.x, b.z) - T.height(a.x, a.z)) / Math.max(.4, dist2(a.x, a.z, b.x, b.z)), ab = this.s - meinS; if (this.fall > 0) { this.fall -= dt; this.v *= Math.exp(-dt * 2.6); S.sturz = this.fall; } else { const k = (this.o.v || 1) * (ab > 14 ? .86 : ab > 7 ? .94 : ab < -12 ? 1.12 : ab < -5 ? 1.04 : 1); this.v += (-9.8 * st * .8 - .3 - .0114 / (k * k) * this.v * this.v + (this.v < 2.6 ? 3 : 0)) * dt; if (this.s > LAENGE - 7) this.v *= Math.exp(-dt * 1.7); }
+    if (this.o.faellt && !this.fiel && this.s > this.o.faellt) { this.fiel = 1; this.fall = 1.5; S.umf = 1; this.o.sagt?.(this); } this.s = Math.max(0, this.s + this.v * dt); const w = Math.sin(this.s * .045 + this.i * 2) * .7, [x, z, r] = ort(this.s, this.quer + w); S.ry = r; const p = S.p, y = S.boden(x, z), y0 = p.y; const frei = y0 + S.vy * dt - 4.9 * dt * dt; p.x = x; p.z = z; if (frei > y + .02 && this.v > 5) { p.y = frei; S.vy -= 9.8 * dt; S.luft += dt; } else { S.luft = 0; p.y = y; S.vy = clamp((y - y0) / Math.max(dt, .001), -14, 9); } const vx = Math.sin(r) * this.v, vz = Math.cos(r) * this.v; S.vx = vx; S.vz = vz; S.dr = 0; S.lenk = Math.cos(this.s * .045 + this.i * 2) * .4; S.lage(dt); S.spur(dt);
+  }
+}
+/** Punkt auf der Bahn: Weg ab Start, seitlicher Versatz nach rechts */
+export function ort(s, quer = 0) { const u = clamp(s / LAENGE), p = BAHN.getPointAt(u), t = BAHN.getTangentAt(u), l = Math.hypot(t.x, t.z), x = t.x / l, z = t.z / l; return [p.x - z * quer, p.z + x * quer, Math.atan2(x, z)]; }
+/** Nächster Punkt der Bahn, gesucht um den letzten herum */
+export function naechst(x, z, s0) { let b = s0, d = 1e9; const w = s0 === undefined ? [0, LAENGE, 3] : [Math.max(0, s0 - 9), Math.min(LAENGE, s0 + 14), .8]; for (let s = w[0]; s <= w[1]; s += w[2]) { const p = BAHN.getPointAt(s / LAENGE), e = dist2(p.x, p.z, x, z); if (e < d) { d = e; b = s; } } return [b, d]; }
+/** Wettfahrt. B: Bühne, die aufräumt; o: gegner [{ look, n, v, quer }], ende({ platz, zeit, stuerze, n }) */
+export class Rodeln {
+  constructor(B, o = {}) {
+    this.B = B; this.o = o; const G = this.G = B.G, p = G.pl, h = held(G.S.fl.held), [x, z, r] = ort(1.5, 0); if (p.mount) p.absitzen(true); this.t = -3.2; this.s = 0; this.st = 0; this.lang = 0; const spec = { ...p.f.spec, weapon: null, shield: null, bow: null }; void h; p.f.g.visible = false; p.place(x, z, r); p.speed = 0; p.spurlos = 1; this.S = new Schlitten(G, spec, x, z, r); this.L = (o.gegner || []).map((g, i) => new Gegner(G, { quer: i % 2 ? -1.5 : 1.5, ...g }, i)); this.zeichen(); this.yaw = r;
+    const S = this.S; S.kippt = () => { this.st++; G.shake(.5); G.A.play('schnee', { v: 1, rate: .6 }); G.A.play('wood', { v: .6 }); for (let i = 0; i < 5; i++) G.E.fx.burst(S.p.x, S.p.y + .3, S.p.z, 'schnee'); G.I.brumm?.(.5); }; S.stoss = () => { if ((this.stT || 0) > G.S.sec) return; this.stT = G.S.sec + .5; G.shake(.16); G.A.play('wood', { v: .4 }); }; S.landet = (l, w) => { void w; if (l > .25) { G.shake(Math.min(.4, l * .45)); G.A.play('schnee', { v: 1, rate: .7 }); for (let i = 0; i < 3; i++) G.E.fx.burst(S.p.x, S.p.y + .1, S.p.z, 'schnee'); } if (l > .3) { this.weit = Math.max(this.weit || 0, l); G.ui.note(`${Math.round(l * S.v * 1.6)} Fuß weit geflogen`, 'gut'); } };
+    G.pl.update = (dt, I) => this.fahr(dt, I); G.pl.camera = dt => this.kamera(dt); this.kamera(1); B.ablauf(this);
+  }
+  /** Tannenreiser am Rand, Schanzen aus Schnee, Ziel mit Fackeln */
+  zeichen() {
+    const G = this.G, B = this.B, T = G.E.terrain; for (const q of SCHANZEN) { const N = 14, M = 12, P = [], ix = []; for (let j = 0; j <= M; j++) for (let i = 0; i <= N; i++) { const v = (i / N * 2 - 1) * 2.5, u = -q.l + j / M * (q.l + .16), X = q.x + q.tx * u - q.tz * v, Z = q.z + q.tz * u + q.tx * v; P.push(X, T.height(X, Z) + (u > 0 ? -.08 : schanze(X, Z) + .015 - (Math.abs(v) > 2.45 || j === 0 ? .06 : 0)), Z); } for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i; ix.push(a, a + 1, a + N + 1, a + 1, a + N + 2, a + N + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(ix); g.computeVertexNormals(); const m = new THREE.Mesh(g, Rodeln.sm ??= (() => { const m = schneeMat().clone(); m.side = THREE.DoubleSide; return m; })()); m.receiveShadow = m.castShadow = true; B.mesh(m); }
+    const holz = Rodeln.hm ??= new THREE.MeshStandardMaterial({ color: 0x4a3624, roughness: 1 }), tuch = Rodeln.tm ??= new THREE.MeshStandardMaterial({ color: 0x8a2a1c, roughness: .9, side: THREE.DoubleSide }), ge = Rodeln.sg ??= new THREE.CylinderGeometry(.022, .03, 1.5, 6), fg = Rodeln.fg ??= (() => { const g = new THREE.PlaneGeometry(.42, .2, 5, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + .21; p.setXYZ(i, x, p.getY(i) * (1 - x * .8), Math.sin(x * 9) * .035); } g.computeVertexNormals(); return g; })();
+    for (let s = 14, k = 0; s < LAENGE - 6; s += 15, k++) for (const a of [-3.4, 3.4]) { const [x, z, r] = ort(s, a), y = T.height(x, z), g = new THREE.Group(), st = new THREE.Mesh(ge, holz), t = new THREE.Mesh(fg, tuch); st.position.y = .65; t.position.set(.02, 1.25, 0); st.castShadow = t.castShadow = true; g.add(st, t); g.position.set(x, y, z); g.rotation.set((k % 3 - 1) * .06, r + PI + .5, a * .02); B.mesh(g); }
+    for (const a of [-3.2, 3.2]) { const [x, z] = ort(LAENGE - 8, a); B.prop('Torch_Metal', x, z, 0, 1, .9); const h = new THREE.Mesh(ge, holz); h.position.set(x, T.height(x, z) + .5, z); B.mesh(h); B.licht(x, z, 1.75, { flame: .45, int: 20, range: 13 }); }
+  }
+  fahr(dt, I) {
+    const G = this.G, S = this.S, p = G.pl; if (this.aus) return; const vor = this.t; this.t += dt; const v = I.enabled ? I.vec() : { x: 0, y: 0 }; I.look.x = I.look.y = 0; for (const k of [3, 2, 1]) if (vor < -k && this.t >= -k) { G.ui.note(['', 'Eins!', 'Zwei!', 'Drei!'][4 - k], ''); G.A.play('wood', { v: .5, rate: 1 + (3 - k) * .1 }); }
+    if (vor < 0 && this.t >= 0) { G.A.play('horn', { v: .5, rate: 1.2 }); G.ui.banner('Los!', 'Links und rechts lenkt. Nach vorn ducken, nach hinten bremsen.'); }
+    const los = this.t >= 0, dx = clamp(v.x), sx = clamp(v.x, -1, 1), sy = clamp(v.y, -1, 1); void dx; S.lenk = damp(S.lenk || 0, los ? sx : 0, 9, dt); S.duck = los && sy < -.35 && S.v > 2; S.brems = los && sy > .3 && S.v > 2; if (los) S.schritt(dt, S.lenk, this.ziel ? .9 : sy < -.2 || S.v < 2.2 && sy <= .2 ? Math.min(sy, -.4) : sy); else S.lage(dt); S.spur(dt);
+    if (los) for (const g of this.L) g.schritt(dt, this.s); else for (const g of this.L) g.S.lage(dt); p.p.set(S.p.x, S.p.y, S.p.z); p.ry = S.ry; p.speed = 0; p.vy = 0; p.ground = true;
+    if (S.sturz > 0 && S.sturz < .12) { S.sturz = 0; const [b] = naechst(S.p.x, S.p.z, this.s), [x, z, r] = ort(b, 0); S.setz(x, z, r); S.vx = Math.sin(r) * 2.5; S.vz = Math.cos(r) * 2.5; this.yaw = r; }
+    const [s, d] = naechst(S.p.x, S.p.z, this.s); this.s = s; this.ab = d > 9 ? (this.ab || 0) + dt : 0; if (this.ab > 2.2 || S.v < .4 && los && (this.still = (this.still || 0) + dt) > 5) { this.ab = this.still = 0; const [x, z, r] = ort(s, 0); G.leise(() => { S.setz(x, z, r); this.yaw = r; }); } if (S.v > 1) this.still = 0;
+    G.winter.sturm = clamp(S.v / 16) * .55; this.kufe(dt); const vorn = this.L.filter(g => g.s > this.s + .2).length; if (!this.ziel) G.ui.lage(this.L.length ? vorn ? `Platz ${vorn + 1}` : 'In Führung' : 'Den Steig hinunter', clamp(this.s / (LAENGE - 8)), los ? `${this.t.toFixed(1).replace('.', ',')} s` : '');
+    if (!this.ziel && this.s >= LAENGE - 8) { this.ziel = 1; this.platz = vorn + 1; this.zeit = this.t; G.A.play('horn', { v: .6 }); for (let i = 0; i < 4; i++) G.E.fx.burst(S.p.x, S.p.y + .5, S.p.z, 'schnee'); this.K0 = G.regie.nach(2.4, () => this.fertig()); }
+  }
+  /** Schaben der Kufen: dicht gesetzte kurze Schneegeräusche, Tonhöhe nach Tempo */
+  kufe(dt) { const S = this.S, G = this.G, v = S.v; if (S.luft || v < 1) return; if ((this.kt = (this.kt || 0) - dt) < 0) { this.kt = clamp(.3 - v * .014, .09, .3); G.A.play('schnee', { v: .16 + clamp(v / 18) * .3 + Math.min(.4, Math.abs(S.dr || 0) * .08), rate: .8 + v * .055 }); } }
+  kamera(dt) {
+    const G = this.G, c = G.E.cam, S = this.S, v = S.v, ri = v > 2.5 ? Math.atan2(S.vx, S.vz) : S.ry; this.yaw = dampA(this.yaw, S.ry + wrapA(ri - S.ry) * .6, dt >= 1 ? 99 : 4.2, dt); const s = Math.sin(this.yaw), z = Math.cos(this.yaw), d = 3.5 - clamp(v / 16) * .5, T = G.E.terrain, q = new V3(S.p.x - s * d, S.p.y + 1.62, S.p.z - z * d); q.y = Math.max(q.y, T.height(q.x, q.z) + .75); this.cy = dt >= 1 || this.cy === undefined ? q.y : damp(this.cy, q.y, 9, dt); q.y = Math.max(this.cy, T.height(q.x, q.z) + .55); const sh = G.pl.cam.sh = Math.max(0, G.pl.cam.sh - dt * 1.1), k = sh * sh * 2.2 + clamp((v - 9) / 9) * .012, t = performance.now() / 1000 * 38; c.position.set(q.x + Math.sin(t) * k, q.y + Math.sin(t * 1.3 + 1) * k, q.z); const a = 5 + v * .3, ax = S.p.x + s * a, az = S.p.z + z * a; const ly = lerp(S.p.y + .7, T.height(ax, az) + .8, .55); this.ly = dt >= 1 || this.ly === undefined ? ly : damp(this.ly, ly, 6, dt); c.up.set(0, 1, 0); c.lookAt(ax, this.ly, az); this.ro = damp(this.ro || 0, -(S.lenk || 0) * clamp(v / 12) * .085, 5, dt); c.rotateZ(this.ro); const f = 58 + smooth(4, 17, v) * 17; if (Math.abs(c.fov - f) > .05) { c.fov = dt >= 1 ? f : damp(c.fov, f, 3, dt); c.updateProjectionMatrix(); } G.pl.cam.yaw = this.yaw; G.blick = null;
+  }
+  fertig() { if (this.aus) return; const e = { platz: this.platz, zeit: this.zeit, stuerze: this.st, n: this.L.length + 1, weit: this.weit || 0 }; this.G.leise(() => { this.weg(); this.o.ende?.(e); }); }
+  weg() { if (this.aus) return; this.aus = 1; const G = this.G, p = G.pl; delete p.update; delete p.camera; p.spurlos = 0; G.winter.sturm = 0; G.ui.lage(null); this.S.weg(); for (const g of this.L) g.S.weg(); p.f.g.visible = true; const [x, z, r] = ort(LAENGE - 4, 0); p.place(x, z, r); p.cam.yaw = r; p.cam.init = 0; G.E.cam.fov = 58; G.E.cam.updateProjectionMatrix(); this.B.abl = this.B.abl.filter(a => a !== this); }
+  abbruch() { this.weg(); }
+}
