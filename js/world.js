@@ -1,6 +1,6 @@
 // Aufbau der Region: Dorf, Marktstadt, Burg, Höfe, Lager, Ruinen
 import * as THREE from 'three';
-import { kasten } from './orte/blumen.js'; import { kamin, glutbett, flammen, geschirr } from './orte/feuerstelle.js';
+import { kasten } from './orte/blumen.js'; import { kamin, glutbett, flammen, geschirr, kerzen, halter } from './orte/feuerstelle.js';
 import { BuildSet, M4, boxG, latheG, wallG } from './build.js';
 import { PLACES as P, BRIDGE, WATER, ROADS, riverX, FIELDS } from './layout.js';
 import { rng, lerp, pick } from './util.js';
@@ -77,7 +77,7 @@ export class World {
     this.B.kit.w_brot = [{ mat: 'vc', ...this.B.plain((() => { const g = new THREE.SphereGeometry(.13, 14, 9); g.scale(1.45, .72, .95); g.translate(0, .06, 0); const P = g.attributes.position, c = []; for (let i = 0; i < P.count; i++) { const k = P.getY(i) / .16, q = Math.abs(Math.sin(P.getX(i) * 26)) < .22 && P.getY(i) > .09 ? 1.7 : 1; c.push((.3 + .16 * (1 - k)) * q, (.15 + .12 * (1 - k)) * q, (.05 + .06 * (1 - k)) * q); } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g; })()) }];
     geschirr(this.B);
   }
-  build() { this.speisen(); this.village(); this.town(); this.castle(); this.farms(); this.camp(); this.ruins(); this.bridge(); this.roadside(); this.forst(); bauLaurissa(this); bauLindenau(this); bauBurcheldon(this); bauWildnis(this); bauHeerlager(this); bauFelsenmeer(this); bauRheinufer(this); bauten(this); for (const m of this.B.finish(this.group)) this.meshes.push(m); this.krypta = new THREE.Group(); this.krypta.visible = false; this.B.finish(this.krypta, 'krypta'); }
+  build() { this.B.fruehe = []; this.speisen(); this.village(); this.town(); this.castle(); this.farms(); this.camp(); this.ruins(); this.bridge(); this.roadside(); this.forst(); bauLaurissa(this); bauLindenau(this); bauBurcheldon(this); bauWildnis(this); bauHeerlager(this); bauFelsenmeer(this); bauRheinufer(this); bauten(this); this.gerichtet = kerzen(this); const t0 = performance.now(); this.halter = halter(this); this.halter.ms = performance.now() - t0; this.B.fruehe = null; for (const m of this.B.finish(this.group)) this.meshes.push(m); this.krypta = new THREE.Group(); this.krypta.visible = false; this.B.finish(this.krypta, 'krypta'); }
   village() {
     const y = P.dorf.y, H = (x, z, r, o) => this.house(this.frame(x, z, r), o), B = this.B;
     // Schenke »Zum Goldenen Eber«
