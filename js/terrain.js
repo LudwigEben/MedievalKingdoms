@@ -99,6 +99,11 @@ export class Terrain {
     const hf = new Uint16Array(S * S * 2), toH = THREE.DataUtils.toHalfFloat; for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const k = j * S + i; hf[k * 2] = toH(this.height((i + .5) / S * SIZE - HALF, (j + .5) / S * SIZE - HALF)); hf[k * 2 + 1] = D[k]; }
     this.HT = new THREE.DataTexture(hf, S, S, THREE.RGFormat, THREE.HalfFloatType); this.HT.magFilter = this.HT.minFilter = THREE.LinearFilter; this.HT.needsUpdate = true;
   }
+  /** Zertretener Boden auf Zeit: liefert einen Schalter, der ihn an- und wieder abstellt */
+  zertreten(x0, z0, r) {
+    const c = SIZE / S, L = [], q = new Float64Array(8); for (let j = Math.floor((z0 - r + HALF) / c); j <= (z0 + r + HALF) / c; j++) for (let i = Math.floor((x0 - r + HALF) / c); i <= (x0 + r + HALF) / c; i++) { if (i < 0 || j < 0 || i >= S || j >= S) continue; const x = (i + .5) * c - HALF, z = (j + .5) * c - HALF, n = fbm(x * .13, z * .13, 3), a = smooth(r, r * .5, Math.hypot(x - x0, z - z0) + n * 9) * clamp(.62 + n * .9 + noise(x * .6, z * .6) * .25, .12, .95); if (a < .02) continue; const k = (j * S + i) * 4, alt = [...this.sA.slice(k, k + 4), ...this.sB.slice(k, k + 4)]; for (let e = 0; e < 8; e++) q[e] = alt[e] * (1 - a); q[3] += 255 * a; L.push([k, alt, [...q].map(Math.round)]); }
+    return an => { for (const [k, alt, neu] of L) { const v = an ? neu : alt; for (let e = 0; e < 4; e++) { this.sA[k + e] = v[e]; this.sB[k + e] = v[e + 4]; } } this.A.needsUpdate = this.B.needsUpdate = true; };
+  }
   /** Befestigter oder ausgetretener Boden: Weg, Pflaster, Kies */
   pfad(x, z) { const i = clamp(((x + HALF) / SIZE * S) | 0, 0, S - 1), j = clamp(((z + HALF) / SIZE * S) | 0, 0, S - 1), k = (j * S + i) * 4; return this.sA[k + 3] + this.sB[k + 1] > 120; }
   /** Oberflächentyp für Schritte und Karte */

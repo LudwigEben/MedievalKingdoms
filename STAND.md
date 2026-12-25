@@ -102,6 +102,8 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Biber** (`js/biber.js`): Zwei Burgen, am stillen Weiher nordwestlich des Klosters (−358, −197) und auf der Rheininsel. Von 18.36 bis 6.12 Uhr sind bis zu drei Tiere draußen: schwimmen mit Kielwasser, tragen Zweige, nagen aufgerichtet am Ufer, schlagen bei Gefahr mit dem Schwanz aufs Wasser und tauchen ab. Fraßplätze mit angespitzten Stümpfen und Spänen (`nagespur` in `js/orte/rheinufer.js`, freie Stellen über `W.licht`). Zehntes Blatt im Buch der Tiere. Test: `tiere-klein biber`, `tierbuch erlaubt tiere biber`.
 - **Licht in Innenräumen** (`js/engine.js`, `js/post.js`): Umgebungsverdeckung nach Winkel statt nach Abstand gewichtet, dadurch keine dunklen Höfe um Figuren vor Wänden. Drinnen gewöhnt sich das Bild an Kerzenlicht (`wb`), das Restlicht ist neutral statt vom Abendrot gefärbt, Fenster zeigen von innen die Himmelsfarbe.
 - **Schlafplätze** (`Bau.lager` in `js/bauhof.js`): Strohsack, Wolldecke und Kissen mit Falten statt flacher Kästen, eingesetzt in Laurissa, Burcheldon und im Schilflager.
+- **Lagerplatz des Heeres** (`Terrain.zertreten`, `heerteil.wiese`): Ohne Lager wächst dort Wiese mit Blumen, mit Lager ist der Boden zwischen den Zelten zertreten.
+- **Fensterläden** (`v_laden` in `js/materials.js`): lösen sich auf, sobald sie zwischen Kamera und Figur stehen.
 - **Holz**: Maserung läuft an Balken und schmalen Brettern immer längs (`faser` in `js/build.js`).
 - **Freie Sicht**: Gras direkt vor der Kamera duckt sich, Stämme direkt an der Kamera verschwinden ganz.
 - **Bögen**: Steinlagen laufen in Tor- und Fensterleibungen am Bogen entlang (`leibung` in `js/build.js`).
