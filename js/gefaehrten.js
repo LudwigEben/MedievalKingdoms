@@ -2,10 +2,11 @@
 import { Zaum, zeug } from './zaum.js'; import * as THREE from 'three';
 import { Actor, HITS } from './actors.js';
 import { clamp, damp, dampA, wrapA, dist2 } from './util.js'; import { WATER } from './layout.js';
+import { kittel } from './kluft.js';
 const V3 = THREE.Vector3;
 /** Figur ohne eigenen Willen: folgt Anweisungen einer Szene */
 export class Statist extends Actor {
-  constructor(G, spec, x, z, ry = 0, o = {}) { super(G, typeof spec === 'string' ? G.cast.animal(spec, o.tint) : G.cast.make(spec)); this.beast = typeof spec === 'string'; this.farbe = o.tint; this.n = o.n || ''; this.D = o.D || { r: '' }; this.id = o.id || 'statist'; this.haltung = o.an || 'idle'; this.place(x, z, ry, o.y ?? null); this.v0 = 0; this.f.an.base(this.haltung, 0); if (this.beast) { this.r = .55; this.h = .9; } G.statisten.push(this); }
+  constructor(G, spec, x, z, ry = 0, o = {}) { super(G, typeof spec === 'string' ? G.cast.animal(spec, o.tint) : G.cast.make(kittel(spec))); this.beast = typeof spec === 'string'; this.farbe = o.tint; this.n = o.n || ''; this.D = o.D || { r: '' }; this.id = o.id || 'statist'; this.haltung = o.an || 'idle'; this.place(x, z, ry, o.y ?? null); this.v0 = 0; this.f.an.base(this.haltung, 0); if (this.beast) { this.r = .55; this.h = .9; } G.statisten.push(this); }
   get headY() { return this.liegt ? .5 : this.beast ? .3 : this.mount ? 2.5 : 1.62; }
   geh(x, z, v = 1.4, dann) { this.ziel = { x, z, v, dann }; return this; }
   steh(an) { this.ziel = null; this.haltung = an || 'idle'; this.f.an.base(this.haltung, .25); return this; }

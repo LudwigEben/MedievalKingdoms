@@ -3,7 +3,7 @@ import { held, kleid, VERKLEIDUNG } from './held.js'; import * as THREE from 'th
 import { clamp, damp, dampA, wrapA, dist2, lerp } from './util.js';
 import { BOUND, WATER, INSEL, BRIDGE } from './layout.js';
 import { riverD } from './terrain.js'; import { LANG } from './characters.js';
-import { ITEMS, FOES } from './data.js'; import { reiten } from './ritt.js'; import { geweih } from './fell.js'; import { schwimmen, trocken } from './schwimmen.js';
+import { ITEMS, FOES } from './data.js'; import { reiten } from './ritt.js'; import { kluft, kittel, ZUFALL } from './kluft.js'; import { geweih } from './fell.js'; import { schwimmen, trocken } from './schwimmen.js';
 const V3 = THREE.Vector3, tmp = new V3();
 // Schlagfolgen: Clip, Trefferzeit im Clip, Dauer bis zur nächsten Aktion, Schaden, Vorwärtsschritt
 export const HITS = { a1: { c: 'a1', at: .22, end: .43, rec: 'a1r', dm: 1, fw: 2.6 }, a2: { c: 'a2', at: .24, end: .53, rec: 'a2r', dm: 1.1, fw: 2.4 }, a3: { c: 'a3', at: .57, end: 1.15, dm: 1.55, fw: 2.8, from: .12, heavy: 1 }, heavy: { c: 'heavy', at: .43, end: 1.2, dm: 2, fw: 3, heavy: 1, wide: 1 }, punch: { c: 'punch', at: .24, end: .47, dm: 1, fw: 1.6 } };
@@ -99,7 +99,7 @@ export class Player extends Actor {
   }
 }
 export class Foe extends Actor {
-  constructor(G, kind, x, z, o = {}) { const D = FOES[kind], look = o.look || D.look; super(G, D.beast ? G.cast.animal(D.beast) : G.cast.make(kind === 'raeuber' || kind === 'schlaeger' ? { hair: ['hairparted', 'hairbuzz', 'hairlong'][Math.random() * 3 | 0], hairC: ['#2a1a10', '#5a3a20', '#7a5a34'][Math.random() * 3 | 0], beard: Math.random() < .6, hood: Math.random() < .4 ? 1 : 0, ...look } : { ...look })); this.kind = kind; this.D = D; this.beast = !!D.beast; const k = 1 + (G.S.lvl - 1) * (D.boss ? .05 : .035); this.max = this.hp = D.hp * k; this.dm = D.dmg * k; this.n = D.n; this.home = new V3(x, 0, z); this.place(x, z, o.ry ?? Math.random() * 6.28, o.y ?? null); this.home.copy(this.p); this.state = 'ruhe'; this.t = Math.random() * 3; this.cd = Math.random(); this.grp = o.grp; this.idx = o.idx; this.duel = o.duel; this.r = D.r || .36; this.side = Math.random() < .5 ? 1 : -1; if (this.beast) this.h = .9; }
+  constructor(G, kind, x, z, o = {}) { const D = FOES[kind], look = o.look || D.look; super(G, D.beast ? G.cast.animal(D.beast) : G.cast.make(ZUFALL.has(kind) && !o.look ? kluft(kind) : { ...look })); this.kind = kind; this.D = D; this.beast = !!D.beast; const k = 1 + (G.S.lvl - 1) * (D.boss ? .05 : .035); this.max = this.hp = D.hp * k; this.dm = D.dmg * k; this.n = D.n; this.home = new V3(x, 0, z); this.place(x, z, o.ry ?? Math.random() * 6.28, o.y ?? null); this.home.copy(this.p); this.state = 'ruhe'; this.t = Math.random() * 3; this.cd = Math.random(); this.grp = o.grp; this.idx = o.idx; this.duel = o.duel; this.r = D.r || .36; this.side = Math.random() < .5 ? 1 : -1; if (this.beast) this.h = .9; }
   get headY() { return this.beast ? 1.05 : 2.05; }
   face(q) { return Math.atan2(q.x - this.p.x, q.z - this.p.z); }
   /** Gegner greifen den Spieler oder einen nahen Verbündeten an */
@@ -159,7 +159,7 @@ export class Foe extends Actor {
 export class Person extends Actor {
   constructor(G, id, D, folk) { super(G, null); this.id = id; this.D = D; this.folk = folk; this.n = D.n || 'Bewohner'; const s = G.E.world.spots[D.sp]; if (!s) throw new Error('Ort fehlt: ' + D.sp); this.place(s.x, s.z, s.ry, s.y); this.home = { ...s, x: this.p.x, z: this.p.z, y: this.p.y }; this.t = Math.random() * 6; this.mode = D.an; this.wait = Math.random() * 5; this.seat = /sit/.test(D.an); }
   /** Die Figur entsteht erst, wenn sie zum ersten Mal gebraucht wird */
-  get f() { if (this._f || !this.D) return this._f; this._f = this.G.cast.make({ ...this.D.look }); this.G.E.scene.add(this._f.g); this.pose(this.mode); this.sync(); return this._f; } set f(v) { this._f = v; }
+  get f() { if (this._f || !this.D) return this._f; this._f = this.G.cast.make({ ...kittel(this.D.look) }); this.G.E.scene.add(this._f.g); this.pose(this.mode); this.sync(); return this._f; } set f(v) { this._f = v; }
   /** Im eigenen Haus: unsichtbar, solange niemand hineinsieht; nachts im Bett. Liefert wahr, wenn nichts zu zeichnen ist */
   daheim(d) { const G = this.G, I = G.wohn.I[this.D.haus], hier = d < 9 && I && G.E.room(G.pl.p.x, G.pl.p.y + .5, G.pl.p.z)?.haus === this.D.haus; if (!hier) { if (this._f) this._f.g.visible = false; this.off = true; this.liegt = 0; return true; } if (!this.liegt) { this.liegt = 1; const h = I.h.F, t = G.E.sky.time, B = I.betten[this.D.bett || 0]; if (B && (t > 21 || t < 5.4)) { const [x, z] = h.p(B[0], B[1] + .75); this.p.set(x, h.y + (B[3] ?? .62), z); this.ry = h.r + B[2] + Math.PI; this.schlaeft = true; this.pose('schlaf'); } else { this.schlaeft = false; this.p.set(this.home.x, this.home.y, this.home.z); this.pose('idle'); } } return false; }
   hurt(dmg, von, h) { return this.G.gewalt.treffer(this, dmg, von, h); }

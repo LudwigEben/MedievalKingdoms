@@ -77,6 +77,7 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Regen und Nässe**: Pfützen auf Wegen, Plätzen und Höfen (`js/terrain.js`, `gP`) mit Tropfenringen, dichter schräger Regen und Aufschläge (`Sky.spritzer`). Bei Nässe auf Pflaster spiegelt `js/spiegel.js` in der Höhe der Pfützen statt am Fluss, dadurch stehen Häuser, Leute und Fackeln im Wasser. Dunst, Berge und Wolken passen bei Regen zusammen. Licht dicht an Lampen ist gedeckelt.
 - **Banner** im Burgsaal und an den Toren: gewebt, mit Borte, Fransen, Falke oder Kreuz (`banner_b`, `banner_r` in `js/malerei.js`).
 - **Kampf an der Lindachbrücke**: Steht einer oben und der andere im Fluss, geht der Gegner über das Ufer (`Foe.bruecke`). Prüfung: `tests/begegnungen.mjs bruecke`.
+- **Kleidung** (`js/kluft.js`): Räuber, Schläger, Schützen und Söldner sind zusammengewürfelt gekleidet; Männer in Bauernkleidung tragen meist einen gegürteten Kittel; Kettenhemden reichen bis zum Knie; Stoffe werfen Falten, Gürtel mit Schnalle (`LEDER` in `js/characters.js`).
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
 
 ## Offen
