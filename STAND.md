@@ -119,6 +119,10 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Rodeln** (`js/schlitten.js`, `js/rodelhang.js`): 206 Meter Bahn vom Tor des Burcheldon ins Tal, drei Schanzen, Stürze. Im Winter jederzeit frei: gegen Lutz, gegen den eigenen besten Lauf als Schatten oder nachts bei Fackeln.
 - **Eislauf** (`js/eislauf.js`): Knochenkufen und eine Stange mit Eisenspitze auf dem Weiher beim Schilflager. Freies Laufen, eine Runde auf Zeit, Wettlauf gegen Rik und das Stechen gegen Kuno.
 - **Weinberg am Burcheldon** (`rebstock` in `js/orte/burcheldon.js`): Rebzeilen mit Laub und Trauben im Sommer, kahl im Winter. Wasservögel sitzen im Winter auf dem Eis.
+- **Durchsicht der Filmszenen**: neuer Anfang auf dem Rhein (Fischer, auffliegende Reiher, Hof hinter dem Ufer), Gewitterabend mit Wolfsaugen, das Messer als sichtbares Beweisstück in der Anklage, Hartwigs Abschied auf dem Grabstein.
+- **Gewitterlicht** (`js/sky.js`, `js/himmelszeichen.js`): Jeder Blitz hat eine sichtbare Ader, lässt die Wolken in seiner Richtung aufleuchten und wirft für einen Augenblick hartes Licht mit Schatten auf die Landschaft.
+- **Augenschein** (`schein` in `js/fell.js`): Augen von Wolf, Fuchs, Reh, Pferd, Rind und Schaf leuchten nachts, wenn sie herüberblicken. Schweine nicht, ihnen fehlt die spiegelnde Schicht.
+- **Weite Filmbilder** (`js/engine.js`): Wiese und Schatten folgen der Kamera, wenn sie weit von der Figur entfernt steht.
 
 ## Offen
 

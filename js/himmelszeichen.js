@@ -10,7 +10,7 @@ const RUFE = {
   komet: ['Der Stern mit dem Schweif steht immer noch da.', 'Er zeigt nach Osten. Auf die Bergstraße.', 'Jede Nacht ein Stück länger.'] };
 export class Himmelszeichen {
   constructor(G) {
-    this.G = G; this.t = 3; this.an = null; this.sn = [0, 0]; this.nst = 6; this.blick = null; this.B = []; G.E.sky.onThunder = () => this.blitz();
+    this.G = G; this.t = 3; this.an = null; this.sn = [0, 0]; this.nst = 6; this.blick = null; this.B = []; G.E.sky.onThunder = () => this.blitz(); G.E.sky.onBlitz = () => this.blitz(1);
     this.bm = new THREE.MeshBasicMaterial({ color: new THREE.Color(5.5, 6.2, 8), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide });
   }
   get da() { return this.an?.k; }
@@ -62,12 +62,13 @@ export class Himmelszeichen {
   }
   schnuppe(i, V) { const c = this.G.pl.cam.yaw + PI, y = (R() < .75 ? this.G.E.cam.getWorldDirection(new V3()) : new V3(Math.sin(c), 0, Math.cos(c))), az = Math.atan2(y.x, y.z) + (R() - .5) * 1.1, h = .42 + R() * .6, a = y.y > .4 ? y.clone().add(new V3(R() - .5, R() - .5, R() - .5).multiplyScalar(.8)).normalize() : new V3(Math.sin(az), h, Math.cos(az)).normalize(), rad = V ? new V3(-.3, .8, -.5).normalize() : new V3(R() - .5, .4 + R(), R() - .5).normalize(), r = new V3().subVectors(a, rad); r.addScaledVector(a, -r.dot(a)).normalize(); if (r.y > .15) r.y *= -1; const gross = R() < .14, w = .2 + R() * .3; if (a.y + r.y * w < .16) { r.y = (.16 - a.y) / w; r.addScaledVector(a, -r.dot(a)).normalize(); } this.sn[i] = { a, r, w, l: .75 + R() * .35, d: gross ? 1.5 : .45 + R() * .5, h: gross ? 1.9 : .6 + R() * .6, t: 0 }; }
   // ---------- Blitze
-  blitz() {
-    const G = this.G, c = G.E.cam.position, nah = R() < .25, D = nah ? 90 + R() * 60 : 160 + R() * 190, y = G.E.cam.getWorldDirection(new V3()), az = Math.atan2(y.x, y.z) + (R() < .6 ? (R() - .5) * 1.2 : (R() - .5) * 6.28), X = c.x + Math.sin(az) * D, Z = c.z + Math.cos(az) * D, u = G.E.sky; if (c.y > -20) {
+  /** still: Szene hat Licht und Donner schon ausgelöst, es fehlt nur die Ader */
+  blitz(still) {
+    const G = this.G, c = G.E.cam.position, nah = R() < .25, D = nah ? 90 + R() * 60 : 160 + R() * 190, y = G.E.cam.getWorldDirection(new V3()), az = Math.atan2(y.x, y.z) + (R() < .6 ? (R() - .5) * 1.2 : (R() - .5) * 6.28), X = c.x + Math.sin(az) * D, Z = c.z + Math.cos(az) * D, u = G.E.sky; u.blD = new V3(X - c.x, 55 + R() * 40, Z - c.z); if (c.y > -20) {
       const P = [], rt = new V3(Math.cos(az), 0, -Math.sin(az)), Y0 = G.E.terrain.height(clamp(X, -395, 395), clamp(Z, -395, 395)) - 1, Y1 = 100 + R() * 40, br = (p, q, w0, w1) => { const s = rt, a = [p.x - s.x * w0, p.y, p.z - s.z * w0], b = [p.x + s.x * w0, p.y, p.z + s.z * w0], e = [q.x - s.x * w1, q.y, q.z - s.z * w1], f = [q.x + s.x * w1, q.y, q.z + s.z * w1]; P.push(...a, ...b, ...e, ...b, ...f, ...e); };
       const ast = (p, dy, sp, n, w) => { let o = p.clone(); for (let i = 0; i < n; i++) { const q = o.clone(); q.y -= dy / n * (.7 + R() * .6); const s = (R() - .5) * sp; q.x += rt.x * s; q.z += rt.z * s; if (i === n - 1 && w > .5) q.y = Y0; br(o, q, w * (1 - i / n * .5), w * (1 - (i + 1) / n * .5)); if (w > .4 && i > 1 && R() < .3) { const g = R() < .5 ? 1 : -1; let k = q.clone(), v = w * .42; for (let j = 0; j < 5; j++) { const m = k.clone(); m.y -= 4 + R() * 6; m.x += rt.x * g * (3 + R() * 6); m.z += rt.z * g * (3 + R() * 6); br(k, m, v, v * .7); v *= .7; k = m; } } o = q; } }; ast(new V3(X, Y1, Z), Y1 - Y0, D * .09, 15, D * .0026);
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); const m = new THREE.Mesh(g, this.bm.clone()); m.frustumCulled = false; m.renderOrder = 6; G.E.scene.add(m); this.B.push({ m, t: 0 }); }
-    setTimeout(() => G.A.play('thunder', { v: nah ? 1 : .75 - D / 900, rate: nah ? 1.1 : .75 + R() * .2 }), D / .34); u.flash = nah ? 1.5 : .8;
+    if (still) return; setTimeout(() => G.A.play('thunder', { v: nah ? 1 : .75 - D / 900, rate: nah ? 1.1 : .75 + R() * .2 }), D / .34); u.flash = nah ? 1.5 : .8;
   }
   // ---------- Leute
   /** Alle im Umkreis sehen nach dir; angst: Anteil derer, die beten oder sich ducken */

@@ -1,5 +1,5 @@
 // Figuren: Zusammensetzen aus Modulteilen, Ausrüstung, Animation, Detailstufen
-import * as THREE from 'three'; import { schlafClips, decke, strohsack } from './schlaf.js'; import { gesicht, fell, schalen } from './fell.js'; import { haarStoff, HAARLEN } from './haarpracht.js';
+import * as THREE from 'three'; import { schlafClips, decke, strohsack } from './schlaf.js'; import { gesicht, schein, fell, schalen } from './fell.js'; import { haarStoff, HAARLEN } from './haarpracht.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { clone as skClone } from '../vendor/three/addons/utils/SkeletonUtils.js';
 import { latheG } from './build.js';
@@ -227,10 +227,12 @@ export class Figure {
   unlook() { if (this._pk) { this.bones.pelvis.position.copy(this._pv); this._pk = 0; } if (this._sv?.length) { for (const [b, q] of this._sv) b.quaternion.copy(q); this._sv.length = 0; } if (this._lk) { this.bones.Head.quaternion.copy(this._hq); this._lk = 0; } }
   /** Erschöpfte Haltung: Oberkörper gebeugt, sichtbarer Atem */
   gebeugt(k, t) { this.g.updateMatrixWorld(true); const x = V(1, 0, 0).applyQuaternion(this.g.quaternion), a = Math.sin(t * 6.5) * .05; this.weltDreh(this.bones.spine_01, new THREE.Quaternion().setFromAxisAngle(x, k * (.24 + a * .4))); this.weltDreh(this.bones.spine_03, new THREE.Quaternion().setFromAxisAngle(x, k * (.14 + a))); this.weltDreh(this.bones.Head, new THREE.Quaternion().setFromAxisAngle(x, -k * (.2 + a * .6))); }
+  /** Der Kopf sinkt auf die Brust */
+  nick(k) { this.g.updateMatrixWorld(true); const x = V(1, 0, 0).applyQuaternion(this.g.quaternion); this.weltDreh(this.bones.Head, new THREE.Quaternion().setFromAxisAngle(x, k)); }
   weaponPoint(t, v) { const w = this.held.w; if (!w) { this.bones.hand_r.getWorldPosition(v); return v; } v.set(0, t, 0); return w.m.localToWorld(v); }
 }
 export class Beast {
-  constructor(cast, kind, tint) { const src = cast.a.models[kind]; const s = this.obj = skClone(src.scene); this.g = new THREE.Group(); this.g.add(s); const k = src.scene.userData.scale || 1; s.scale.setScalar(k); const cl = {}; for (const a of src.animations) cl[a.name] = a; this.names = Object.keys(cl); s.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } }); fell(this, kind, tint, k, cast.schoen); this.an = new Anim(s, cl); this.an.base('idle', 0); if (cast.schoen) { this.an.mx.update(0); gesicht(this, kind); } this.an.mx.update(Math.random() * 3); }
+  constructor(cast, kind, tint) { const src = cast.a.models[kind]; const s = this.obj = skClone(src.scene); this.g = new THREE.Group(); this.g.add(s); const k = src.scene.userData.scale || 1; s.scale.setScalar(k); const cl = {}; for (const a of src.animations) cl[a.name] = a; this.names = Object.keys(cl); s.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } }); fell(this, kind, tint, k, cast.schoen); this.an = new Anim(s, cl); this.an.base('idle', 0); if (cast.schoen) { this.an.mx.update(0); gesicht(this, kind); schein(this, kind, cast.U); } this.an.mx.update(Math.random() * 3); }
   /** Maßstab: Meter je Einheit der Geometrie, gemessen an zwei Punkten */
   mass(o) { const P = o.geometry.attributes.position, V = THREE.Vector3, a = new V().fromBufferAttribute(P, 0); let j = 0, d = 0; for (let i = 1; i < P.count; i += 7) { const q = new V().fromBufferAttribute(P, i).distanceTo(a); if (q > d) { d = q; j = i; } } const u = o.getVertexPosition(0, new V()).applyMatrix4(o.matrixWorld), w = o.getVertexPosition(j, new V()).applyMatrix4(o.matrixWorld); return u.distanceTo(w) / d; }
   setLod(l) { if (l === this.lod) return; this.lod = l; for (const h of this.haar) h.visible = !l; } sheath() {} look() {}

@@ -159,7 +159,7 @@ export class Foe extends Actor {
   }
   remove() { if (this.tot && this.G.spuren.nimm(this)) return; super.remove(); }
   alertAll() { for (const e of this.G.foes) if (e.grp === this.grp && !e.dead) e.alert(false); }
-  die() { this.dead = true; this.f.unlook?.(); this.f.bogenOrt?.(false); this.t = 0; this.free(); this.f.an.once('death', { fade: .1, hold: true, speed: this.duel ? 1 : 1.25 }); if (!this.beast && !this.still) this.G.A.play('die', { v: .6, x: this.p.x, z: this.p.z }); this.f.an.cur = null; if (!this.duel || this.toeten) this.tot = this.G.spuren.tod(this); this.G.killed(this); }
+  die() { this.dead = true; if (this.f.schein) this.f.schein.visible = false; this.f.unlook?.(); this.f.bogenOrt?.(false); this.t = 0; this.free(); this.f.an.once('death', { fade: .1, hold: true, speed: this.duel ? 1 : 1.25 }); if (!this.beast && !this.still) this.G.A.play('die', { v: .6, x: this.p.x, z: this.p.z }); this.f.an.cur = null; if (!this.duel || this.toeten) this.tot = this.G.spuren.tod(this); this.G.killed(this); }
 }
 export class Person extends Actor {
   constructor(G, id, D, folk) { super(G, null); this.id = id; this.D = D; this.folk = folk; this.n = D.n || 'Bewohner'; const s = G.E.world.spots[D.sp]; if (!s) throw new Error('Ort fehlt: ' + D.sp); this.place(s.x, s.z, s.ry, s.y); this.home = { ...s, x: this.p.x, z: this.p.z, y: this.p.y }; this.t = Math.random() * 6; this.mode = D.an; this.wait = Math.random() * 5; this.seat = /sit/.test(D.an); }
