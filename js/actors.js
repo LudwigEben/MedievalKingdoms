@@ -1,7 +1,7 @@
 // Spielfigur, Gegner, Personen und Tiere
 import { held, kleid, VERKLEIDUNG } from './held.js'; import * as THREE from 'three';
 import { clamp, damp, dampA, wrapA, dist2, lerp } from './util.js';
-import { BOUND, WATER, INSEL } from './layout.js';
+import { BOUND, WATER, INSEL, BRIDGE } from './layout.js';
 import { riverD } from './terrain.js'; import { LANG } from './characters.js';
 import { ITEMS, FOES } from './data.js'; import { reiten } from './ritt.js'; import { geweih } from './fell.js'; import { schwimmen, trocken } from './schwimmen.js';
 const V3 = THREE.Vector3, tmp = new V3();
@@ -108,12 +108,21 @@ export class Foe extends Actor {
   alert(chain = true) { if (this.state !== 'ruhe' && this.state !== 'heim') return; if (!this.duel && !this.G.probe) this.G.festAlt?.('Vor dem Kampf'); this.state = 'jagd'; this.t = 0; if (this.beast) this.G.A.play('growl', { v: .9, x: this.p.x, z: this.p.z }); else this.G.A.play('draw', { v: .5, x: this.p.x, z: this.p.z }); if (chain) for (const e of this.G.foes) if (e !== this && e.grp === this.grp && !e.dead && e.p.distanceTo(this.p) < 17) e.alert(false); }
   stagger(t = .5) { if (this.dead) return; if (this.D.fern) { this.zi = 0; this.cd = Math.max(this.cd, .6); this.f.unlook(); } this.state = 'taumel'; this.t = 0; this.tt = t; this.free(); this.f.an.once(this.beast ? 'hit' : t > 1 ? 'shieldbreak' : Math.random() < .5 ? 'hit' : 'hithead', { fade: .05, hold: t > 1, speed: t > 1 ? .8 : .9 }); }
   free() { if (this.G.token.delete(this)) this.cd = Math.max(this.cd, this.D.cd * (.7 + Math.random() * .6)); }
+  /** Höhe der Fahrbahn auf der Lindachbrücke, sonst -99 */
+  deck(p) { return Math.abs(p.x - BRIDGE.x) < 14 && Math.abs(p.z - BRIDGE.z) < BRIDGE.w / 2 + .4 ? this.G.E.phys.ground(p.x, BRIDGE.z, 9) : -99; }
+  /** Steht einer auf der Brücke und der andere darunter im Fluss, führt der Weg über das Ufer */
+  bruecke(pl) {
+    const a = pl.p, b = this.p, dy = a.y - b.y; if (Math.abs(dy) < 1.4 || Math.abs(b.x - BRIDGE.x) > 24 || Math.abs(b.z - BRIDGE.z) > 24 || this.t < .3) return false; const auf = dy > 0; if (auf ? Math.abs(a.y - this.deck(a)) > .6 : Math.abs(b.y - this.deck(b)) > .6 || Math.abs(a.x - BRIDGE.x) > 14) return false;
+    const s = (Math.abs(b.x - BRIDGE.x) > 2 ? b.x : this.home.x) < BRIDGE.x ? -1 : 1, z = BRIDGE.z + ((auf ? b.z : a.z) < BRIDGE.z ? -5.5 : 5.5), E = [BRIDGE.x + s * 17.5, BRIDGE.z]; this.bw = auf ? [[BRIDGE.x + s * 8, z], [BRIDGE.x + s * 17, z], E, [BRIDGE.x + s * 11.5, BRIDGE.z]] : [E, [BRIDGE.x + s * 17, z], [BRIDGE.x + s * 9, z]]; this.bw.auf = auf; return true;
+  }
   update(dt, d) {
     const G = this.G, pl = this.ziel(dt), an = this.f.an; if (d > 95 && !this.duel) { this.f.g.visible = false; return; } this.t += dt; this.cd -= dt; let v = 0, dir = this.ry;
     if (this.dead) { if (this.vis(d)) an.update(dt); this.sync(); if (this.t > 4 && this.tot) this.gone = true; return; }
     const ds = this.ds = d; if (pl !== G.pl) d = pl.p.distanceTo(this.p); if (this.starr) { this.starr(dt); if (this.vis(ds)) this.anim(dt, ds); this.sync(); return; } const sees = !pl.dead && !G.peace && !this.friedlich && !this.blind && d < (this.jag ? 90 : 26); const toP = this.face(pl.p);
     if (this.D.fern && (this.state === 'jagd' || this.state === 'kampf')) return this.fern(dt, d, toP, sees);
+    if (this.state !== 'bruecke' && ['jagd', 'kampf'].includes(this.state) && this.bruecke(pl)) { this.free(); this.state = 'bruecke'; this.t = 0; }
     switch (this.state) {
+      case 'bruecke': { const w = this.bw; if (!w?.length || this.t > 16 || pl.dead || w.auf === pl.p.y < this.deck(pl.p) - 1.2) { this.state = 'jagd'; this.bw = null; this.brT = this.t > 16 ? 4 : 0; break; } if (dist2(this.p.x, this.p.z, w[0][0], w[0][1]) < 1.5) { w.shift(); break; } dir = Math.atan2(w[0][0] - this.p.x, w[0][1] - this.p.z); v = this.D.spd * 1.1; break; }
       case 'ruhe': { const rng = this.beast ? 13 : 12, ang = Math.abs(wrapA(toP - this.ry)); if (this.duel) { this.state = 'jagd'; break; } const heim = G.heim.an && pl === G.pl && !this.beast; if (heim ? sees && G.heim.merkt(this, d, ang, dt) : sees && (d < 4.5 || d < rng && ang < 1.35 || d < rng * 1.4 && pl.speed > 5 && ang < 1.9) && G.E.phys.sees({ x: this.p.x, y: this.p.y + (this.beast ? .8 : 1.5), z: this.p.z }, { x: pl.p.x, y: pl.p.y + 1.4, z: pl.p.z })) this.alert(); else if (!this.beast && (this.runde || this.horcht || this.wach)) { v = G.heim.gang(this, dt); dir = this.wd ?? this.ry; if (!v) this.ry = dampA(this.ry, dir, 4, dt); } else if (this.beast) { if (this.t > 4) { this.t = -Math.random() * 3; this.wd = Math.random() * 6.28; if (this.p.distanceTo(this.home) > 7) this.wd = this.face(this.home); } if (this.t < 0) { v = 1.3; dir = this.wd; } } break; }
       case 'jagd': { if (!sees && !this.duel) { this.state = 'heim'; this.free(); break; } if (this.p.distanceTo(this.home) > 46 && !this.duel && !this.jag) { this.state = 'heim'; this.free(); break; } const at = this.beast ? 2.2 : 2.7; if (d < at + .8) { this.state = 'kampf'; this.t = 0; this.orb = Math.random() * 1.4 + .6; } else { v = d > 6 || this.beast ? this.D.spd * (d > 9 ? 1.12 : 1) : 2.4; dir = toP; } break; }
       case 'kampf': { if (d > 5.2) { this.state = 'jagd'; break; } if (pl.dead) { this.state = 'heim'; break; } dir = toP; const want = this.beast ? 2.1 : 2.5; if (this.cd < 0 && (pl !== G.pl || G.token.size < G.maxTok) && d < 3.8) { if (pl === G.pl) G.token.add(this); this.state = 'angriff'; this.t = 0; this.hitDone = false; this.begin(); break; } if ((this.orb -= dt) < 0) { this.orb = 1 + Math.random() * 1.6; if (Math.random() < .5) this.side *= -1; } this.strafe(dt, want, d, toP); this.ry = dampA(this.ry, toP, 8, dt); this.fin(dt, d); return; }

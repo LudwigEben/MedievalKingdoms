@@ -75,6 +75,8 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Wolkenschatten** ziehen über Gelände, Bauten, Bäume und Leute. Sie hängen zentral im Sonnenlicht aller Stoffe (`js/sky.js`, `wolkS`); Versatz und Stärke stehen in `sun.shadow.intensity`.
 - Wer durch die Kamera läuft, wird dort nicht gezeichnet (`vis` in js/actors.js).
 - **Regen und Nässe**: Pfützen auf Wegen, Plätzen und Höfen (`js/terrain.js`, `gP`) mit Tropfenringen, dichter schräger Regen und Aufschläge (`Sky.spritzer`). Bei Nässe auf Pflaster spiegelt `js/spiegel.js` in der Höhe der Pfützen statt am Fluss, dadurch stehen Häuser, Leute und Fackeln im Wasser. Dunst, Berge und Wolken passen bei Regen zusammen. Licht dicht an Lampen ist gedeckelt.
+- **Banner** im Burgsaal und an den Toren: gewebt, mit Borte, Fransen, Falke oder Kreuz (`banner_b`, `banner_r` in `js/malerei.js`).
+- **Kampf an der Lindachbrücke**: Steht einer oben und der andere im Fluss, geht der Gegner über das Ufer (`Foe.bruecke`). Prüfung: `tests/begegnungen.mjs bruecke`.
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
 
 ## Offen
