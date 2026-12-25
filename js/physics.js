@@ -1,10 +1,10 @@
 // Leichte Kollision: gedrehte Quader, Zylinder und begehbare Flächen im Raster
 import { HALF } from './layout.js';
-const CS = 8, W = Math.ceil(HALF * 2 / CS);
+const CS = 8, XR = 160 /* Insel im Rhein */, W = Math.ceil((HALF * 2 + XR) / CS), HX = HALF + XR;
 export class Physics {
   constructor(terrain) { this.t = terrain; this.solid = Array.from({ length: W * W }, () => []); this.floor = Array.from({ length: W * W }, () => []); this.all = []; this.fl = []; this.felder = []; }
-  _put(grid, o, x0, x1, z0, z1) { const q = v => Math.max(0, Math.min(W - 1, Math.floor((v + HALF) / CS))); for (let j = q(z0); j <= q(z1); j++) for (let i = q(x0); i <= q(x1); i++) grid[j * W + i].push(o); }
-  _cell(grid, x, z) { const i = Math.floor((x + HALF) / CS), j = Math.floor((z + HALF) / CS); return i < 0 || j < 0 || i >= W || j >= W ? [] : grid[j * W + i]; }
+  _put(grid, o, x0, x1, z0, z1) { const q = (v, h) => Math.max(0, Math.min(W - 1, Math.floor((v + h) / CS))); for (let j = q(z0, HALF); j <= q(z1, HALF); j++) for (let i = q(x0, HX); i <= q(x1, HX); i++) grid[j * W + i].push(o); }
+  _cell(grid, x, z) { const i = Math.floor((x + HX) / CS), j = Math.floor((z + HALF) / CS); return i < 0 || j < 0 || i >= W || j >= W ? [] : grid[j * W + i]; }
   box(x, z, hw, hd, rot, y0, y1, o = {}) { const c = { k: 0, x, z, hw, hd, c: Math.cos(rot), s: Math.sin(rot), y0, y1, on: true, cam: o.cam !== false, ...o }; const R = Math.hypot(hw, hd) + .6; this._put(this.solid, c, x - R, x + R, z - R, z + R); this.all.push(c); return c; }
   cyl(x, z, r, y0, y1, o = {}) { const c = { k: 1, x, z, r, y0, y1, on: true, cam: o.cam !== false, ...o }; this._put(this.solid, c, x - r - .6, x + r + .6, z - r - .6, z + r + .6); this.all.push(c); return c; }
   /** Begehbare Fläche; dy = Höhenänderung vom lokalen -z zum +z Rand */

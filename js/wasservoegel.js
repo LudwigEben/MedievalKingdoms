@@ -33,7 +33,7 @@ export class Wasservoegel {
   update(dt) {
     const G = this.G, E0 = G.E, p = G.pl.p, pl = G.pl, t = E0.sky.time, nacht = t < 5 || t > 21, unten = p.y < -20, leise = G.heim.k > .4 ? .5 : 1; for (const k in this.K) this.K[k].n = 0; const W = []; let nah = null;
     if (!unten && this.nass(p.x, p.z, .12) && p.y < WATER + .02 && !pl.tauch) W.push([0, p.x, p.z, pl.ry, .15 + pl.speed * .45]);
-    for (const q of this.L) {
+    G.boote?.wellen(W); for (const q of this.L) {
       const O = q.O, d = dist2(p.x, p.z, q.x, q.z); if (d > 120 || unten) continue; q.t += dt; const schwan = q.k === 'schwan'; let ziel = 0, w = q.ry, hoch = 0;
       if (q.st === 'see') {
         const sw = pl.nass ? 1.35 : 1; if (!schwan && !G.beob && d < (pl.speed > 3 ? 7.5 : 4.2) * leise * sw && !G.regie?.S) { this.auf(O); }

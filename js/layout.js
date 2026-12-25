@@ -25,6 +25,8 @@ export const FURTEN = [[riverX(262), 262, 9]];
 export const BURG = { x: 350, z: -24, y: 56 };
 /** Stehende Gewässer: Mitte, Halbachsen */
 export const SEEN = [[-352, -260, 22, 13], [-292, -302, 20, 15], [-334, -322, 26, 11], [-372, -336, 14, 34], [-284, -248, 17, 11], [-256, -336, 25, 14], [-364, -204, 12, 24], [76, -322, 9, 7], [-251, -84, 9, 4.5], [-251, -71, 9, 4.5], [330, 262, 16, 9]];
+/** Insel im Rhein, westlich des Geländerasters; nur mit dem Boot erreichbar: Mitte, Halbachsen */
+export const INSEL = { x: -498, z: 96, rx: 27, rz: 50, x0: -560, x1: -436, z0: 20, z1: 172 };
 /** Westufer: der Rhein */
 export const rheinX = z => -386 + 5 * Math.sin(z * .018 + 1) + 2 * Math.sin(z * .051);
 const b = BRIDGE;

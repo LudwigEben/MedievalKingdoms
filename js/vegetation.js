@@ -1,7 +1,7 @@
 // Instanzierte Vegetation mit drei Detailstufen (Modell, vereinfachtes Modell, Bildtafel)
 import * as THREE from 'three';
 import { rng, clamp, smooth, fbm, noise } from './util.js';
-import { HALF, WATER, FIELDS, riverX } from './layout.js';
+import { HALF, WATER, FIELDS, riverX, INSEL } from './layout.js';
 import { forestAt, roadAt, riverD, fieldAt } from './terrain.js';
 // Bodenpflanzen: Material, Höchstzahl nah/fern, Reichweite nah/fern, Schatten
 const RIEDFREI = [[-322, -284, 13.5], [-322, -297, 8], [-321, -268, 6], [-320, -258, 4], [-310, -293, 4], [-305, -297, 4.5], [-303, -303, 5], [-298, -301, 5.5], [-311, -306, 5], [-296, -297, 5], [-292, -293, 4], [-337, -267, 3.6], [-342, -263, 3.4], [-347, -260.6, 3], [-309, -269, 7], [-331, -297, 4]];
@@ -20,7 +20,7 @@ export class Vegetation {
 vec2 ip=instanceMatrix[3].xz;vH=fract(sin(dot(floor(ip*7.),vec2(12.98,78.23)))*4375.5);float k=max(position.y,0.);float sw=sin(uTime*.9+ip.x*.2+ip.y*.13)*.0009*k*k*uWind;transformed.xz+=vec2(sw,sw*.6);${leaf ? 'transformed+=vec3(sin(uTime*2.3+position.x*3.+ip.x),sin(uTime*2.9+position.z*3.+ip.y)*.6,cos(uTime*2.1+position.z*2.7))*.022*uWind;' : ''}
 #endif`); }
   zelle(i, j) {
-    const key = i * 128 + j; let Z = this.Z.get(key); if (Z) return Z; if (this.neu <= 0) return null; this.neu--; Z = {}; this.Z.set(key, Z); const T = this.t, S = T.S, R = rng(key * 7919 + 13), x0 = i * ZELLE - HALF, z0 = j * ZELLE - HALF; if (i < 0 || j < 0 || i > 52 || j > 52) return Z;
+    const key = i * 128 + j; let Z = this.Z.get(key); if (Z) return Z; if (this.neu <= 0) return null; this.neu--; Z = {}; this.Z.set(key, Z); const T = this.t, S = T.S, R = rng(key * 7919 + 13), x0 = i * ZELLE - HALF, z0 = j * ZELLE - HALF; if (i < 0) return this.inselZelle(Z, x0, z0, R); if (j < 0 || i > 52 || j > 52) return Z;
     const put = (n, x, z, s, rx = 0) => { if (Math.abs(x) > HALF - 2 || Math.abs(z) > HALF - 2) return; const k = T.idx(x, z); if (T.bau[k]) return; (Z[n] ??= []).push(x, z, s, ...m4.compose(p3.set(x, T.height(x, z) - .03, z), q.setFromEuler(eu.set(rx, R() * 6.28, 0, 'YXZ')), s3.setScalar(s)).elements); };
     const viel = this.p.bloom ? 1 : .55, N = Math.round(ZELLE * ZELLE * 1.05 * viel);
     for (let n = 0; n < N; n++) { const x = x0 + R() * ZELLE, z = z0 + R() * ZELLE, k = T.idx(x, z); if (T.bau[k]) continue; const A = T.sA, B = T.sB, wald = A[k * 4 + 2] / 255, wiese = (A[k * 4] + A[k * 4 + 1]) / 255, karg = (A[k * 4 + 3] + B[k * 4] + B[k * 4 + 1] + B[k * 4 + 2] + B[k * 4 + 3]) / 255; if (R() < karg * 1.7) continue; const h = T.height(x, z), c = noise(x * .13 + 31, z * .13), c2 = noise(x * .19 + 77, z * .19 + 5), r = R(), v = R(); if (h < WATER + .1) continue;
@@ -28,6 +28,12 @@ vec2 ip=instanceMatrix[3].xz;vH=fract(sin(dot(floor(ip*7.),vec2(12.98,78.23)))*4
       else if (R() < wiese) { if (c > .28 && r < .55) put(v < .5 ? 'stern1' : 'stern2', x, z, .75 + R() * .5); else if (c2 > .42 && r < .5) put(v < .5 ? 'nessel1' : 'nessel2', x, z, .7 + R() * .5); else if (r < .16) put(v < .5 ? 'ampfer1' : 'ampfer2', x, z, .9 + R()); else if (r < .62) put(v < .36 ? 'gras1' : v < .7 ? 'gras2' : 'gras3', x, z, .6 + R() * .6); } }
     if (riverD(x0 + 8, z0 + 8) < 26) for (let n = 0; n < 150 * viel; n++) { const x = x0 + R() * ZELLE, z = z0 + R() * ZELLE, h = T.height(x, z), d = riverD(x, z); if (h < WATER - .4 || h > WATER + .75 || d > 13 || Math.abs(z - 38) < 7 || noise(x * .08 + 3, z * .08) < -.05) continue; put(R() < .6 ? 'schilf1' : 'schilf2', x, z, .8 + R() * .6); }
     /* Ried um das Schilflager: mannshoher Gürtel, Stege und Zugang bleiben frei */ if (x0 < -236 && z0 < -196) for (let n = 0; n < 330 * viel; n++) { const x = x0 + R() * ZELLE, z = z0 + R() * ZELLE, h = T.height(x, z); if (h < WATER - .8 || h > WATER + 1.15 || h > WATER + .5 && R() < .7 || noise(x * .06 + 9, z * .06) < -.28 || RIEDFREI.some(([a, b, r]) => (x - a) ** 2 + (z - b) ** 2 < r * r)) continue; put(R() < .6 ? 'schilf1' : 'schilf2', x, z, 1.35 + R() * .9); }
+    for (const n in Z) Z[n] = Float32Array.from(Z[n]); return Z;
+  }
+  /** Uferröhricht, Farn und Kräuter auf der Rheininsel */
+  inselZelle(Z, x0, z0, R) {
+    if (x0 > INSEL.x1 || x0 + ZELLE < INSEL.x0 || z0 > INSEL.z1 || z0 + ZELLE < INSEL.z0) return Z; const T = this.t, viel = this.p.bloom ? 1 : .55, put = (n, x, z, s) => (Z[n] ??= []).push(x, z, s, ...m4.compose(p3.set(x, T.height(x, z) - .03, z), q.setFromEuler(eu.set(0, R() * 6.28, 0, 'YXZ')), s3.setScalar(s)).elements);
+    for (let n = 0; n < 420 * viel; n++) { const x = x0 + R() * ZELLE, z = z0 + R() * ZELLE, h = T.height(x, z), v = R(), c = noise(x * .11 + 5, z * .11); if (h < WATER - .75 || Math.hypot(x + 503, z - 95) < 5.4) continue; if (h < WATER + .55) { if (z > 66 && !(x > -492 && Math.abs(z - 101) < 9) && c > -.25) put(v < .6 ? 'schilf1' : 'schilf2', x, z, 1.1 + R() * .9); } else if (R() < .42) { if (Math.abs(z - 98) < 2 && x > -500) continue; put(c > .15 ? (v < .4 ? 'farn1' : v < .75 ? 'farn2' : 'farn3') : v < .2 ? 'nessel1' : v < .3 ? 'ampfer1' : v < .5 ? 'gras1' : v < .7 ? 'gras2' : v < .85 ? 'gras3' : 'stern1', x, z, .7 + R() * .6); } }
     for (const n in Z) Z[n] = Float32Array.from(Z[n]); return Z;
   }
   init(models) {

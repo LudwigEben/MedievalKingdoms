@@ -61,6 +61,8 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **„Das Buch der Tiere“** (`js/geschichten/tierbuch.js`, `js/tierbuch.js`): Folrad in Laurissa malt Tiere, die der Spieler für ihn beobachtet. Neun Tiere mit Nahsicht, Wahrheit oder Erfindung verändert Bild und Text der Buchseite, Schluss am Ufer unter dem Starenschwarm. Die Miniaturen entstehen im Spiel aus den Tiermodellen. Prüfung: `tests/tierbuch.mjs`.
 - **Boden, Wiesen, Wasser, Licht**: Bodenschichten werden nach Steilheit projiziert (keine gestreckten Ufer mehr), Nahdetail bis 13 m, dichtes Gras um die Figur und in Filmen um die Kamera (`uGN`), kein Gras in Räumen (`clearRaum`). Große Mauern ohne sichtbare Kachelung (`kachelfrei`), Erde mit Krume und Halmen (`krume`). Echte Spiegelung auf Fluss, Weihern und Rhein (`js/spiegel.js`: halbe Auflösung, jedes zweite Bild, bei Last jedes vierte, ab Laststufe 2 aus). Augen gewöhnen sich an dunkle Räume (`hell` in `js/engine.js`). Waldboden mit Moos, Laubstreu, fallenden Blättern und lichtem Gras; wer hindurchläuft, wirbelt das Laub auf (`laub`). Äcker mit Furchen. Neues Gemüse in allen Beeten, Fuchs mit richtigen Fellfarben.
 - **Enten und Schwäne** (`js/wasservoegel.js`): zwölf Plätze an Fluss, Weihern und Rhein. Enten gründeln, fliehen, fliegen als Schwarm auf, kreisen und landen; Schwäne stellen die Flügel auf. Kielwasser (auch hinter dem Schwimmer) und Regenringe liegen im Wasser-Shader. Prüfung: `tests/wasservoegel.mjs`.
+- **Kähne und Nikolausinsel** (`js/kahn.js`, `js/orte/rheinufer.js`): drei Kähne (Rheinufer bei Laurissa, Fischerhaus Lindenau, Oberlauf), Rudern auf Rhein und Lindach auch unter der Brücke hindurch, Laterne bei Nacht mit Lichtbahnen auf dem Wasser. Insel im Rhein mit Kapelle, nur im Kahn erreichbar, eigene Karte am Westrand. Prüfung: `tests/kahn.mjs`.
+- **„Das Licht auf dem Wasser“** (`js/geschichten/hort.js`): Schatzgräber, Fischer und ein Licht auf der Insel; Rettung im Sturm, bei der einer nicht ruft; Lichterabend auf dem Rhein, danach jeden Samstag; Wettrudern gegen Gisla. Prüfung: `tests/hort.mjs`.
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
 
 ## Offen
@@ -78,6 +80,7 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - Getötete Handwerker und Händler bekommen nach einigen Tagen einen namentlich anderen Nachfolger.
 - Ein Festpunkt gehört zu genau einem Durchgang (`S.lauf`) und überlebt das Neuladen.
 - Das Felsenmeer liegt als Hohlraum unter der Karte (y unter −20). Fels und Höhle sind ein Abstandsfeld; Netz, Kollision und Griffe entstehen daraus.
+- Kähne kehren an ihren Liegeplatz zurück, wenn der Spieler ohne sie dort ankommt. Auf der Insel treibt immer einer an.
 - Wer Folrad hilft, darf die Klausur von Laurissa dauerhaft betreten.
 
 ## Bewusste Abweichungen von der Geschichte
@@ -88,6 +91,8 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - Fachwerk mit Schmuckformen, Ziegeldächer in Dorf und Stadt sowie Himmelbetten wirken jünger als 1184.
 - Mithräum unter dem Felsenmeer: Steinbruch und Riesensäule sind römisch und echt, das Heiligtum ist erfunden. Mithräen gab es in der Gegend, etwa in Dieburg und Ladenburg.
 - Sonnenfinsternis, Komet und Nordlicht sind für den Sommer 1184 nicht belegt, sondern erfunden.
+- Nikolausinsel, Kapelle und Lichterabend sind erfunden. Der Rhein fließt in Wirklichkeit einige Kilometer westlich von Lorsch.
+- Der Hort im Rhein: Die Sage war 1184 mündlich verbreitet, das Nibelungenlied wurde erst um 1200 aufgeschrieben. Ladewig bringt Einzelheiten des Liedes durcheinander.
 - Eisenhut: als Grenzfall beibehalten, für 1184 nicht belegt.
 - Die Klosterruine St. Wendelin und ihre Gruft gehören zur vorhandenen Geschichte, nicht zu Lorsch.
 
