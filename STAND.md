@@ -71,6 +71,9 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Kettenhemd**: Ringe liegen nach der Lage im Stoff statt nach Bildkoordinaten, dadurch überall gleich groß und ohne Streifen.
 - **Hofgeflügel** (js/federvieh.js): Gänse, Hühner und Hähne haben durchgehend geformte Körper (`leib`), angelegte Flügel, Schwimmfüße, Kämme, Sichelfedern und ein Federmuster (`gefieder`).
 - **Burcheldon**: Brüstung unter den äußeren Zinnen des inneren Tors ergänzt.
+- **Räumliche Wolken** (`js/wolken.js`, Rauschen aus `tools/wolken.mjs` in `assets/wolken.bin`): Die Wolkenschicht wird mit Eigenschatten in ein Himmelsbild gerechnet, je Bild nur eine von 60 Kacheln, dann weich überblendet. Bewölkung wechselt über die Tage (`Sky.laune`). In den Prüfläufen klein (`&wolken=384`), Bilder mit `WOLKEN=1024`. Stufe Leistung behält die alten Wolken.
+- **Wolkenschatten** ziehen über Gelände, Bauten, Bäume und Leute. Sie hängen zentral im Sonnenlicht aller Stoffe (`js/sky.js`, `wolkS`); Versatz und Stärke stehen in `sun.shadow.intensity`.
+- Wer durch die Kamera läuft, wird dort nicht gezeichnet (`vis` in js/actors.js).
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
 
 ## Offen

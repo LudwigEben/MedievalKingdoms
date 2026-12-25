@@ -31,6 +31,7 @@ Eigene Arbeiten: Gelände, Burg-, Brücken- und Ruinengeometrie, Helme, Rund- un
 | `b_oak` | Eichenrinde, aus dem Paket ez-tree 1.1.0 übernommen; das Paket nennt keine gesonderte Herkunft der Textur | Daniel Greenheck | MIT |
 | `l_*` | Laubtexturen aus ez-tree | Daniel Greenheck | MIT |
 | `laub_buche`, `laub_tanne`, `rinde_buche` | Eigene Zeichnungen, erzeugt mit `tools/laub.mjs`; Buchen und Tannen entstehen im Spiel (`js/baeume.js`) | dieses Projekt | wie das Projekt |
+| `wolken.bin` | Eigenes Rauschen für die Wolken, erzeugt mit `tools/wolken.mjs` | dieses Projekt | wie das Projekt |
 | `v_*`, `p_*`, `c_*` | Texturen der oben genannten Pakete, umgefärbt; Normalkarten der Figuren daraus abgeleitet | Quaternius | CC0 1.0 |
 | `w_*`, `s_*`, `pl_*`, `g_waren*` | Texturen der oben genannten Scans | Poly Haven | CC0 1.0 |
 
