@@ -1,5 +1,5 @@
 // Figuren: Zusammensetzen aus Modulteilen, Ausrüstung, Animation, Detailstufen
-import * as THREE from 'three'; import { gesicht, fell, schalen } from './fell.js'; import { haarStoff, HAARLEN } from './haarpracht.js';
+import * as THREE from 'three'; import { schlafClips, decke, strohsack } from './schlaf.js'; import { gesicht, fell, schalen } from './fell.js'; import { haarStoff, HAARLEN } from './haarpracht.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { clone as skClone } from '../vendor/three/addons/utils/SkeletonUtils.js';
 import { latheG } from './build.js';
@@ -115,7 +115,7 @@ transformed.y-=_face.x*uFace.x*.0105+_face.y*uFace.y*.0085;transformed.z+=_face.
   /** alle Figurentexturen vorab anfordern */
   preload() { for (const t of 'abcde') this.mat('peasant', t); for (const t of 'abcd') this.mat('ranger', t); for (const s of 'mf') { this.mat('skin', s + ',#ffffff'); this.mat('skinR', s + ',#ffffff'); } }
 
-  make(spec) { if (!this.ruhig) { this.ruhig = 1; this.ruhe(); } return new Figure(this, spec); }
+  make(spec) { if (!this.ruhig) { this.ruhig = 1; this.ruhe(); schlafClips(this, Figure); } return new Figure(this, spec); }
   /** Lockerer Stand: Die mitgelieferte Ruhehaltung ist eine Kampfstellung. Füße näher, Knie gestreckter, Arme am Körper; Atmung bleibt */
   ruhe() {
     for (const s of ['m', 'f']) {
@@ -154,11 +154,19 @@ class Anim {
     let full = 0; const W = b => b > .985 ? 60 : b / (1 - b); const o = this.one; if (o) { o.t += dt; if (o.halt && o.a.time >= o.halt) o.a.paused = true; const end = o.a.time >= o.end - o.out * o.a.timeScale || o.end < 0; if (end && !o.hold) { o.w -= dt / o.out; if (!o.done && o.cb) { o.done = 1; const c = o.cb; o.cb = null; c(); } } else o.w = Math.min(1, o.w + dt / o.fade); if (o.w <= 0) { o.a.stop(); if (this.one === o) this.one = null; } else o.a.setEffectiveWeight(Math.max(.001, W(clamp(o.w)))); }
     if (this.fades) this.fades = this.fades.filter(f => { if (this.one && f.a === this.one.a) return false; f.w -= dt / .12; if (f.w <= 0) { f.a.stop(); return false; } f.a.setEffectiveWeight(W(clamp(f.w))); return true; });
     for (const n in this.ac) { const a = this.ac[n]; if ((this.one && a === this.one.a) || this.fades?.some(f => f.a === a)) continue; const w = a.getEffectiveWeight(), t = n === this.cur ? 1 : 0; if (w === t) { if (!t && a.isRunning()) a.stop(); continue; } const q = clamp(w + Math.sign(t - w) * dt / (this.fade || .2)); a.setEffectiveWeight(q); }
-    this.mx.update(dt);
+    if (this.wach && !(this.one && /^schlaf/.test(this.one.k))) this.wach();
+    if (this.decke) this.decke.visible = !!o && o === this.one && /^schlaf/.test(o.k) && o.w > .5; this.mx.update(dt);
   }
 }
 export class Figure {
-  constructor(cast, spec) { this.cast = cast; this.g = new THREE.Group(); this.sex = spec.sex || 'm'; const S = cast.src[this.sex]; const rig = this.rig = skClone(S.rig); this.g.add(rig); this.bones = {}; const list = []; rig.traverse(o => { if (o.isBone || S.names.includes(o.name)) this.bones[o.name] = o; }); for (const n of S.names) list.push(this.bones[n]); this.skel = new THREE.Skeleton(list, S.inv); this.an = new Anim(rig, cast.clips[this.sex]); this.lod = 0; this.meshes = [[], []]; this.held = {}; this.dress(spec); this.an.base('idle', 0); this.an.mx.update(Math.random() * 2); this.bones.Head.userData.q = new THREE.Quaternion(); }
+  /** Aufstehen: Decke, Strohsack und Schlafmütze weg, Helm und Waffen wieder an ihren Platz */
+  wache() { this.an.wach = null; if (this.decke) this.g.remove(this.decke); if (this.sack) this.g.remove(this.sack); this.decke = this.sack = this.an.decke = null; if (!this.ruht) return; this.ruht = 0; this.sheath(false); const h = this.helm; if (h?.userData.tag) { [h.geometry, h.material] = h.userData.tag; h.userData.tag = null; for (const k of h.children) k.visible = true; } }
+  /** Hinlegen: Haltung und Deckenfarbe hängen an der Person, damit jeder Schläfer anders liegt */
+  schlafe(n = 0, fade = .3, deck = true, stroh = false) {
+    const k = n % 5 < 2 ? 0 : 1, an = this.an; an.base('idle', .1); an.once('schlaf' + k, { fade, hold: true, from: (n * 1.37) % 4.4 }); an.one.a.setLoop(THREE.LoopRepeat, Infinity); if (fade < .01) an.one.w = 1;
+    this.wache(); this.ruht = 1; an.wach = () => this.wache(); this.sheath(true); if (this.helm) { const h = this.helm, c = this.cast; h.userData.tag = [h.geometry, h.material]; h.geometry = c.helmet('kappe'); h.material = c.mat('kappe', '#7d7058'); for (const k of h.children) k.visible = false; } if (stroh) { const b = this.sack = new THREE.Mesh(strohsack(), this.cast.w.mats.get('heu')); b.receiveShadow = true; this.g.add(b); } if (!deck) return; const m = this.decke = an.decke = new THREE.Mesh(decke(this, k, n % 7), this.cast.w.mats.get('decke')); m.castShadow = m.receiveShadow = true; m.visible = fade < .01; this.g.add(m);
+  }
+  constructor(cast, spec) { this.cast = cast; this.g = new THREE.Group(); this.sex = spec.sex || 'm'; const S = cast.src[this.sex]; const rig = this.rig = skClone(S.rig); this.g.add(rig); this.bones = {}; const list = []; rig.traverse(o => { if (o.isBone || S.names.includes(o.name)) this.bones[o.name] = o; }); for (const n of S.names) list.push(this.bones[n]); this.skel = new THREE.Skeleton(list, S.inv); this.an = new Anim(rig, cast.clips[this.sex]); this.lod = 0; this.meshes = [[], []]; this.held = {}; this.dress(spec); this.an.base('idle', 0); this.an.ac.idle.setEffectiveWeight(1); this.an.mx.update(Math.random() * 2); this.bones.Head.userData.q = new THREE.Quaternion(); }
   dress(spec) {
     this.spec = spec = { ...this.spec, ...spec }; const c = this.cast, s = this.sex, S = c.src[s]; for (const l of this.meshes) for (const m of l) this.g.remove(m); this.meshes = [[], []];
     const p = ['head', 'eyes', 'brows']; const O = spec.outfit || 'peasant'; p.push(O); if (O === 'gown') p.splice(p.indexOf('gown'), 1, 'peasant', 'gown'); if (O === 'habit') p.push('robe', 'guertel', 'haende', 'schuhe'); if (spec.skirt) p.push('gown'); if (spec.apron) p.push('schuerze'); if (spec.gugel) p.push('gugel'); else if (!spec.hood && !spec.haube && O !== 'habit' && !spec.mail) p.push('kragen'); if (spec.haube) p.push(s === 'f' && spec.haube !== 'kurz' ? 'schleier' : 'haube'); if (spec.mail) p.push('mail'); if (spec.surcoat || spec.mail) p.push('surcoat'); if (spec.hood) p.push('hood'); if (spec.pauldron && !(spec.cloak && this.weht)) p.push('pauldron'); if (spec.cloak && !this.weht) p.push('cloak'); this.umhang?.weg(); this.umhang = null; const covered = spec.hood || spec.haube || (spec.helmet && spec.helmet !== 'none'); if (spec.hair && !covered) p.push(spec.hair); if (spec.beard && s === 'm') p.push('beard');
@@ -170,7 +178,7 @@ export class Figure {
     if ('weapon' in spec) this.hold('w', spec.weapon); if ('bow' in spec || this.bow) this.bogenOrt(false); if ('shield' in spec) this.hold('s', spec.shield); { const k = spec.scale || 1, b = k * (spec.breit || 1); this.g.scale.set(b, k, b); }
   }
   /** Lidschlag und Sprechbewegung; talk = 0..1 */
-  mimic(dt, talk) { if (!this.face || this.lod) return; const f = this.face.uFace.value; this.bt = (this.bt ?? Math.random() * 4) - dt; if (this.bt < -.17) this.bt = 1.6 + Math.random() * 4.2; f.x = this.bt < 0 ? Math.sin(-this.bt / .17 * Math.PI) : 0; this.mt = (this.mt || 0) + dt; const o = talk ? Math.max(0, Math.sin(this.mt * 11) * .55 + Math.sin(this.mt * 17.3) * .4 + .25) : 0; f.y += (o * talk - f.y) * Math.min(1, dt * 22); }
+  mimic(dt, talk) { if (!this.face || this.lod) return; const f = this.face.uFace.value; if (this.ruht) { f.x = 1; f.y = 0; return; } this.bt = (this.bt ?? Math.random() * 4) - dt; if (this.bt < -.17) this.bt = 1.6 + Math.random() * 4.2; f.x = this.bt < 0 ? Math.sin(-this.bt / .17 * Math.PI) : 0; this.mt = (this.mt || 0) + dt; const o = talk ? Math.max(0, Math.sin(this.mt * 11) * .55 + Math.sin(this.mt * 17.3) * .4 + .25) : 0; f.y += (o * talk - f.y) * Math.min(1, dt * 22); }
   hold(slot, kind) { const o = this.held[slot]; if (o?.kind === kind) return; o?.m.removeFromParent(); delete this.held[slot]; if (slot === 'w') { this.gurt?.removeFromParent(); this.gurt = null; this.steckt = 0; } if (!kind) return; const m = this.cast.weaponMesh(kind), M = slot === 'w' ? this.cast.grip(this.sex) : this.cast.shieldM(this.sex); M.decompose(m.position, m.quaternion, m.scale); this.bones[slot === 'w' ? 'hand_r' : 'lowerarm_l'].add(m); this.held[slot] = { kind, m }; }
   /** Klinge in die Scheide an der linken Hüfte, Axt und Kolben in den Gürtel; zurück in die Hand mit v = false */
   steck(v) {

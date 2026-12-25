@@ -19,7 +19,15 @@ export class Tagwerk {
     if (p.route && G.talkTo !== p) this.lauf(p, dt);
   }
   ort(s, p) { const k = G => typeof s === 'string' ? G.E.world.spots[s] : { x: s[0], z: s[1], ry: s[2] || 0, y: s[3] ?? G.E.phys.ground(s[0], s[1], p.p.y + 1) }; const o = k(this.G); if (!o) throw new Error('Ort fehlt: ' + s); return o; }
-  haltung(p, an) { p.drin = an === 'heim'; p.liegt = 0; if (p.drin) { p.mode = 'idle'; p.seat = false; p.schlaeft = false; if (p._f) p.pose('idle'); return; } p.mode = an; p.seat = /sit/.test(an); p.schlaeft = an === 'schlaf'; if (p._f) p.pose(an); }
+  haltung(p, an) { p.drin = an === 'heim'; p.liegt = 0; if (p.drin) { p.mode = 'idle'; p.seat = false; p.schlaeft = false; if (p._f) p.pose('idle'); return; } p.mode = an; p.seat = /sit/.test(an); p.schlaeft = an === 'schlaf'; p.stroh = 0; if (p.schlaeft) this.lager(p); if (p._f) p.pose(an); }
+  /** Ist das Bett schon belegt, kommt ein Strohsack auf den Boden daneben: seitlich, notfalls ans Fußende */
+  lager(p) {
+    const P = this.G.E.phys, frei = (x, z, d) => !this.L.some(q => q !== p && q.schlaeft && !q.off && !q.hidden && !q.tot && Math.abs(q.p.y - p.p.y) < 1 && dist2(q.p.x, q.p.z, x, z) < d); if (frei(p.p.x, p.p.z, .6)) return; const s = Math.sin(p.ry), c = Math.cos(p.ry), y0 = p.p.y;
+    for (const [u, v] of [[1.05, 0], [-1.05, 0], [0, 2.05], [2.1, 0], [-2.1, 0], [1.05, 2.05], [-1.05, 2.05], [2.1, 2.05], [-2.1, 2.05], [0, 3.2], [1.05, 3.2], [-1.05, 3.2]]) {
+      const x = p.p.x + u * c + v * s, z = p.p.z - u * s + v * c; if (!frei(x, z, 1)) continue; const g = P.ground(x, z, y0 + .3); if (Math.abs(g - y0) > .75 || [-.85, 0, .85].some(k => { const a = x + k * s, b = z + k * c; return Math.abs(P.ground(a, b, y0 + .3) - g) > .07 || P.deep({ x: a, y: g, z: b }, .36, .9) > 0; }) || !P.sees({ x: p.p.x, y: y0 + 1.1, z: p.p.z }, { x, y: g + 1, z })) continue;
+      p.p.set(x, g + .13, z); p.home = { x, y: g + .13, z, ry: p.ry }; p.stroh = 1; if (p._f) p.sync(); return;
+    }
+  }
   /** sofort an den Ort setzen */
   stelle(p, e) { const s = this.ort(e[1], p); if (p.schlaeft && p._f) p._f.an.stop(.05); p.route = null; p.p.set(s.x, s.y, s.z); p.ry = s.ry; p.home = { x: s.x, y: s.y, z: s.z, ry: s.ry }; if (p._f) p.sync(); this.haltung(p, e[2]); }
   schick(p, e) {

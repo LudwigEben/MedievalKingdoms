@@ -58,14 +58,18 @@ export function inselH(x, z, bett = -2.85) {
   const u = (x - INSEL.x) / INSEL.rx, v = (z - INSEL.z) / INSEL.rz, e = Math.hypot(u, v) + fbm(x * .045 + 3, z * .045 + 9, 3) * .22, bucht = smooth(9, 2.5, Math.hypot(x - INSEL.x - 25, (z - INSEL.z - 6) * .8)); if (e > 1.5) return bett;
   let h = lerp(bett, .25 + fbm(x * .06, z * .06 + 4, 3) * .5 + smooth(.75, .1, e) * 1.25, smooth(1.34, .74, e)); const bank = smooth(1.5, .4, Math.hypot(u * 1.5, (z - INSEL.z + INSEL.rz * .98) / 17)); h = Math.max(h, lerp(bett, WATER + .42, bank)); return lerp(h, Math.min(h, WATER - 1.1), bucht);
 }
+// Mitte x, z, halbe Breite, halbe Tiefe, Drehung, höchste Geländehöhe
+const GRUBEN = [[-85, 29, 3, 4, 0, 2.12], [-96, 18, 2, 3, .7, 2.42], [-41, 150, 4, 6, 1.57, 2.08], [-43, 64, 3, 4, -3.02, 2.08], [-21, 112.4, 3, 4, -3.04, 3.04], [-66, 111, 2, 3, 1.87, 2.18], [3, 60, 2, 3, 1.67, 1.02], [364.6, -40.4, 5, 2.4, .22, 55.95], [364.8, -7.4, 4.6, 2.7, 2.94, 55.95], [371.6, -33.4, 2.1, 1.7, -.45, 55.98], [-323, -301.4, 1.5, .95, 0, -.02]];
 export class Terrain {
   constructor() {
     this.bau = new Uint8Array(S * S); this.S = S;
     const V = VORAUS.nimm('gelaende', v => { for (let q = 0; q < 260; q++) { const i = q * 7919 % (N + 1), j = q * 5881 % (N + 1); if (Math.abs(v.H[j * (N + 1) + i] - raw(i * CELL - HALF, j * CELL - HALF)) > .004) return false; } return true; });
-    if (V) { this.H = V.H.slice(); this.stoffe(V.A.slice(), V.B.slice(), V.D); return; }
+    if (V) { this.H = V.H.slice(); this.stoffe(V.A.slice(), V.B.slice(), V.D); this.senken(); return; }
     const H = this.H = new Float32Array((N + 1) ** 2); for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) H[j * (N + 1) + i] = raw(i * CELL - HALF, j * CELL - HALF);
-    this.splat();
+    this.splat(); this.senken();
   }
+  /** Baugruben: Unter Dielen am Hang oder im Burgwall wird das Erdreich abgetragen, sonst wüchse es durch den Boden */
+  senken() { for (const [x, z, hw, hd, r, y] of GRUBEN) { const c = Math.cos(r), s = Math.sin(r), R = Math.hypot(hw, hd) + 2, f = v => Math.floor((v + HALF) / CELL); for (let j = f(z - R); j <= f(z + R) + 1; j++) for (let i = f(x - R); i <= f(x + R) + 1; i++) { const dx = i * CELL - HALF - x, dz = j * CELL - HALF - z; if (Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - hw), Math.max(0, Math.abs(dx * s + dz * c) - hd)) < 1.45) { const k = j * (N + 1) + i; this.H[k] = Math.min(this.H[k], y); } } } }
   height(x, z) { if (x < -HALF) return inselH(x, z); let u = clamp((x + HALF) / CELL, 0, N - .001), v = clamp((z + HALF) / CELL, 0, N - .001); const i = u | 0, j = v | 0; u -= i; v -= j; const H = this.H, W = N + 1, a = H[j * W + i], b = H[j * W + i + 1], c = H[(j + 1) * W + i], d = H[(j + 1) * W + i + 1]; return u + v < 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v); }
   slope(x, z) { const e = 1.2; return Math.hypot(this.height(x + e, z) - this.height(x - e, z), this.height(x, z + e) - this.height(x, z - e)) / (2 * e); }
   splat() {
