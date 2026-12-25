@@ -27,6 +27,8 @@ export function heuberg(w, d, h, saat = 1, dicht = 110) {
   for (let i = 0; i < w * d * dicht; i++) { const u = Math.sin((R() - .5) * PI) * .985, v = Math.sin((R() - .5) * PI) * .985, O = o(u, v); D(O, o(u + .01, v), t); D(O, o(u, v + .01), b); n.crossVectors(b, t).normalize(); t.normalize(); b.crossVectors(n, t).normalize(); const w = R() * 6.2832, c = Math.cos(w), s = Math.sin(w); H.halm([O[0] + n.x * .006, O[1] + n.y * .006, O[2] + n.z * .006], [t.x * c + b.x * s, t.y * c + b.y * s, t.z * c + b.z * s], [b.x * c - t.x * s, b.y * c - t.y * s, b.z * c - t.z * s], [n.x, n.y, n.z], .16 + R() * .26, .004 + R() * .005, R() < .4 ? .05 + R() * .14 : .014); }
   return H.dazu(g);
 }
+/** Lose liegende Halme auf einer Fläche w × d */
+export function streu(w, d, n, saat = 1) { const R = rng(saat + 5), H = halme(R); for (let i = 0; i < n; i++) { const a = R() * 6.2832, t = (R() - .5) * .1; H.halm([(R() + R() - 1) * w * .5, R() * .012, (R() + R() - 1) * d * .5], [Math.sin(a), t, Math.cos(a)], [Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], .12 + R() * .24, .004 + R() * .004, .008); } const g = new THREE.BufferGeometry(); for (const [k, s] of [['position', 3], ['normal', 3], ['uv', 2]]) g.setAttribute(k, new THREE.Float32BufferAttribute([], s)); return H.dazu(g); }
 const HEU = [.9, .85, .76], HOLZ = [.62, .52, .42];
 /** Heuboden über der −x-Seite einer Scheune (halbe Maße X, Z, Wandhöhe H, Dachneigung wie im Dach), mit Stiege und Lichtritzen */
 export function heuboden(W, b, X, Z, H, o = {}) {
@@ -37,7 +39,7 @@ export function heuboden(W, b, X, Z, H, o = {}) {
   // Heu: oben ein Berg, ein Rest an der Traufe, unten Garben
   const z0 = zs + B / 2 + .25, z1 = Z - .2; b.add(heuberg(bw - .3, z1 - z0, o.h || 1.35, 5 + (o.saat || 0)), 'heu', F.m(xm - .02, y, (z0 + z1) / 2), { tint: HEU, uv: 1 }); W.solid(F, xm - .15, (z0 + z1) / 2 + .15, bw / 2 - .45, (z1 - z0) / 2 - .4, y + .1, y + 1.2, 0, { cam: false });
   for (let i = 0; i < 60; i++) b.add(boxG(.2 + R() * .3, .008, .009, .8), 'heu', F.m(x1 - .02 + R() * .1, y - .02 - R() * .1, z0 + R() * (z1 - z0), R() * 6, 1, 0, -.4 - R() * .7), { tint: HEU, detail: true, noShadow: true });
-  for (let i = 0; i < 220; i++) b.add(boxG(.12 + R() * .2, .006, .007, .8), 'heu', F.m(-X + .3 + R() * (X * 2 - .6), .045, -Z + .3 + R() * (Z * 2 - .6), R() * 6), { tint: HEU, detail: true, noShadow: true });
+  b.add(streu(X * 1.8, Z * 1.8, 700, o.saat || 3), 'heu', F.m(0, .04, 0), { tint: HEU, uv: 1, detail: true, noShadow: true });
   // Ritzen zwischen den Brettern: hell von außen, davor Lichtbahnen
   const ritze = (x, yy, z, h, ry, lang) => { b.box(.022, h, .012, 'lichthaut', x, yy, z, ry, { tint: [1.15, 1.1, 1], detail: true, noShadow: true }); b.strahl(x, yy + h / 2, z, .16, h, ry, lang); }, d = (o.th || .22) / 2 + .012;
   for (const [x, yy, h] of [[-X * .3, .9, 1.5], [X * .06, .5, 2], [X * .42, 1.1, 1.4], [X * .72, .4, 1.9]]) ritze(x, yy, -Z + d, Math.min(h, H - yy - .2), PI, 7); for (const [z, h] of [[-Z * .42, 1.1], [-Z * .12, 1.5], [Z * .2, 1.3], [Z * .46, .9]]) ritze(-X + d, y + 1.05, z, h, -PI / 2, 3.4); for (const [z, yy, h] of [[-Z * .3, .7, 1.6], [Z * .35, 1, 1.4]]) ritze(X - d, yy, z, h, PI / 2, 7);
