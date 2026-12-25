@@ -91,6 +91,10 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Flammen**: Keine Flamme schwebt mehr. `halter()` gibt freien Flammen beim Bau eine Hängeschale, einen Wandarm mit Feuerkorb oder einen Pfahl; `kerzen()` setzt Kerzenflammen auf den Docht, mehrarmige Leuchter bekommen je Docht eine.
 - **Schlafen** (`js/schlaf.js`): Rücken- und Seitenlage mit Atembewegung, eine Decke, die sich als gespanntes Höhenfeld über den Körper legt, geschlossene Augen, Schlafmütze statt Helm, Waffen abgelegt. Ist ein Bett belegt, legt `Tagwerk.lager()` einen Strohsack daneben.
 - **Putz und Baugruben**: Putzflächen tragen ein berechnetes Relief (`putzrelief()`), Spitalbetten Vorhänge mit Falten (`tuchG()`). `GRUBEN` in `js/terrain.js` senkt das Gelände unter elf Häusern am Hang, damit kein Erdreich durch die Dielen ragt; `js/actors.js` hält die Kamera unter Deckenbalken.
+- **Klosterkirche und Türen**: Querhaus verputzt innen statt außen, der Chor hat Dach, Decke und Triumphbogen. `js/bauhof.js` merkt sich jede Türöffnung in `W.oeffnung`; damit lässt sich prüfen, ob Möbel oder Balken einen Durchgang versperren.
+- **Dächer**: Material `reet` (Halmlagen) für gedeckte Dächer und Schilfhallen, `dachalt()` in `js/materials.js` gibt Schindel- und Schieferdächern Moos, Laufspuren und Tonunterschiede.
+- **Ferne Bäume**: Die Fernbilder in `js/vegetation.js` sind farblich an die nahen Bäume angeglichen (Vergleich derselben Bäume nah und fern).
+- **Kammern im Salm**: Verkleidung, Wandbehang, Waschgeschirr. `js/geschichten/gepaeck.js` stellt in jede der sechs Kammern das Gepäck des Gastes, der gerade dort wohnt (vierzehn verschiedene). Wer es ansieht, kann elf der Gäste darauf ansprechen; Test `stadt kammern`.
 - **Holz**: Maserung läuft an Balken und schmalen Brettern immer längs (`faser` in `js/build.js`).
 - **Freie Sicht**: Gras direkt vor der Kamera duckt sich, Stämme direkt an der Kamera verschwinden ganz.
 - **Bögen**: Steinlagen laufen in Tor- und Fensterleibungen am Bogen entlang (`leibung` in `js/build.js`).
