@@ -1,6 +1,6 @@
 // Fels als Volumen: Höhlen und Türme aus einem Abstandsfeld, daraus Netz, Kollision, Boden und Klettergriffe
 import * as THREE from 'three';
-import { clamp } from './util.js';
+import { clamp } from './util.js'; import { VORAUS } from './voraus.js';
 const V3 = THREE.Vector3, { abs, sqrt, min, max, floor, hypot } = Math;
 const h3 = (x, y, z) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1440662683) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 /** Glattes Rauschen im Raum, -1 bis 1 */
@@ -18,6 +18,8 @@ const glattMin = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return min
  */
 export class Feld {
   constructor(o) { Object.assign(this, { k: 1.1, rau: .34, fein: .09, art: 'hohl', luft: [], fest: [], c: .5 }, o); this.g = this.grenzen; for (const L of [this.luft, this.fest]) for (const q of L) q.f_ = SDF[q.t]; }
+  /** Alles, was die Form bestimmt, als kurze Zeichenkette: erkennt veraltete Netze */
+  kennung() { const t = JSON.stringify([this.art, this.c, this.k, this.rau, this.fein, this.g, this.luft, this.fest], (k, v) => typeof v === 'number' ? Math.round(v * 200) / 200 : v); let h = 5381; for (let i = 0; i < t.length; i++) h = Math.imul(h, 33) ^ t.charCodeAt(i); return t.length + ':' + (h >>> 0).toString(36); }
   drin(x, y, z) { const g = this.g; return x > g[0] && x < g[3] && y > g[1] && y < g[4] && z > g[2] && z < g[5]; }
   nah(o, w) { const g = this.g; return o.x > g[0] - w && o.x < g[3] + w && o.y > g[1] - w && o.y < g[4] + w && o.z > g[2] - w && o.z < g[5] + w; }
   d(x, y, z) {
@@ -30,7 +32,8 @@ export class Feld {
   schieb(p, r, h) { let hit = false; const n = new V3(); for (let it = 0; it < 3; it++) { let m = 0; for (const y of [p.y + .62, p.y + 1.15, p.y + h - .15]) { const d = this.d(p.x, y, p.z), rr = y > p.y + 1.3 ? r * .75 : r; if (d >= rr) continue; this.n(p.x, y, p.z, n); const l = hypot(n.x, n.z); if (l < .25) continue; const s = min(.3, (rr - d) / max(l, .5)); p.x += n.x / l * s; p.z += n.z / l * s; hit = true; m = 1; } if (!m) break; } return hit; }
   strahl(o, d, mx, ab = 0) { let t = 0; for (let i = 0; i < 120 && t < mx; i++) { const x = o.x + d.x * t, y = o.y + d.y * t, z = o.z + d.z * t; if (!this.drin(x, y, z)) { if (this.art === 'hohl') return mx; t += .8; continue; } const e = this.d(x, y, z) - ab * min(1, t * .8); if (e < .02) return t; t += max(.06, e * .85); } return mx; }
   /** Netz über Mittelpunkte der Randzellen; Umgebungsschatten in den Eckfarben */
-  netz(farbe) {
+  netz(farbe, name) {
+    this.farbe ??= farbe;     { const v = name && VORAUS.nimm(name, (v, k) => k.felder?.[name] === this.kennung()); if (v) { const g = new THREE.BufferGeometry(); for (const [a, b] of [['position', 'p'], ['normal', 'n'], ['color', 'c']]) g.setAttribute(a, new THREE.BufferAttribute(v[name + '_' + b].slice(), 3)); g.setIndex(new THREE.BufferAttribute(v[name + '_i'].slice(), 1)); g.computeBoundingSphere(); return g; } }
     const [x0, y0, z0, x1, y1, z1] = this.g, c = this.c, nx = Math.ceil((x1 - x0) / c) + 1, ny = Math.ceil((y1 - y0) / c) + 1, nz = Math.ceil((z1 - z0) / c) + 1, D = new Float32Array(nx * ny * nz), at = (i, j, k) => (k * ny + j) * nx + i, B = 6, akt = [];
     for (let k = 0; k < nz; k += B) for (let j = 0; j < ny; j += B) for (let i = 0; i < nx; i += B) { const m = this.d(x0 + (i + B / 2) * c, y0 + (j + B / 2) * c, z0 + (k + B / 2) * c), nah = abs(m) < c * B * .95 + this.rau * 1.5 + .4; if (nah) akt.push([i, j, k]); for (let w = k; w < min(nz, k + B); w++) for (let v = j; v < min(ny, j + B); v++) for (let u = i; u < min(nx, i + B); u++) D[at(u, v, w)] = nah ? this.d(x0 + u * c, y0 + v * c, z0 + w * c) : m; }
     const V = new Int32Array(nx * ny * nz).fill(-1), P = [], E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]], e = new Float32Array(8), n = new V3();

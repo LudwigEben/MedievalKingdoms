@@ -1,6 +1,6 @@
 // Gelände: Höhenfeld, Oberflächenmischung, Gras und Fluss
 import * as THREE from 'three';
-import { clamp, lerp, smooth, fbm, noise, rng } from './util.js';
+import { clamp, lerp, smooth, fbm, noise, rng } from './util.js'; import { VORAUS } from './voraus.js';
 import { SIZE, HALF, WATER, riverX, BRIDGE, PADS, ROADS, FIELDS, PLACES, SEEN, rheinX, KOLKE, FURTEN, BURG } from './layout.js';
 const N = 560, CELL = SIZE / N, S = 896;
 const base = (x, z) => {
@@ -56,6 +56,8 @@ const BODEN = [['schilf', 13, 6, 3, .8], ['eiche', 14, 6, 3, .85], ['koehler', 1
 export class Terrain {
   constructor() {
     this.bau = new Uint8Array(S * S); this.S = S;
+    const V = VORAUS.nimm('gelaende', v => { for (let q = 0; q < 260; q++) { const i = q * 7919 % (N + 1), j = q * 5881 % (N + 1); if (Math.abs(v.H[j * (N + 1) + i] - raw(i * CELL - HALF, j * CELL - HALF)) > .004) return false; } return true; });
+    if (V) { this.H = V.H.slice(); this.stoffe(V.A.slice(), V.B.slice(), V.D); return; }
     const H = this.H = new Float32Array((N + 1) ** 2); for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) H[j * (N + 1) + i] = raw(i * CELL - HALF, j * CELL - HALF);
     this.splat();
   }
@@ -63,7 +65,7 @@ export class Terrain {
   slope(x, z) { const e = 1.2; return Math.hypot(this.height(x + e, z) - this.height(x - e, z), this.height(x, z + e) - this.height(x, z - e)) / (2 * e); }
   splat() {
     // A: Gras, Moos, Waldboden, Weg · B: Fels, Pflaster, Acker, Kies
-    const A = new Uint8Array(S * S * 4), B = new Uint8Array(S * S * 4), D = this.density = new Float32Array(S * S); const P = PLACES, w = new Float64Array(8), cover = (l, a) => { if (!(a > 0)) return; if (a > 1) a = 1; for (let q = 0; q < 8; q++) w[q] *= 1 - a; w[l] += a; };
+    const A = new Uint8Array(S * S * 4), B = new Uint8Array(S * S * 4), D = this.density = new Uint16Array(S * S), toH = THREE.DataUtils.toHalfFloat; const P = PLACES, w = new Float64Array(8), cover = (l, a) => { if (!(a > 0)) return; if (a > 1) a = 1; for (let q = 0; q < 8; q++) w[q] *= 1 - a; w[l] += a; };
     for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
       const x = (i + .5) / S * SIZE - HALF, z = (j + .5) / S * SIZE - HALF, n = fbm(x * .11, z * .11, 3), n2 = noise(x * .5, z * .5), k = j * S + i;
       const f = forestAt(x, z), sl = this.slope(x, z), rd = roadAt(x, z), dr = riverD(x, z), h = this.height(x, z);
@@ -78,11 +80,14 @@ export class Terrain {
       const fd = fieldAt(x, z); if (fd) cover(6, smooth(.6, -.6, fd.e + n));
       cover(7, smooth(8.4, 6.2, dr + n * 1.6)); if (x < -230 && z < -170) cover(1, smooth(3, 0, h) * .55); for (const [q, r0, r1, l, k] of BODEN) { const P2 = P[q], e = Math.hypot(x - P2.x, z - P2.z) + n * 7; if (e < r0) cover(l, smooth(r0, r1, e) * k); } cover(3, smooth(10.5, 8, dr + n * 2.5) * smooth(5, 7, dr) * .6);
       const s = w[0] + w[1] + w[2] + w[3] + w[4] + w[5] + w[6] + w[7]; for (let q = 0; q < 4; q++) { A[k * 4 + q] = Math.round(w[q] / s * 255); B[k * 4 + q] = Math.round(w[q + 4] / s * 255); }
-      D[k] = clamp((w[0] + w[1] * .9) / s * 1.25 - w[2] / s * .5) * (h > WATER + .35 ? 1 : 0) * smooth(1, .6, sl) * clamp(.65 + n);
+      D[k] = toH(clamp((w[0] + w[1] * .9) / s * 1.25 - w[2] / s * .5) * (h > WATER + .35 ? 1 : 0) * smooth(1, .6, sl) * clamp(.65 + n));
     }
+    this.stoffe(A, B, D);
+  }
+  stoffe(A, B, D) {
     const mk = d => { const t = new THREE.DataTexture(d, S, S, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }; this.A = mk(A); this.B = mk(B); this.sA = A; this.sB = B;
     // Höhe + Grasdichte für den Grasshader (halbe Genauigkeit, linear filterbar)
-    const hf = new Uint16Array(S * S * 2), toH = THREE.DataUtils.toHalfFloat; for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const k = j * S + i; hf[k * 2] = toH(this.height((i + .5) / S * SIZE - HALF, (j + .5) / S * SIZE - HALF)); hf[k * 2 + 1] = toH(D[k]); }
+    const hf = new Uint16Array(S * S * 2), toH = THREE.DataUtils.toHalfFloat; for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const k = j * S + i; hf[k * 2] = toH(this.height((i + .5) / S * SIZE - HALF, (j + .5) / S * SIZE - HALF)); hf[k * 2 + 1] = D[k]; }
     this.HT = new THREE.DataTexture(hf, S, S, THREE.RGFormat, THREE.HalfFloatType); this.HT.magFilter = this.HT.minFilter = THREE.LinearFilter; this.HT.needsUpdate = true;
   }
   /** Befestigter oder ausgetretener Boden: Weg, Pflaster, Kies */

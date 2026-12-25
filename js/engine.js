@@ -1,4 +1,5 @@
 // Grafikkern: lädt die Region und zeichnet sie
+import { VORAUS } from './voraus.js';
 import { fertigFelsenmeer } from './orte/felsenmeer.js';
 import * as THREE from 'three';
 import { Assets } from './assets.js'; import { Terrain } from './terrain.js'; import { Sky } from './sky.js'; import { Post } from './post.js'; import { Physics } from './physics.js'; import { Materials } from './materials.js'; import { World } from './world.js'; import { Vegetation } from './vegetation.js'; import { FX } from './fx.js'; import { Adaptive } from './config.js'; import { damp } from './util.js';
@@ -13,7 +14,7 @@ export class Engine {
   async load(on) {
     const wait = () => new Promise(f => setTimeout(f, 0)); this.a = new Assets(this.p, v => on(.05 + v * .6, 'Modelle und Texturen')); this.a.aniso = Math.min(this.p.bloom ? 8 : 3, this.r.capabilities.getMaxAnisotropy()); await this.a.gpuInit(this.r);
     for (const n of ['m', 'f', 'anims', 'village', 'props', 'weapons', 'scans', 'waren', 'plants', 'trees', 'wolf', 'deer', 'fox', 'horse', 'cow', 'sheep', 'pig']) this.a.model(n);
-    await wait(); this.terrain = new Terrain(); await wait(); this.phys = new Physics(this.terrain); this.scene.add(this.terrain.build(this.a, this.U)); this.mats = new Materials(this.a, this.U);
+    await VORAUS.laden(); await wait(); this.terrain = new Terrain(); await wait(); this.phys = new Physics(this.terrain); this.scene.add(this.terrain.build(this.a, this.U)); this.mats = new Materials(this.a, this.U);
     for (const n of ['stone', 'blocks', 'castle', 'ruin', 'slate', 'flag', 'beam', 'plank', 'v_wood', 'v_rock', 'v_plaster', 'v_tiles', 'v_metal', 'v_vine', 'p_furniture', 'p_props', 'p_metal', 'p_cloth']) this.mats.get(n);
     await this.a.ready(); on(.68, 'Dörfer und Burg'); await wait(); const M = this.a.models; const w = this.world = new World(this.mats, this.phys, this.terrain); for (const n of ['village', 'props', 'weapons', 'scans', 'waren']) w.B.addKit(M[n]); await document.fonts?.load?.('600 40px "Grenze Gotisch"').catch(() => {}); w.build(); this.scene.add(w.group); w.group.matrixAutoUpdate = false; on(.8, 'Wälder und Felder'); await wait();
     this.veg = new Vegetation(this.a, this.U, this.p, this.terrain, this.r); this.veg.init(M); for (const [x, z, r, wild] of w.avoid) if (!wild) this.terrain.clearGrass(x, z, Math.max(1, r - 2.5)); for (const r of w.kahl || []) this.terrain.clearRect(...r); for (const [x, z, s] of w.linden) { this.veg.add('oak1', x, z, s, x); this.phys.cyl(x, z, .5 * s, -5, 12, {}); } this.veg.scatter(this.phys, w.avoid); this.terrain.HT.needsUpdate = true; this.scene.add(this.veg.group); await this.a.ready(); on(.9, 'Himmel und Licht'); await wait();
