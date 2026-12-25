@@ -1,6 +1,6 @@
 // Instanzierte Vegetation mit drei Detailstufen (Modell, vereinfachtes Modell, Bildtafel)
 import * as THREE from 'three';
-import { rng, clamp, smooth, fbm, noise } from './util.js';
+import { rng, clamp, dist2, smooth, fbm, noise } from './util.js';
 import { HALF, WATER, FIELDS, riverX, INSEL } from './layout.js';
 import { ARTEN, laubTafel, reisig } from './baeume.js'; import { SCHNEE } from './winter.js';
 import { forestAt, roadAt, riverD, fieldAt } from './terrain.js';
@@ -80,6 +80,8 @@ vec2 ip=instanceMatrix[3].xz;vH=fract(sin(dot(floor(ip*7.),vec2(12.98,78.23)))*4
     for (let i = 0; i < 820; i++) { const x = (R() * 2 - 1) * (HALF - 30), z = (R() * 2 - 1) * (HALF - 30); if (forestAt(x, z) > .5 && free(x, z, 2) && !bad(x, z, 2)) this.add(R() < .3 ? 'boulder' : R() < .55 ? 'stump' : 'stumpf2', x, z, .7 + R() * .7, R() * 6.28); }
     this.fieldsInit(R);
   }
+  /** Bäume und Sträucher um spätere Bauplätze entfernen, ohne den übrigen Wald zu verschieben */
+  roden(phys, L) { for (const [x, z, r] of L) { for (const T of Object.values(this.types)) if (T.list?.length) T.list = T.list.filter(o => { if (dist2(o.x, o.z, x, z) > r) return true; for (const c of phys._cell(phys.solid, o.x, o.z)) if (c.k && dist2(c.x, c.z, o.x, o.z) < .7) c.on = false; return false; }); } }
   /** Liegende Stämme; der übrige Unterwuchs entsteht zellenweise in zelle() */
   unterwuchs(R, bad, phys) {
     const T = this.t, frei = (x, z, r = .6) => (roadAt(x, z).e ?? 9) > r && !fieldAt(x, z) && riverD(x, z) > 7.5;
@@ -103,7 +105,7 @@ vec2 ip=instanceMatrix[3].xz;vH=fract(sin(dot(floor(ip*7.),vec2(12.98,78.23)))*4
     const cx = cam.position.x, cz = cam.position.z, P = this.p, far = P.view + 30, dx = dir.x, dz = dir.z, dl = Math.hypot(dx, dz) || 1; const cosF = Math.cos(Math.min(1.5, cam.fov * Math.PI / 360 * cam.aspect * 1.15 + .25)); let ni = 0; const A = this.iA.array, B = this.iB.array;
     const zi = Math.floor((cx + HALF) / ZELLE), zj = Math.floor((cz + HALF) / ZELLE);
     this.neu = this.Z.size ? 3 : 999; const KL = this.kl ??= Object.values(this.types).filter(T => T.klein && !(this.winter && KAHL.test(T.n))), w = Math.ceil(Math.max(...KL.map(T => T.cull)) / ZELLE); for (const T of KL) T.n0 = T.n1 = 0;
-    for (let ring = 0; ring <= w; ring++) for (let i = zi - ring; i <= zi + ring; i++) for (let j = zj - ring; j <= zj + ring; j += Math.abs(i - zi) === ring || !ring ? 1 : ring * 2) { const Z = this.zelle(i, j); if (!Z) continue; for (const T of KL) { const a = Z[T.n]; if (!a) continue; const [[A0], [A1]] = T.lods, c0 = A0.instanceMatrix.count, c1 = A1.instanceMatrix.count, m0 = A0.instanceMatrix.array, m1 = A1.instanceMatrix.array; for (let o = 0; o < a.length; o += 19) { const x = a[o] - cx, z = a[o + 1] - cz, d = Math.sqrt(x * x + z * z); if (d > T.cull * Math.min(1.1, .5 + a[o + 2] * .5) || d > 9 && (x * dx + z * dz) / dl < d * cosF - 3) continue; if (d < T.r0 && T.n0 < c0) { const t = T.n0++ * 16; for (let e = 0; e < 16; e++) m0[t + e] = a[o + 3 + e]; } else if (T.n1 < c1) { const t = T.n1++ * 16; for (let e = 0; e < 16; e++) m1[t + e] = a[o + 3 + e]; } } } }
+    if (!this.hoch) /* aus der Höhe eines Falken sieht man kein Kraut */ for (let ring = 0; ring <= w; ring++) for (let i = zi - ring; i <= zi + ring; i++) for (let j = zj - ring; j <= zj + ring; j += Math.abs(i - zi) === ring || !ring ? 1 : ring * 2) { const Z = this.zelle(i, j); if (!Z) continue; for (const T of KL) { const a = Z[T.n]; if (!a) continue; const [[A0], [A1]] = T.lods, c0 = A0.instanceMatrix.count, c1 = A1.instanceMatrix.count, m0 = A0.instanceMatrix.array, m1 = A1.instanceMatrix.array; for (let o = 0; o < a.length; o += 19) { const x = a[o] - cx, z = a[o + 1] - cz, d = Math.sqrt(x * x + z * z); if (d > T.cull * Math.min(1.1, .5 + a[o + 2] * .5) || d > 9 && (x * dx + z * dz) / dl < d * cosF - 3) continue; if (d < T.r0 && T.n0 < c0) { const t = T.n0++ * 16; for (let e = 0; e < 16; e++) m0[t + e] = a[o + 3 + e]; } else if (T.n1 < c1) { const t = T.n1++ * 16; for (let e = 0; e < 16; e++) m1[t + e] = a[o + 3 + e]; } } } }
     if (this.Z.size > 420) for (const [k] of this.Z) { const i = Math.floor(k / 128), j = k % 128; if (Math.max(Math.abs(i - zi), Math.abs(j - zj)) > w + 3) this.Z.delete(k); if (this.Z.size < 300) break; }
     for (const T of KL) for (const [im, n] of [[T.lods[0][0], T.n0], [T.lods[1][0], T.n1]]) { im.count = n; im.visible = n > 0; if (n) { im.instanceMatrix.clearUpdateRanges(); im.instanceMatrix.addUpdateRange(0, n * 16); im.instanceMatrix.needsUpdate = true; } }
     for (const k in this.types) { const T = this.types[k]; if (T.klein || this.winter && T.n.startsWith('busch')) continue; let n0 = 0, n1 = 0; const L0 = T.lods[0], L1 = T.lods[1]; const cap0 = L0[0].instanceMatrix.count, cap1 = L1?.[0].instanceMatrix.count || 0, near = T.bush ? P.treeNear * .7 : T.rock ? T.two || T.cull : P.treeNear, mid = T.two ? T.cull : T.bush ? P.treeMid * .9 : P.treeMid;

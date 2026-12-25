@@ -29,11 +29,11 @@ export class Wasservoegel {
   platz(O, fern) { let b = null, bd = -1; for (let i = 0; i < 26; i++) { const a = R() * 6.28, r = Math.sqrt(R()) * O.rad, x = O.x + sin(a) * r, z = O.z + cos(a) * r; if (!this.nass(x, z)) continue; if (!fern) return [x, z]; const d = dist2(x, z, fern.x, fern.z); if (d > bd) { bd = d; b = [x, z]; } } return b; }
   /** Ein ruhigeres Stück Wasser in der Nähe suchen */
   umzug(O, p) { let b = null, bw = 1e9; for (let i = 0; i < 70; i++) { const a = R() * 6.28, r = 12 + R() * 48, x = O.x + sin(a) * r, z = O.z + cos(a) * r, d = dist2(x, z, p.x, p.z); if (d < 20 || !this.nass(x, z, .9)) continue; const w = r + R() * 8; if (w < bw) { bw = w; b = [x, z]; } } if (b) [O.x, O.z] = b; }
-  auf(O) { if (O.flug) return; O.flug = 1; O.neu = 0; O.ft = 0; O.kreis = (R() < .5 ? -1 : 1); O.dauer = 9 + R() * 8; const p = this.G.pl.p; for (const q of O.m) { q.st = 'start'; q.w = R() * .5; q.fr = atan2(q.x - p.x, q.z - p.z) + (R() - .5) * .5; q.v = 0; } this.quak(O.m[0], 1); this.flatter(O.m[0]); }
+  auf(O) { if (O.flug) return; O.flug = 1; O.neu = 0; O.ft = 0; O.kreis = (R() < .5 ? -1 : 1); O.dauer = 9 + R() * 8; const p = this.G.ort; for (const q of O.m) { q.st = 'start'; q.w = R() * .5; q.fr = atan2(q.x - p.x, q.z - p.z) + (R() - .5) * .5; q.v = 0; } this.quak(O.m[0], 1); this.flatter(O.m[0]); }
   update(dt) {
-    const G = this.G, E0 = G.E, p = G.pl.p, pl = G.pl, t = E0.sky.time, nacht = t < 5 || t > 21, unten = p.y < -20, leise = G.heim.k > .4 ? .5 : 1; for (const k in this.K) this.K[k].n = 0; const W = []; let nah = null;
+    const G = this.G, E0 = G.E, p = G.ort, pl = G.pl, t = E0.sky.time, nacht = t < 5 || t > 21, unten = p.y < -20, leise = G.heim.k > .4 ? .5 : 1; for (const k in this.K) this.K[k].n = 0; const W = []; let nah = null;
     if (!unten && this.nass(p.x, p.z, .12) && p.y < WATER + .02 && !pl.tauch) W.push([0, p.x, p.z, pl.ry, .15 + pl.speed * .45]);
-    G.boote?.wellen(W); G.biber?.wellen(W); for (const q of this.L) {
+    G.boote?.wellen(W); G.biber?.wellen(W); G.flug?.wellen(W); for (const q of this.L) {
       const O = q.O, d = dist2(p.x, p.z, q.x, q.z); if (d > 120 || unten) continue; q.t += dt; const schwan = q.k === 'schwan'; let ziel = 0, w = q.ry, hoch = 0;
       // Im Winter sitzen sie auf dem Eis; wo gelaufen wird, bleiben sie fort
       if (G.winter?.an && G.winter.eisig(q.x, q.z)) { if (G.eislauf?.an && G.eislauf.eis(q.x, q.z)) continue; if (q.st === 'see') { q.schlaf = d > 9 || q.i % 3 ? 1 : 0; q.droh = damp(q.droh, schwan && d < 5 ? 1 : 0, 3, dt); if (q.droh > .3) { q.schlaf = 0; q.ry = dampA(q.ry, atan2(p.x - q.x, p.z - q.z), 1.2, dt); } q.v = 0; q.kipp = q.nick = q.roll = 0; q.y = WATER + .05; q.luft = damp(q.luft || 0, 0, 7, dt); if (d < 95) this.setz(q, dt); continue; } }

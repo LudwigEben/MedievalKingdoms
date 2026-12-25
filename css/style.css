@@ -142,3 +142,5 @@ body.kino #hud,body.kino #touch,body.kino #stick,body.kino #float,body.kino #not
 .win.tbuch{width:min(940px,94vw)}.tbuch canvas{flex:0 1 auto;height:min(68vh,560px);max-width:52%;object-fit:contain;border-radius:3px;box-shadow:0 8px 26px #000b}.tbt{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0;overflow-y:auto}.tbt h3{font-size:27px;margin:4px 0 0}.tbt p{font-size:20px;line-height:1.42;margin:0;white-space:pre-line}.tbt small{color:var(--grau);margin-top:auto}.tbt .acts{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-height:520px){#beob p{font-size:19px}.tbt p{font-size:17px}.tbt h3{font-size:22px}}
 body.beob #hud,body.beob #touch,body.beob #float,body.beob #banner,body.beob #bark{opacity:0;transition:opacity .4s}
+/* Falkenflug: nur Sturz, Steigen und Zurück */
+body.flug #pads button{display:none!important}body.flug.touch #pads .p1,body.flug.touch #pads .p4,body.flug.touch #pads .p7{display:flex!important}body.flug.touch #pads .p4{width:84px;height:84px;right:112px;bottom:8px}body.flug.touch #pads .p7{right:14px;bottom:124px;width:66px;height:66px}body.flug #bars,body.flug #foe,body.flug #uebung,body.flug #auge{display:none!important}
