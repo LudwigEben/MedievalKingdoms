@@ -78,6 +78,9 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Banner** im Burgsaal und an den Toren: gewebt, mit Borte, Fransen, Falke oder Kreuz (`banner_b`, `banner_r` in `js/malerei.js`).
 - **Kampf an der Lindachbrücke**: Steht einer oben und der andere im Fluss, geht der Gegner über das Ufer (`Foe.bruecke`). Prüfung: `tests/begegnungen.mjs bruecke`.
 - **Kleidung** (`js/kluft.js`): Räuber, Schläger, Schützen und Söldner sind zusammengewürfelt gekleidet; Männer in Bauernkleidung tragen meist einen gegürteten Kittel; Kettenhemden reichen bis zum Knie; Stoffe werfen Falten, Gürtel mit Schnalle (`LEDER` in `js/characters.js`).
+- **Umhang der Spielfigur** (`js/umhang.js`): Stoffphysik mit Punktgitter 17×16, Wind, Körper, Pferd, Boden, Wasser. Reisekleidung hat einen Umhang in der Farbe der Figur, das Knappenkleid einen Kittel (`kittel`, `mantel` in `js/held.js`). Andere Figuren behalten den einfachen Umhang.
+- **Bogen und Köcher** (`js/bogen.js`): Eibenbogen mit Ledergriff, Hornkerben und Sehne, biegt sich beim Spannen; Köcher an der Hüfte.
+- **Haar**: runde Kopfform in der Beleuchtung statt einzelner Kerben (`js/haarpracht.js`).
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
 
 ## Offen
