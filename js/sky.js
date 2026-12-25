@@ -8,7 +8,7 @@ import { clamp, lerp, smooth, damp, rng } from './util.js';
 /* Wolkenschatten: Das Sonnenlicht aller Stoffe wird von ziehenden Flecken gedämpft. Versatz und Stärke reisen im sonst ungenutzten Wert shadowIntensity (Ganzzahl: Versatz in 1/8 m, Bruchteil: Stärke) */
 { const S = THREE.ShaderChunk, a = 'getDirectionalLightInfo( directionalLight, directLight );', b = 'directionalLightShadow.shadowIntensity'; if (!S.lights_fragment_begin.includes(a) || !S.lights_fragment_begin.includes(b)) console.warn('Wolkenschatten: Shader passt nicht'); else {
   S.lights_fragment_begin = S.lights_fragment_begin.replace(b, '1.0').replace(a, a + '\n#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_DIR_LIGHT_SHADOWS )\n wkF=wolkS(directionalLightShadows[ i ].shadowIntensity,vViewPosition,directLight.direction);directLight.color*=wkF;\n#endif');
-  S.lights_pars_begin = S.lights_pars_begin.replace('max( pow( lightDistance, decayExponent ), 0.01 )', 'max( pow( lightDistance, decayExponent ), 0.8 )'); /* dicht an der Laterne nicht überstrahlen */
+  S.lights_pars_begin = S.lights_pars_begin.replace('max( pow( lightDistance, decayExponent ), 0.01 )', '( pow( lightDistance, decayExponent ) + 0.8 )'); /* dicht an der Laterne nicht überstrahlen */
   S.lights_fragment_end = '#if defined( RE_IndirectDiffuse )\n irradiance*=mix(.42,1.,wkF);\n#endif\n' + S.lights_fragment_end;
   S.lights_pars_begin += `
 float wkF=1.;

@@ -87,6 +87,8 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Blumen** (`js/orte/blumen.js`): Fensterkästen, Rosenstöcke und Rundbeete im Kreuzgang. Eigene Zufallsfolgen, damit die übrige Welt unverändert bleibt.
 - **Wind**: Böen laufen als Wellen über Gras, Korn und Wiesenboden (gleiches Rauschfeld in `js/terrain.js` und `js/vegetation.js`).
 - **Regen** (`js/schauer.js`): Volk rennt mit der Hand über dem Kopf unter die nächste Hauswand, wartet dort und kommt danach wieder hervor. Leute mit festem Weg eilen. Test: `tests/schauer.mjs`.
+- **Feuerstellen** (`js/orte/feuerstelle.js`): gemauerte Wandkamine mit Rauchhaube in Schenke, Gasthof und Burgsaal, Glutbetten mit Scheiten in Häusern, Schmiede, Kloster und Spital. Das Material `glut` atmet. Steinzeugkrug statt Porzellan, angeschnittener Käselaib.
+- **Holz**: Maserung läuft an Balken und schmalen Brettern immer längs (`faser` in `js/build.js`).
 - **Freie Sicht**: Gras direkt vor der Kamera duckt sich, Stämme direkt an der Kamera verschwinden ganz.
 - **Bögen**: Steinlagen laufen in Tor- und Fensterleibungen am Bogen entlang (`leibung` in `js/build.js`).
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
