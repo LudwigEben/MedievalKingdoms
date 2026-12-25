@@ -88,7 +88,7 @@ export class Player extends Actor {
     this.S.hp -= dmg; if (this.S.hp <= 0) G.fall(from); return 'treffer';
   }
   camera(dt) {
-    if (this.G.regie.kamera(dt)) return;
+    if (this.G.regie.kamera(dt)) return; if (this.G.beob?.kamera(dt)) return;
     const c = this.cam, E = this.G.E, P = E.phys, cam = E.cam; const talk = this.G.talkTo; if (talk) { const a = Math.atan2(this.p.x - talk.p.x, this.p.z - talk.p.z) + .5; (E.fuell ||= new V3()).set(talk.p.x + Math.sin(a) * 1.5, talk.p.y + 1.95, talk.p.z + Math.cos(a) * 1.5); } else E.fuell = null; const hx = this.p.x, hy = this.p.y + (this.nass ? .62 : 1.52) + (this.mount ? .75 * this.mk : 0), hz = this.p.z; const k = 1 - Math.exp(-dt * 14); if (!c.init || dist2(c.x, c.z, hx, hz) > 6) { c.x = hx; c.y = hy; c.z = hz; c.init = 1; c.cd = c.d; } c.x += (hx - c.x) * Math.min(1, k * 1.6); c.z += (hz - c.z) * Math.min(1, k * 1.6); c.y += (hy - c.y) * k;
     if (talk?.kam) { cam.position.set(...talk.kam[0]); cam.position.x += Math.sin(this.t * .5) * .03; cam.lookAt(...talk.kam[1]); if (cam.fov !== 50) { cam.fov = 50; cam.updateProjectionMatrix(); } this.was = 1; this.f.g.visible = true; return; }
     if (talk && talk.liegt && talk.f?.bones?.Head) { const H = talk.f.bones.Head.getWorldPosition(this.kv ??= new V3()), a = Math.atan2(H.x - hx, H.z - hz), d = Math.max(.6, Math.hypot(H.x - hx, H.z - hz)), w = 1 - Math.exp(-dt * 5), r = Math.min(1.25, d); cam.position.lerp(tmp.set(H.x - Math.sin(a + .35) * r, Math.max(H.y + 1.05, this.p.y + 1.3), H.z - Math.cos(a + .35) * r), w); this.ct ??= new V3(hx, hy, hz); this.ct.lerp(tmp.set(H.x, H.y - .16, H.z), w); cam.lookAt(this.ct); cam.fov = damp(cam.fov, 48, 5, dt); cam.updateProjectionMatrix(); c.yaw = a; this.was = 1; this.f.g.visible = false; return; }

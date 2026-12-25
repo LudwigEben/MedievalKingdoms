@@ -56,6 +56,10 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 
 - **F.7, kleine Spiele und Funde**: Mühle mit sechs Gegnern (`js/muehle.js`) und die Geschichte „Der neunte Stein“ (`js/geschichten/muehle.js`). Prüfung: `tests/neunstein.mjs`.
 - **Himmelszeichen** (`js/himmelszeichen.js`, Zeichnung in `js/sky.js`): Nebensonnen, Nordlicht, Sonnenfinsternis, Komet vor der Schlacht, Sternschnuppen mit Laurentiusnacht auf der Schafweide, Mondhof, Gewitter mit sichtbaren Blitzen. Bewohner bleiben stehen, sehen hinauf, beten oder ducken sich und reden später davon. Zustand in `S.himmel`. Prüfung: `tests/himmel.mjs`.
+- **Ladezeit** (`js/voraus.js`, `tools/voraus.mjs`): Gelände, Fels und Kultbild sind vorausberechnet (`assets/voraus.bin`, `assets/tex/kultbild.webp`). Nach Änderungen an `terrain.js`, `layout.js`, `util.js`, `fels.js`, `orte/felsenmeer.js` oder `tools/kultbild.js` zuerst `node tools/voraus.mjs`, dann `node tools/fassung.mjs`. Mit `?neu` rechnet das Spiel selbst.
+- **Kleines Leben** (`js/kleinleben.js`): Störche mit Nest, Reiher, Hasen, Eichhörnchen, Falter, Libellen, Fledermäuse, springende Fische und abendliche Starenschwärme mit Habicht. Prüfung: `tests/tiere-klein.mjs`.
+- **„Das Buch der Tiere“** (`js/geschichten/tierbuch.js`, `js/tierbuch.js`): Folrad in Laurissa malt Tiere, die der Spieler für ihn beobachtet. Neun Tiere mit Nahsicht, Wahrheit oder Erfindung verändert Bild und Text der Buchseite, Schluss am Ufer unter dem Starenschwarm. Die Miniaturen entstehen im Spiel aus den Tiermodellen. Prüfung: `tests/tierbuch.mjs`.
+- **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
 
 ## Offen
 
@@ -71,6 +75,7 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - Getötete Handwerker und Händler bekommen nach einigen Tagen einen namentlich anderen Nachfolger.
 - Ein Festpunkt gehört zu genau einem Durchgang (`S.lauf`) und überlebt das Neuladen.
 - Das Felsenmeer liegt als Hohlraum unter der Karte (y unter −20). Fels und Höhle sind ein Abstandsfeld; Netz, Kollision und Griffe entstehen daraus.
+- Wer Folrad hilft, darf die Klausur von Laurissa dauerhaft betreten.
 
 ## Bewusste Abweichungen von der Geschichte
 
