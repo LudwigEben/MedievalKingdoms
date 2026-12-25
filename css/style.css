@@ -142,3 +142,9 @@ body.kino #hud,body.kino #touch,body.kino #stick,body.kino #float,body.kino #not
 .win.tbuch{width:min(940px,94vw)}.tbuch canvas{flex:0 1 auto;height:min(68vh,560px);max-width:52%;object-fit:contain;border-radius:3px;box-shadow:0 8px 26px #000b}.tbt{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0;overflow-y:auto}.tbt h3{font-size:27px;margin:4px 0 0}.tbt p{font-size:20px;line-height:1.42;margin:0;white-space:pre-line}.tbt small{color:var(--grau);margin-top:auto}.tbt .acts{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-height:520px){#beob p{font-size:19px}.tbt p{font-size:17px}.tbt h3{font-size:22px}}
 body.beob #hud,body.beob #touch,body.beob #float,body.beob #banner,body.beob #bark{opacity:0;transition:opacity .4s}
+/* Ebenen: Spiel, Film, Startbild, Gespräch, Fenster, Blende, Meldungen, Fehler */
+#kinos,#kino{z-index:5}#wahl{z-index:15}#start{z-index:20}#dlg{z-index:30}#panel{z-index:40}#fade{z-index:50}#notes{z-index:60}#start.voll{z-index:70}
+.tonp{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.diag{width:100%;border-collapse:collapse;font-size:15px;line-height:1.3;user-select:text;-webkit-user-select:text}
+.diag th{text-align:left;font-weight:600;color:var(--gold);vertical-align:top;padding:3px 12px 3px 0;width:36%}
+.diag td{padding:3px 0;overflow-wrap:anywhere;border-bottom:1px solid #ffffff14}

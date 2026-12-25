@@ -24,6 +24,22 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 | F | Figurenwahl, Prolog, Anklage, Seitenwahl, Schlacht, Enden, Gewaltfolgen, Festpunkte | 21 |
 | Puffer | Gesamtprüfung, Fehlerbehebung, Abschlussbericht | 10 |
 
+## Rückmeldung 1 vom iPad (RUECKMELDUNG-1.md) – hat Vorrang
+
+| Punkt | Stand |
+|---|---|
+| A.1 Kein Ton | Tonteil neu gebaut, siehe unten. Am iPad noch zu bestätigen |
+| A.2 Fenster hinter dem Startbild | behoben, `tests/fenster.mjs` prüft alle Fenster mit echten Fingertipps |
+| A.3 Absturz, Speicher | in Arbeit |
+| A.4 Durch Tiere laufen | offen |
+| B.5 Filmszenen ruhiger, Antippen, Musik | offen |
+| B.6 Handlungen sichtbar und glaubwürdig | offen, Liste entsteht in HANDLUNGEN.md |
+| C.7–C.10 Umfang, Schätzung, Geschichten, Ausbauplan | offen |
+
+**A.1 Ton.** Eine einzelne Ursache lässt sich ohne iPad nicht beweisen. Beseitigt sind alle Schwachstellen, die unter iPadOS zur Stille führen: (1) Der Tonausgang wurde beim Aufsetzen des Fingers angelegt; Safari erlaubt ihn erst beim Loslassen. (2) Reiner Web-Audio-Ton gilt als Nebengeräusch und wird vom Stummmodus oder von anderen Apps verdrängt; jetzt meldet sich das Spiel als Wiedergabe an (`audioSession`), ältere Fassungen bekommen einen stillen Dauerton als Ersatz. (3) Alle fünf Musikstücke wurden sofort vollständig entpackt (rund 300 MB); jetzt liegt nur das laufende Stück im Speicher, gesamt rund 75 MB. (4) Blieb der Ausgang nach einer Unterbrechung hängen, blieb es für immer still; jetzt prüft das Spiel alle zwei Sekunden, ob die Uhr des Ausgangs läuft, und ersetzt ihn. (5) Musik und Geräusche waren sehr leise abgemischt und sind jetzt deutlich lauter. Dazu im Menü: Tonregler, drei Prüftöne auf drei Wegen, Diagnose zum Abfotografieren.
+
+**Prüfumgebung.** Zusätzlich zu Chromium läuft das Spiel hier jetzt in WebKitGTK 2.52, derselben Browsertechnik wie Safari, aber ohne iPadOS, ohne Apple-Grafik und ohne dessen Tonverwaltung.
+
 ## Erledigt
 
 - Ausgangsstand unverändert gesichert (erster Commit nach „Initial commit“).
