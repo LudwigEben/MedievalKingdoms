@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const V3 = THREE.Vector3, NOISE = `float fh(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 float fn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(fh(i),fh(i+vec3(1,0,0)),f.x),mix(fh(i+vec3(0,1,0)),fh(i+vec3(1,1,0)),f.x),f.y),mix(mix(fh(i+vec3(0,0,1)),fh(i+vec3(1,0,1)),f.x),mix(fh(i+vec3(0,1,1)),fh(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
 /** Haarlänge in Metern, Dichte je Meter, Anteil Unterwolle */
-const ART = { deer: [.022, 210, .5], horse: [.009, 300, .3], cow: [.013, 240, .4], sheep: [.075, 74, 1], pig: [.024, 170, .28], wolf: [.042, 170, .7], fox: [.034, 190, .7], hase: [.017, 260, .75], eichhorn: [.009, 420, .7], schweif: [.024, 330, .8] };
+const ART = { deer: [.022, 210, .5], horse: [.009, 300, .3], cow: [.013, 240, .4], sheep: [.075, 74, 1], pig: [.024, 170, .28], wolf: [.042, 170, .7], fox: [.034, 190, .7], hase: [.017, 260, .75], eichhorn: [.009, 420, .7], biber: [.021, 270, .8], schweif: [.024, 330, .8] };
 const G = {}, M = {}, RUND = {};
 /** Kantige Körper runden: jede Fläche wird an den Kantenmitten geteilt und nach den Normalen gewölbt */
 export function glatt(g, stufen = 1) {

@@ -99,6 +99,7 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Oranger Schleier behoben**: `fog.density` trägt im Ganzzahlanteil die Stärke des Bodennebels; `js/post.js` nahm den ganzen Wert als Nebeldichte und legte morgens und abends eine Farbfläche über das Bild. Jetzt zählt nur der Bruchteil; Sonnenstrahlen wirken in der Nähe schwächer als in der Ferne.
 - **Wiesenblumen**: `grass()` in `js/terrain.js` formt je Fleck Margeriten, Mohn, Kornblumen oder Butterblumen (acht Blätter und Mitte, Gestalt im Shader), 2600 statt 1700 Stück.
 - **Lichthöfe** (`js/fx.js`): Um jede Flamme liegt nachts ein weicher Schein, dessen Größe und Stärke mit Bodennebel und Regen wachsen; Regennächte haben etwas mehr Himmelslicht.
+- **Biber** (`js/biber.js`): Zwei Burgen, am stillen Weiher nordwestlich des Klosters (−358, −197) und auf der Rheininsel. Von 18.36 bis 6.12 Uhr sind bis zu drei Tiere draußen: schwimmen mit Kielwasser, tragen Zweige, nagen aufgerichtet am Ufer, schlagen bei Gefahr mit dem Schwanz aufs Wasser und tauchen ab. Fraßplätze mit angespitzten Stümpfen und Spänen (`nagespur` in `js/orte/rheinufer.js`, freie Stellen über `W.licht`). Zehntes Blatt im Buch der Tiere. Test: `tiere-klein biber`, `tierbuch erlaubt tiere biber`.
 - **Holz**: Maserung läuft an Balken und schmalen Brettern immer längs (`faser` in `js/build.js`).
 - **Freie Sicht**: Gras direkt vor der Kamera duckt sich, Stämme direkt an der Kamera verschwinden ganz.
 - **Bögen**: Steinlagen laufen in Tor- und Fensterleibungen am Bogen entlang (`leibung` in `js/build.js`).
