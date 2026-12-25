@@ -98,6 +98,7 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Lichtkarte der Nacht** (`js/lichtkarte.js`): Beim Laden wird für alle Fackeln im Freien und alle hellen Fenster eine Karte der ganzen Welt gerechnet (1024 × 1024, rund 0,25 s im Testbrowser), Mauern werfen dabei Schatten. Alle Materialien lesen sie; ab 15 bis 25 m Abstand löst sie die echten Lichtquellen ab, die dadurch für die Nähe frei bleiben. Neue feste Lampen im Freien kommen von selbst hinein, bewegliche und später entzündete (`dyn`, `mit`, `geht`) nicht.
 - **Oranger Schleier behoben**: `fog.density` trägt im Ganzzahlanteil die Stärke des Bodennebels; `js/post.js` nahm den ganzen Wert als Nebeldichte und legte morgens und abends eine Farbfläche über das Bild. Jetzt zählt nur der Bruchteil; Sonnenstrahlen wirken in der Nähe schwächer als in der Ferne.
 - **Wiesenblumen**: `grass()` in `js/terrain.js` formt je Fleck Margeriten, Mohn, Kornblumen oder Butterblumen (acht Blätter und Mitte, Gestalt im Shader), 2600 statt 1700 Stück.
+- **Lichthöfe** (`js/fx.js`): Um jede Flamme liegt nachts ein weicher Schein, dessen Größe und Stärke mit Bodennebel und Regen wachsen; Regennächte haben etwas mehr Himmelslicht.
 - **Holz**: Maserung läuft an Balken und schmalen Brettern immer längs (`faser` in `js/build.js`).
 - **Freie Sicht**: Gras direkt vor der Kamera duckt sich, Stämme direkt an der Kamera verschwinden ganz.
 - **Bögen**: Steinlagen laufen in Tor- und Fensterleibungen am Bogen entlang (`leibung` in `js/build.js`).
