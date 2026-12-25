@@ -1,6 +1,6 @@
 // Geräteprüfung und Grafikstufen
 export const PRESETS = {
-  qualitaet: { label: 'Qualität', maxPR: 1.75, minPR: .8, shadow: 2048, shadowR: 46, shadowEvery: 1, view: 430, grass: 26000, grassR: 34, grass2: 21000, grassN: 12.5, flowers: 1700, treeNear: 34, treeMid: 95, msaa: 4, bloom: true, tex: 1024, npcFull: 26, npcMax: 105, detail: 75, lamps: 5 },
+  qualitaet: { label: 'Qualität', maxPR: 1.75, minPR: .8, shadow: 2048, shadowR: 46, shadowEvery: 1, view: 430, grass: 26000, grassR: 34, grass2: 21000, grassN: 12.5, flowers: 2600, treeNear: 34, treeMid: 95, msaa: 4, bloom: true, tex: 1024, npcFull: 26, npcMax: 105, detail: 75, lamps: 5 },
   leistung: { label: 'Leistung', maxPR: 1, minPR: .55, shadow: 1024, shadowR: 32, shadowEvery: 2, view: 270, grass: 5200, grassR: 21, grass2: 3000, grassN: 7, flowers: 300, treeNear: 17, treeMid: 55, msaa: 0, bloom: false, tex: 512, npcFull: 13, npcMax: 65, detail: 42, lamps: 3 }
 };
 export function probe() {
