@@ -74,6 +74,7 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Räumliche Wolken** (`js/wolken.js`, Rauschen aus `tools/wolken.mjs` in `assets/wolken.bin`): Die Wolkenschicht wird mit Eigenschatten in ein Himmelsbild gerechnet, je Bild nur eine von 60 Kacheln, dann weich überblendet. Bewölkung wechselt über die Tage (`Sky.laune`). In den Prüfläufen klein (`&wolken=384`), Bilder mit `WOLKEN=1024`. Stufe Leistung behält die alten Wolken.
 - **Wolkenschatten** ziehen über Gelände, Bauten, Bäume und Leute. Sie hängen zentral im Sonnenlicht aller Stoffe (`js/sky.js`, `wolkS`); Versatz und Stärke stehen in `sun.shadow.intensity`.
 - Wer durch die Kamera läuft, wird dort nicht gezeichnet (`vis` in js/actors.js).
+- **Regen und Nässe**: Pfützen auf Wegen, Plätzen und Höfen (`js/terrain.js`, `gP`) mit Tropfenringen, dichter schräger Regen und Aufschläge (`Sky.spritzer`). Bei Nässe auf Pflaster spiegelt `js/spiegel.js` in der Höhe der Pfützen statt am Fluss, dadurch stehen Häuser, Leute und Fackeln im Wasser. Dunst, Berge und Wolken passen bei Regen zusammen. Licht dicht an Lampen ist gedeckelt.
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
 
 ## Offen
