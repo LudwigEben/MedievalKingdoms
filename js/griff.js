@@ -1,5 +1,5 @@
 // Anfassen: jede Handlung geschieht am Gegenstand selbst. Die Figur tritt heran, sieht hin, greift auf die wahre Höhe, und erst die Berührung wirkt
-import * as THREE from 'three'; import { clamp, dist2, smooth, wrapA } from './util.js'; import { ITEMS } from './data.js'; import { Tun, bei, vorn, rechts } from './tun.js'; import { ARBEIT, zehren } from './arbeit.js';
+import * as THREE from 'three'; import { clamp, dist2, smooth, wrapA } from './util.js'; import { ITEMS } from './data.js'; import { Tun, bei, vorn, rechts } from './tun.js'; import { ARBEIT, zehren, Uebergabe } from './arbeit.js';
 const V3 = THREE.Vector3, PI = Math.PI;
 /** Beschriftung → Art der Handlung. null: ohne Berührung (warten, reden, schlafen, klettern, Spielhandlungen im Takt) */
 const REIHE = [
@@ -17,7 +17,7 @@ export class Griffe {
   /** true: Handlung läuft sichtbar ab und ruft wirk() bei der Berührung */
   tu(n, wirk) {
     const G = this.G, o = n.o, p = G.pl, art = o.griff !== undefined ? o.griff : artVon(n.label || ''); if (!art || p.mount || p.combat > 2 || p.nass || p.p.y < -900 || G.regie.S) return false; if (G.regie.auto === 1 && !this.an) return false;
-    const W = this, z = this.punkt(o, art), da = () => typeof o.wenn !== 'function' || (o.f ? o.wenn() : o.wenn(G)); let gab = null, wirkte = 0;
+    const W = this, z = this.punkt(o, art); if (o.type === 'werkbank' || o.type === 'kessel') this.platz = { z, art: o.type !== 'kessel' ? 'schmieden' : this.topf(o) ? 'ruehren' : 'moersern', n: 0 }; const da = () => typeof o.wenn !== 'function' || (o.f ? o.wenn() : o.wenn(G)); let gab = null, wirkte = 0;
     const T = new Tun(G, function* (T) {
       const d0 = dist2(z.p.x, z.p.z, p.p.x, p.p.z), a = p.face(z.p), tief = z.h < .5, nah = art === 'sehen' || art === 'andacht' ? 1.15 : art === 'graben' ? .52 : art === 'glocke' ? .35 : art === 'werfen' ? 9 : art === 'tuer' ? .8 : tief ? .52 : z.h > 1.5 ? .5 : .62; T.blick = () => z.p;
       /* Truhen von vorn, auf der Seite gegenüber dem Scharnier */ const vo = art === 'deckel' && W.front(o); if (vo && Math.abs(wrapA(Math.atan2(p.p.x - z.p.x, p.p.z - z.p.z) - vo.a)) > .5) { const q = { x: z.p.x + Math.sin(vo.a) * .95, y: p.p.y, z: z.p.z + Math.cos(vo.a) * .95 }, q0 = { ...q }; if (!G.E.phys.push(q, .25, 1.6) || dist2(q.x, q.z, q0.x, q0.z) < .2) { const m = wrapA(Math.atan2(p.p.x - z.p.x, p.p.z - z.p.z) - vo.a) / 2 + vo.a; yield* T.geh(z.p.x + Math.sin(m) * 1.3, z.p.z + Math.cos(m) * 1.3, { ab: .3, max: 1.6, v: 2, eng: 1 }); yield* T.geh(q.x, q.z, { max: 1.6, v: 2, eng: 1 }); } } else if (d0 > nah + (art === 'tuer' ? .35 : .12)) yield* T.geh(z.p.x - Math.sin(a) * nah, z.p.z - Math.cos(a) * nah, { ab: .1, max: 2.4, v: art === 'tuer' ? 2.2 : 1.7, eng: 1 }); if (dist2(z.p.x, z.p.z, p.p.x, p.p.z) > .12) yield* T.dreh(p.face(z.p)); if (!da()) return;
@@ -39,18 +39,25 @@ export class Griffe {
     const G = this.G, p = G.pl, nh = p.nachher; p.state = 'frei'; p.endT = 0; p.griffT = T; const alt = G.give; G.give = function (id, n, still) { gib?.(id); return alt.call(this, id, n, still); }; try { wirk(); } finally { delete G.give; if (G.give !== alt) G.give = alt; p.griffT = null; }
     if (T.weg) return; if (p.tun !== T || p.state !== 'frei' || p.nachher !== nh || p.mount || p.dead) { T.still(); return; } p.state = 'geste'; p.at = 0; p.endT = 1e9;
   }
+  /** Nach dem Herstellen: die Arbeit an Werkbank oder Kessel zeigen */
+  werke() { const q = this.platz, G = this.G, W = this, p = G.pl; this.platz = null; if (!q?.n || p.tun || p.mount || p.combat > 2 || G.regie.S || dist2(q.z.p.x, q.z.p.z, p.p.x, p.p.z) > 2.6) return; return new Tun(G, function* (T) { const a = p.face(q.z.p); if (dist2(q.z.p.x, q.z.p.z, p.p.x, p.p.z) > .7) yield* T.geh(q.z.p.x - Math.sin(a) * .6, q.z.p.z - Math.cos(a) * .6, { ab: .1, max: 1.6, eng: 1 }); yield* T.dreh(p.face(q.z.p)); yield* ARBEIT[q.art](T, W, q.z); }, { reiter: 0, sicht: 0, frei: 1 }); }
   /** Punkt in Reichweite: höchstens m vor der Figur */
   nahe(q, m) { const p = this.G.pl.p, v = q.clone(), dx = v.x - p.x, dz = v.z - p.z, l = Math.hypot(dx, dz); if (l > m) { v.x = p.x + dx / l * m; v.z = p.z + dz / l * m; } return v; }
+  /** Im Gespräch wechselt etwas den Besitzer */
+  reichen(id, an) { const G = this.G; if (!G.talkTo?.f || G.ui.open || G.pl.mount || G.regie.S || G.wahl) return; if (this.ueb) this.ueb.zu(id, an); else this.ueb = new Uebergabe(this, id, an); }
+  spaet(dt) { if (this.ueb && !this.ueb.update(dt)) this.ueb = null; }
   zehren(id, trank) { return zehren(this, id, trank); }
   /** Richtung, in die eine Truhe aufgeht */
   front(o) { if (!o.lid?.getWorldPosition) return null; o.lid.updateWorldMatrix(true, false); const q = o.lid.getWorldPosition(new V3()), d = dist2(q.x, q.z, o.x, o.z); return d < .12 || d > 1 ? null : { a: Math.atan2(o.x - q.x, o.z - q.z) }; }
   modell(id) { const I = ITEMS[id]; if (!I || I.t === 'ruestung' || I.t === 'schild') return null; try { const g = this.G.wohn.bild({ id: ['apfel', 'ei', 'zwiebel', 'kraut'].includes(id) ? id + '|' : id, x: 0, y: 0, z: 0 }), b = new THREE.Box3().setFromObject(g), s = b.getSize(new V3()), m = Math.max(s.x, s.y, s.z); if (I.t !== 'waffe' && I.t !== 'fern' && m > .6) { g.scale.multiplyScalar(.6 / m); s.multiplyScalar(.6 / m); } g.userData.h = s.y; g.matrixAutoUpdate = g.matrixWorldAutoUpdate = true; g.traverse(q => { q.frustumCulled = false; }); return g; } catch (e) { console.warn('Griff', e); return null; } }
   /** Wo liegt der Gegenstand wirklich? Höhe aus Angabe, Körper oder Fläche darunter; h über den Füßen */
   punkt(o, art) {
-    const G = this.G, P = G.E.phys, p = G.pl.p, fuss = p.y; let y; const an = (x, z, y) => ({ p: new V3(x, y, z), h: y - fuss }); if (o.hoch !== undefined) return an(o.x, o.z, (o.y ?? fuss) + o.hoch);
+    const G = this.G, P = G.E.phys, p = G.pl.p, fuss = p.y; let y; const an = (x, z, y) => ({ p: new V3(x, y, z), h: y - fuss }); if (o.hoch !== undefined) return an(o.x, o.z, (o.y ?? fuss) + o.hoch); if (o.type === 'kessel') { const k = this.topf(o); if (k) return an(k[0], k[2], k[1]); }
     if (art === 'tuer' || art === 'klopfen') return an(o.x, o.z, fuss + 1.05); const c = this.koerper(o.x, o.z, fuss); if (c) { const top = c.y1 - fuss; if (top < 1.4) return an(o.x, o.z, c.y1 + (art === 'deckel' ? -.08 : .02)); /* hohe Dinge an der zugewandten Seite */ return an(o.x, o.z, fuss + (art === 'sehen' ? 1.4 : 1.15)); }
     y = P.ground(o.x, o.z, fuss + .9); if (o.y - y > .25 && o.y - fuss < 1.9) y = o.y; else if (art === 'deckel') y += .5; return an(o.x, o.z, y + (y - fuss < .3 ? .06 : .02));
   }
+  /** Der wirkliche Kessel zu einem Bedienpunkt */
+  topf(o) { return (this.G.E.world.kessel || []).find(k => dist2(k[0], k[2], o.x, o.z) < 1.2 && Math.abs(k[1] - (o.y ?? k[1])) < 2.2); }
   koerper(x, z, fuss) { const P = this.G.E.phys; let b = null; for (const c of P._cell(P.solid, x, z)) { if (!c.on || c.y1 < fuss + .2 || c.y0 > fuss + 1.6) continue; const dx = x - c.x, dz = z - c.z; if (c.k ? Math.hypot(dx, dz) < c.r + .1 : Math.abs(dx * c.c - dz * c.s) < c.hw + .1 && Math.abs(dx * c.s + dz * c.c) < c.hd + .1) if (!b || c.y1 < b.y1) b = c; } return b; }
   // ---------- Über den Bordrand
   /** Schritt von a nach b: Gewicht verlagern, ein Fuß voraus, k 0..1 */

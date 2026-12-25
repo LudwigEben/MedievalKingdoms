@@ -10,10 +10,10 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 |---|---|---|---|
 | Wasser schöpfen am Brunnen | Eimer vom Rand nehmen, ans Seil hängen, hinablassen, eintauchen, Zug um Zug heraufholen, vom Seil nehmen | 11 s | ja |
 | Eimer tragen | Arm gestreckt, Körper gleicht aus, Wasser schwappt; voll höchstens 2,6 m/s | – | ja |
-| Pferd oder Kuh tränken | vor den Kopf treten, Eimer mit beiden Händen anheben, Maul taucht ein, Wasser sinkt, Eimer wird von selbst abgestellt | 12–16 s | Pferd ja, Kuh nein |
-| Eimer am Ufer oder Fass füllen, Feuer löschen | hocken und durchziehen; schwungvoll ausgießen. Bei Brand 1,8-mal so schnell | 2–4 s | nein |
+| Pferd oder Kuh tränken | vor den Kopf treten, Eimer mit beiden Händen anheben, Maul taucht ein, Wasser sinkt, Eimer wird von selbst abgestellt | 12–16 s | ja |
+| Eimer am Ufer oder Fass füllen, Feuer löschen | hocken und durchziehen; schwungvoll ausgießen. Bei Brand 1,8-mal so schnell | 2–4 s | ja, außer Fass |
 | Aufsitzen, Absitzen | zur linken Seite gehen, Hand an Mähne und Sattel, Fuß in den Bügel, Bein über die Kruppe; umgekehrt beim Absitzen. Ist links kein Platz, dann rechts | 2–5 s | ja |
-| In den Kahn steigen, aussteigen | Schritt über den Bordrand, Arme halten Gleichgewicht, Kahn schaukelt | 1–2 s | nein |
+| In den Kahn steigen, aussteigen | Schritt über den Bordrand, Arme halten Gleichgewicht, Kahn schaukelt | 1–2 s | Einsteigen ja |
 | Aufheben, pflücken, nehmen, stehlen, Gefallene durchsuchen | hinknien oder vorbeugen, zugreifen, Gegenstand in der Hand, zum Gürtel | 2–2,5 s | ja |
 | Truhe, Lade, Kiste öffnen | von vorn, beide Hände am Deckel, Hände gehen mit; Fund in der Hand | 2–3 s | ja |
 | Tür, Läden, Gitter, Schloss | Hand an den Türring, Tür schwingt | 0,6 s | Tür ja |
@@ -29,12 +29,14 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Steine hinunterwerfen | Stein aufnehmen, ausholen, werfen | 2 s | ja |
 | Beten, am Grab stehen | Kopf neigen, Hände falten | 2 s | ja |
 | Essen, trinken | Bissen oder Flasche geht zum Mund; die Figur bleibt beweglich | 1,1 s | ja |
-| Spiegel drehen, Steinplatte schieben, Werkbank, Kessel, Beet | Hand auf den Gegenstand | 1–1,5 s | nein |
+| Schmieden an der Werkbank | Hammer und glühendes Werkstück, fünf Schläge mit Funken, nachdem das Fenster zu ist | 3 s | ja |
+| Tränke brauen | am Kessel mit der Kelle rühren, am Tisch Kräuter im Mörser zerstoßen | 3 s | ja |
+| Übergabe im Gespräch | der eine reicht Gegenstand oder Geldbeutel, der andere nimmt ihn | 1,7 s | ja |
+| Spiegel drehen, Steinplatte schieben, Beet | Hand auf den Gegenstand | 1–1,5 s | nein |
 | Hinsetzen, schlafen, klettern, schwimmen, Schlitten, Eislauf, Hund versorgen, Pferd füttern | eigene ältere Abläufe | – | früher geprüft |
 | Handeln, Gespräche, Würfeln, Warten | Fenster oder Zeitsprung, kein Griff | – | – |
 
 ## Noch offen
 
-- Übergabe von Dingen zwischen Personen (Handel, Aufträge) ist nicht zu sehen.
-- Werkbank und Kessel öffnen nach dem Griff ein Fenster; das Schmieden und Rühren selbst ist nicht zu sehen.
+- Käufe im Handelsfenster selbst zeigen keine Übergabe, weil das Fenster die Figuren verdeckt.
 - Spielhandlungen im Takt („Schaben!“, „Ruck!“) behalten ihre eigene Bewegung.

@@ -35,7 +35,7 @@ export class Eimerwerk {
     const e = this.naechster; if (e) add({ x: e.p.x, z: e.p.z, y: p.p.y, griff: null, f: () => void (e.heim && this.brunnen(e.p.x, e.p.z, 1.6) ? this.schoepfen(e) : this.nehmen(e)) }, 2.7, e.heim && this.brunnen(e.p.x, e.p.z, 1.6) ? 'Wasser schöpfen' : e.voll > .1 ? 'Vollen Eimer nehmen' : 'Eimer nehmen', -.1);
   }
   durst() { const G = this.G, p = G.pl.p, L = []; for (const h of [G.ross, ...G.critters.filter(c => c.kind === 'horse' || c.kind === 'cow'), ...G.statisten.filter(s => s.beast && s.f?.art === 'horse' && !s.reiter)]) if (h?.f?.g.visible && !h.dead && dist2(h.p.x, h.p.z, p.x, p.z) < 3.4) L.push(h); return L; }
-  ufer() { const G = this.G, p = G.pl.p, a = G.pl.ry; if (p.y > WATER + 1.3 || p.y < -20) return null; for (const d of [.7, 1.1, 1.6]) { const x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d; if (G.E.terrain.height(x, z) < WATER - .18) return new V3(x, WATER, z); } return null; }
+  ufer() { const G = this.G, p = G.pl.p, a = G.pl.ry; if (p.y > WATER + 1.3 || p.y < -20) return null; for (const d of [.7, 1.1, 1.6]) { const x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d; if (G.E.terrain.height(x, z) < WATER - .18 && G.E.phys.ground(x, z, p.y + .4) < WATER - .15) return new V3(x, WATER, z); } return null; }
   /** Voller Eimer in der Hand */
   get hat() { return (this.trag?.voll || 0) > .4; }
   /** Es brennt: alles geht schneller von der Hand */
