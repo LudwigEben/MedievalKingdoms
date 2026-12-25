@@ -7,7 +7,7 @@ class Reihe { constructor(T, n) { this.a = new T(n); this.n = 0; } platz(k) { co
 class Teile { constructor(mat, o) { this.mat = mat; this.P = new Reihe(Float32Array, 768); this.N = new Reihe(Int8Array, 1024); this.U = new Reihe(Float32Array, 512); this.C = new Reihe(Float32Array, 1024); this.I = new Reihe(Uint32Array, 768); this.detail = !!o.detail; this.noShadow = !!o.noShadow; this.set = o.set; } get pos() { return this.P.teil; } get idx() { return this.I.teil; } }
 /** Feste Formen nach der Übergabe an die Grafikeinheit im Arbeitsspeicher freigeben; danach sind sie nicht mehr lesbar */
 const los = function () { this.array = null; };
-export function frei(g) { for (const k in g.attributes) { const a = g.attributes[k]; if (!a.isInterleavedBufferAttribute && !a.isInstancedBufferAttribute) a.onUpload(los); } g.index?.onUpload(los); return g; }
+export function frei(g) { if (g.attributes.position) g.computeBoundingBox(); for (const k in g.attributes) { const a = g.attributes[k]; if (!a.isInterleavedBufferAttribute && !a.isInstancedBufferAttribute) a.onUpload(los); } g.index?.onUpload(los); return g; }
 export class BuildSet {
   constructor(mats) { this.mats = mats; this.b = new Map(); this.kit = {}; }
   addKit(gltf) { gltf.scene.updateMatrixWorld(true); for (const n of gltf.scene.children) { const list = []; n.traverse(o => { if (!o.isMesh) return; list.push({ mat: this.mats.key(o.material.name), ...this.plain(o.geometry) }); }); this.kit[n.name] = list; } }

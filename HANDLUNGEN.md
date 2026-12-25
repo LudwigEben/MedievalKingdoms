@@ -1,0 +1,40 @@
+# Handlungen im Spiel
+
+Zu Rückmeldung 1, Punkt B.6. Grundsatz: Die Figur tritt heran, dreht sich zum Gegenstand, greift auf seine wahre Höhe, und erst die Berührung wirkt. Wer während einer Handlung den Laufknopf neu drückt, bricht sie ab. Im Kampf wirkt alles sofort.
+
+Technik: `js/tun.js` (Abläufe), `js/griff.js` (Anfassen, Pferd, Kahn, Truhen, Türen), `js/arbeit.js` (Werkzeuge, Essen), `js/eimer.js` (Wasser). Welche Beschriftung welchen Ablauf bekommt, steht in `REIHE` in `js/griff.js`; einzelne Gegenstände können mit `griff` und `hoch` abweichen. Prüfung: `tests/griffe.mjs`.
+
+Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüflauf abgesichert.
+
+| Handlung | Was man sieht | Dauer | Bild |
+|---|---|---|---|
+| Wasser schöpfen am Brunnen | Eimer vom Rand nehmen, ans Seil hängen, hinablassen, eintauchen, Zug um Zug heraufholen, vom Seil nehmen | 11 s | ja |
+| Eimer tragen | Arm gestreckt, Körper gleicht aus, Wasser schwappt; voll höchstens 2,6 m/s | – | ja |
+| Pferd oder Kuh tränken | vor den Kopf treten, Eimer mit beiden Händen anheben, Maul taucht ein, Wasser sinkt, Eimer wird von selbst abgestellt | 12–16 s | Pferd ja, Kuh nein |
+| Eimer am Ufer oder Fass füllen, Feuer löschen | hocken und durchziehen; schwungvoll ausgießen. Bei Brand 1,8-mal so schnell | 2–4 s | nein |
+| Aufsitzen, Absitzen | zur linken Seite gehen, Hand an Mähne und Sattel, Fuß in den Bügel, Bein über die Kruppe; umgekehrt beim Absitzen. Ist links kein Platz, dann rechts | 2–5 s | ja |
+| In den Kahn steigen, aussteigen | Schritt über den Bordrand, Arme halten Gleichgewicht, Kahn schaukelt | 1–2 s | nein |
+| Aufheben, pflücken, nehmen, stehlen, Gefallene durchsuchen | hinknien oder vorbeugen, zugreifen, Gegenstand in der Hand, zum Gürtel | 2–2,5 s | ja |
+| Truhe, Lade, Kiste öffnen | von vorn, beide Hände am Deckel, Hände gehen mit; Fund in der Hand | 2–3 s | ja |
+| Tür, Läden, Gitter, Schloss | Hand an den Türring, Tür schwingt | 0,6 s | Tür ja |
+| Klopfen | dreimal mit den Knöcheln | 1,5 s | ja |
+| Lesen, ansehen, untersuchen, horchen | herantreten, vorbeugen, bei niedrigen Dingen in die Hocke | 1 s | ja |
+| Graben, Erde daraufwerfen | Spaten ansetzen, mit dem Fuß eintreten, ausheben, zur Seite werfen; Loch und Erdhaufen bleiben | 2,5 s je Stich | ja |
+| Seile, Stricke, Fesseln durchschneiden | Messer in der Hand, sägende Bewegung | 1,5 s | ja |
+| Grund mit der Stange prüfen | Stange in beiden Händen, Einstich, Nachfühlen | 2 s | ja |
+| Kerze oder Schale anzünden | brennender Kienspan an den Docht | 2 s | ja |
+| Opferstock | Münze aus dem Beutel, in den Schlitz | 1,5 s | ja |
+| Glockenseil ziehen | zweimal mit dem Körpergewicht | 3 s | ja |
+| Balken stemmen, Schrein anheben, Wagen stemmen | darunterfassen, aus den Knien heben | 1,6 s | ja |
+| Steine hinunterwerfen | Stein aufnehmen, ausholen, werfen | 2 s | ja |
+| Beten, am Grab stehen | Kopf neigen, Hände falten | 2 s | ja |
+| Essen, trinken | Bissen oder Flasche geht zum Mund; die Figur bleibt beweglich | 1,1 s | ja |
+| Spiegel drehen, Steinplatte schieben, Werkbank, Kessel, Beet | Hand auf den Gegenstand | 1–1,5 s | nein |
+| Hinsetzen, schlafen, klettern, schwimmen, Schlitten, Eislauf, Hund versorgen, Pferd füttern | eigene ältere Abläufe | – | früher geprüft |
+| Handeln, Gespräche, Würfeln, Warten | Fenster oder Zeitsprung, kein Griff | – | – |
+
+## Noch offen
+
+- Übergabe von Dingen zwischen Personen (Handel, Aufträge) ist nicht zu sehen.
+- Werkbank und Kessel öffnen nach dem Griff ein Fenster; das Schmieden und Rühren selbst ist nicht zu sehen.
+- Spielhandlungen im Takt („Schaben!“, „Ruck!“) behalten ihre eigene Bewegung.

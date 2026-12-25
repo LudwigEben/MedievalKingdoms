@@ -1,0 +1,51 @@
+// Sichtbares Handeln: die Figur geht hin, greift zu, hebt, trägt und stellt ab. Abläufe sind Generatoren, jedes yield ist ein Bild und liefert dessen Dauer
+import * as THREE from 'three'; import { clamp, damp, dampA, dist2, smooth, wrapA } from './util.js';
+const V3 = THREE.Vector3, Q = THREE.Quaternion, HOCH = new V3(0, 1, 0);
+export const vorn = ry => new V3(Math.sin(ry), 0, Math.cos(ry)), rechts = ry => new V3(-Math.cos(ry), 0, Math.sin(ry));
+/** Punkt relativ zur Figur: a nach rechts, y Höhe, b nach vorn */
+export const bei = (p, a, y, b) => { const s = Math.sin(p.ry), c = Math.cos(p.ry); return new V3(p.p.x - c * a + s * b, p.p.y + y, p.p.z + s * a + c * b); };
+const G0 = T => T.G.regie.S || T.G.paused;
+export class Tun {
+  /** fn: Generatorfunktion (T) => Ablauf; o: dann(fertig), schnell */
+  constructor(G, fn, o = {}) {
+    this.G = G; const p = this.p = G.pl; this.o = o; this.t = 0; this.H = { r: { k: 0, soll: 0, ziel: null, v: 5 }, l: { k: 0, soll: 0, ziel: null, v: 5 } }; this.F = { l: null, r: null }; this.tief = this.vor = this.neig = 0; this.zt = this.zv = this.zn = 0; this.tv = 5; this.dinge = []; p.tun?.ende(); p.tun = this; p.state = 'geste'; p.at = 0; p.endT = 1e9; p.speed = 0; p.blocking = false; p.zielt = 0; p.ziehT = 0; if (!p.f.steckt) p.f.steck(true); p.f.an.base('idle', .2); p.nachher = this.nh = dt => this.koerper(dt); this.g = fn(this); this.pos = p.p.clone(); G.regie.neu(this);
+  }
+  get lang() { return true; }
+  gestoert() { const G = this.G, p = this.p; return p.tun !== this || p.dead || p.state !== 'geste' || p.combat > 2 && !this.o.kampf || p.mount && !this.o.reiter || G.regie.S && !this.o.film || p.p.distanceTo(this.pos) > 1.2; }
+  /** Prüfläufe spielen dieselbe Handlung im Zeitraffer */
+  update(dt) { const n = this.G.regie.auto === 1 && !this.o.film ? 14 : 1; for (let i = 0; i < n; i++) if (this.takt(dt)) return true; return false; }
+  takt(dt) {
+    dt *= this.o.tempo || 1; if (this.weg) return true; if (this.gestoert()) { this.ende(); return true; } this.t += dt; if (this.G.I.enabled && !G0(this)) { /* Steuern bricht ab: nach dem Loslassen sofort, bei gehaltenem Knüppel nach einer Weile */ const v = this.G.I.vec(), m = Math.hypot(v.x, v.y); if (m < .15) { this.lose = 1; this.zieh = 0; } else if (m > .5 && (this.zieh = (this.zieh || 0) + dt) > (this.los && this.o.frei ? 0 : this.lose ? .2 : 1.1)) { this.ende(); return true; } } { const c = this.p.cam, L = G0(this); c.nah = Math.max(c.nah || 0, .3); /* Kamera gleitet zur Seite, solange der Spieler sie nicht selbst führt */ if (Math.abs(wrapA(c.yaw - (this.cy ?? c.yaw))) > .004) this.frei = 1.5; this.frei = Math.max(0, (this.frei ?? .25) - dt); if (!this.frei && !L && this.o.sicht !== 0) { const w = wrapA(c.yaw - this.p.ry), z = this.p.ry + (w < 0 ? -1 : 1) * (this.o.sicht || 1.05); c.yaw = dampA(c.yaw, z, 1.5, dt); c.pitch = damp(c.pitch, .16, 1.5, dt); } this.cy = c.yaw; } const r = this.erst ? this.g.next(dt) : (this.erst = 1, this.g.next()); if (this.weg) return true; this.pos.copy(this.p.p); if (r.done) { this.fertig = 1; this.ende(); return true; } return false;
+  }
+  /** Eine andere Bewegung hat übernommen: loslassen, ohne an der Figur etwas zu ändern */
+  still() { if (this.weg) return; this.weg = 1; const p = this.p; if (p.tun === this) p.tun = null; if (p.nachher === this.nh) p.nachher = p.traegt ? dt => p.traegt.halt(dt) : null; this.aus?.(true); this.o.dann?.(true); }
+  /** Hände und Rücken kehren weich zurück, während die Figur schon wieder frei ist */
+  klingt() { const p = this.p, H = this.H; if (p.traegt || !(H.r.k > .05 || H.l.k > .05 || this.vor > .05 || this.tief > .03)) return null; for (const s of ['r', 'l']) { const h = H[s]; if (h.k > 0 && h.ort) { const o = h.ort.clone().sub(p.p), r0 = p.ry; h.von = null; h.ziel = () => o.clone().applyAxisAngle(HOCH, p.ry - r0).add(p.p); } h.soll = 0; h.v = 7; } this.beuge(0, 0, 9); this.dinge = []; this.blick = this.fuss = null; const nh = dt => { this.koerper(dt); if (H.r.k <= 0 && H.l.k <= 0 && this.vor < .02 && this.tief < .02 && p.nachher === nh) p.nachher = null; }; return nh; }
+  ende() { if (this.weg) return; this.weg = 1; const p = this.p; if (p.tun === this) { p.tun = null; p.nachher = p.traegt ? dt => p.traegt.halt(dt) : this.klingt(); if (p.state === 'geste') { p.state = 'frei'; p.f.an.stop(.25); } } this.aus?.(!!this.fertig); this.o.dann?.(!!this.fertig); }
+  abbruch() { this.ende(); }
+  // ---------- Schritte
+  *warte(s) { let t = 0; while (t < s) t += yield; }
+  /** f(k) über s Sekunden, k weich von 0 bis 1 */
+  *lauf(s, f, linear) { let t = 0; for (;;) { t += yield; const k = clamp(t / s); f(linear ? k : smooth(0, 1, k), k); if (k >= 1) return; } }
+  /** Gehen bis auf ab Meter, dann zur Blickrichtung ry drehen */
+  *geh(x, z, { ry = null, v = 1.45, ab = .07, max = 5, eng = 0 } = {}) {
+    const p = this.p, an = p.f.an; let t = 0, st = 0; for (;;) { const dt = yield; t += dt; const d = dist2(x, z, p.p.x, p.p.z); if (d < ab || t > max || st > (eng ? .14 : .5)) break; const a = Math.atan2(x - p.p.x, z - p.p.z), w = Math.abs(wrapA(a - p.ry)); p.ry = dampA(p.ry, a, 9, dt); const s = Math.min(v, d / Math.max(dt, .008), .5 + d * 2.6) * (w > 1.2 ? .15 : 1); const ox = p.p.x, oz = p.p.z; p.walk((x - p.p.x) / d * s, (z - p.p.z) / d * s, dt); p.speed = 0; p.steps(s, dt, .3); an.base('walk', .18, Math.max(.45, s / 1.45)); st = dist2(ox, oz, p.p.x, p.p.z) < s * dt * .2 && w < 1 ? st + dt : 0; } an.base('idle', .22); if (ry !== null) yield* this.dreh(ry);
+  }
+  *dreh(ry) { const p = this.p; let t = 0; while (Math.abs(wrapA(ry - p.ry)) > .05 && t < 1.2) { const dt = yield; t += dt; p.ry = dampA(p.ry, ry, 8, dt); if (Math.abs(wrapA(ry - p.ry)) > .5) p.f.an.base('walk', .15, .6); else p.f.an.base('idle', .25); } p.f.an.base('idle', .25); }
+  /** Hand führen: ziel = Punkt oder Funktion; v = wie zügig */
+  hand(s, ziel, v = 5, knie) { const h = this.H[s]; if (ziel === null) { h.soll = 0; h.v = v; return; } if (h.k > .05 && h.ort) { h.von = h.ort.clone(); h.uw = 0; } h.ziel = typeof ziel === 'function' ? ziel : () => ziel; h.soll = 1; h.v = v; h.knie = knie; }
+  *reich(s, ziel, d = .5, knie) { this.hand(s, ziel, 1 / d, knie); yield* this.warte(d); }
+  /** Körper: tief = Becken senken in m, vor = Rücken neigen, neig = zur Seite */
+  beuge(tief, vor, v = 5, neig = 0) { this.zt = tief; this.zv = vor; this.zn = neig; this.tv = v; }
+  /** nach der Bewegung der Figur, vor dem Bild */
+  koerper(dt) {
+    dt *= this.o.tempo || 1; const p = this.p, f = p.f; if (p.traegt && !this.H.r.soll) p.traegt.halt(dt); for (const k of [['tief', 'zt'], ['vor', 'zv'], ['neig', 'zn']]) this[k[0]] = damp(this[k[0]], this[k[1]], this.tv, dt); f.buecken(this.tief, this.vor, this.neig); f.g.updateMatrixWorld(true); this.fuss?.(f);
+    for (const s of ['r', 'l']) { const h = this.H[s]; h.k = clamp(h.k + Math.sign(h.soll - h.k) * h.v * dt * (h.soll > h.k ? 1 : .8)); if (h.k <= 0 || !h.ziel) { h.ort = null; continue; } let z = h.ziel(); if (h.von) { h.uw += dt * h.v; const u = smooth(0, 1, h.uw); if (u >= 1) h.von = null; else z = h.von.clone().lerp(z, u); } h.ort = z.clone(); const q = s === 'r' ? 1 : -1, r = rechts(p.ry), n = h.knie ? h.knie() : r.clone().multiplyScalar(.7 * q).add(new V3(0, -1, 0)).addScaledVector(vorn(p.ry), -.35); f.ik('upperarm_' + s, 'lowerarm_' + s, 'hand_' + s, z, n, smooth(0, 1, h.k)); }
+    if (this.blick) { const b = typeof this.blick === 'function' ? this.blick() : this.blick, dx = b.x - p.p.x, dz = b.z - p.p.z, d = Math.hypot(dx, dz); f.look(wrapA(Math.atan2(dx, dz) - p.ry), clamp(Math.atan2(b.y - p.p.y - 1.58 + this.tief + this.vor * .25, d), -1, .7), .8); }
+    for (const d of this.dinge) d(dt);
+  }
+  griff(s, v = new V3()) { return this.p.f.bones['hand_' + s].getWorldPosition(v); }
+}
+/** Seil oder Faden zwischen zwei Punkten */
+export class Strick { constructor(G, dick = .011, farbe = 0x9a8258) { this.G = G; this.m = new THREE.Mesh(Strick.g ??= new THREE.CylinderGeometry(1, 1, 1, 7), new THREE.MeshStandardMaterial({ color: farbe, roughness: 1 })); this.d = dick; this.m.castShadow = true; G.E.scene.add(this.m); } setz(a, b) { const d = b.clone().sub(a), l = d.length() || .001; this.m.position.copy(a).addScaledVector(d, .5); this.m.scale.set(this.d, l, this.d); this.m.quaternion.setFromUnitVectors(HOCH, d.multiplyScalar(1 / l)); } weg() { this.m.removeFromParent(); this.m.material.dispose(); } }
+void Q;

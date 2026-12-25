@@ -64,7 +64,7 @@ export class Beschatten {
   abbruch() { if (!this.aus) this.G.ui.lage(null); this.aus = 1; }
 }
 // ---------- Wagen mit Pferd und Kutscher
-const TEILE = {}; const karrenteil = (G, n, s) => { const W = G.E.world; W.B.part(n, M4(0, 0, 0, 0, s), { set: 'karren' }); return W.B.finish(new THREE.Group(), 'karren'); };
+const TEILE = {}; export const karrenteil = (G, n, s) => { const W = G.E.world; W.B.part(n, M4(0, 0, 0, 0, s), { set: 'karren' }); return W.B.finish(new THREE.Group(), 'karren'); };
 export class Wagen {
   constructor(B, x, z, ry, o = {}) { this.B = B; const G = this.G = B.G; this.g = new THREE.Group(); this.p = new V3(x, B.h(x, z), z); this.ry = ry; for (const m of karrenteil(G, 'Prop_Wagon', 1)) { m.matrixAutoUpdate = true; this.g.add(m); } const b = G.E.world.bbox('Prop_Wagon'); this.lx = b[3] - b[0] > b[5] - b[2]; this.in = new THREE.Group(); this.in.add(...this.g.children.splice(0)); if (this.lx) this.in.rotation.y = Math.PI / 2; this.g.add(this.in); this.len = Math.max(b[3] - b[0], b[5] - b[2]); for (const [n, px, py, pz, r, s = 1] of o.last || []) for (const m of karrenteil(G, n, s)) { m.matrixAutoUpdate = true; m.position.set(px, py, pz); m.rotation.y = r; this.g.add(m); } B.mesh(this.g); this.ross = B.stat('horse', x, z, ry, { tint: o.tint || 0x8a6a4a }); this.ross.r = .3; this.v = 0; this.weg = o.weg || []; this.i = 0; this.halt = true; this.tempo = o.tempo || 1.9; this.setze(); }
   /** Wagen folgt dem Zugpferd an einer Deichsel */

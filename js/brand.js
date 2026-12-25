@@ -1,8 +1,8 @@
 // Feuer an Häusern: wächst, greift über, lässt sich löschen; ein ausgebranntes Haus wird zur Ruine (ruine.js)
-import { clamp, dist2 } from './util.js'; import { WATER } from './layout.js'; import { Eimerkette, Fackel, grosse } from './feuerlegen.js';
+import { clamp, dist2 } from './util.js'; import { Vector3 } from 'three'; import { Eimerkette, Fackel, grosse } from './feuerlegen.js';
 const R = Math.random;
 export class Feuer {
-  constructor(G) { this.G = G; this.L = new Map(); this.ex = []; this.tr = []; this.eimer = 0; this.fackel = new Fackel(G); }
+  constructor(G) { this.G = G; this.L = new Map(); this.ex = []; this.tr = []; this.fackel = new Fackel(G); }
   haus(id) { const W = this.G.E.world; return W.haeuser[id] || grosse(W)[id]; }
   /** Firsthöhe und Punkt auf dem Dach; u und v von -1 bis 1 */
   dach(h, u, v) { const [x, z] = h.F.p(u * h.w / 2, v * h.d / 2); return [x, h.F.y + h.H + (1 - Math.abs(u)) * h.w * (h.k || .52) + .2, z]; }
@@ -12,10 +12,9 @@ export class Feuer {
   }
   brennt(id) { return this.L.has(id); }
   /** Stellen zum Löschen: Tür des Hauses, dazu die nächsten Wasserstellen */
-  zugang(b) { const G = this.G, h = b.h, [x, z, hy] = b.o.ort || h.F.p(0, h.d / 2 + 2), e = { x, z, y: hy ?? h.F.y, r: 4.2, pr: 1.2, label: 'Feuer löschen', wenn: () => this.eimer > 0 && b.k > 0, f: () => { this.eimer = 0; G.pl.ry = G.pl.face(h.F); G.pl.gesture('throw', .8, 1.3); this.guss(b, .3); } }; b.ex = e; this.ex.push(e); G.extra.push(e); if (this.wasser) return; const W = G.E.world.brunnen || []; this.wasser = W.map(([x, z]) => ({ x, z, y: G.E.terrain.height(x, z), r: 2.9, pr: 1.1, label: 'Eimer füllen', wenn: () => !this.eimer && this.L.size > 0, f: () => this.fuell() })); this.wasser.push({ get x() { return G.pl.p.x; }, get z() { return G.pl.p.z; }, get y() { return G.pl.p.y; }, r: 3, pr: -.4, label: 'Eimer am Wasser füllen', wenn: () => !this.eimer && this.L.size > 0 && G.pl.p.y < WATER + .5, f: () => this.fuell() }); G.extra.push(...this.wasser); }
-  fuell() { const G = this.G; this.eimer = 1; G.pl.gesture('pickup', .7, 1.4); G.A.play('river', { v: .5, rate: 1.4 }); G.ui.note('Eimer gefüllt', 'gut'); }
+  zugang(b) { const G = this.G, h = b.h, [x, z, hy] = b.o.ort || h.F.p(0, h.d / 2 + 2), e = { x, z, y: hy ?? h.F.y, r: 4.2, pr: 1.2, label: 'Feuer löschen', wenn: () => G.eimer.hat && b.k > 0, f: () => { G.eimer.giessen(new Vector3(h.F.x, h.F.y, h.F.z), () => this.guss(b, .3)); } }; b.ex = e; this.ex.push(e); G.extra.push(e); if (this.wasser) return; this.wasser = [{ get x() { return G.pl.p.x; }, get z() { return G.pl.p.z; }, get y() { return G.pl.p.y; }, r: 3, pr: -.4, label: 'Eimer am Wasser füllen', wenn: () => !G.eimer.trag && this.L.size > 0 && !!G.eimer.ufer(), f: () => { G.eimer.eintauchen(G.eimer.ufer()); } }]; G.extra.push(...this.wasser); }
   guss(b, k, leise) { const G = this.G, h = b.h; b.k = Math.max(0, b.k - k); G.A.play('rain', { v: leise ? .3 : .7, rate: 1.5, x: h.F.x, z: h.F.z }); for (let i = 0; i < 12; i++) { const [x, y, z] = this.dach(h, (R() - .5) * 1.4, R() * 1.8 - .8); G.E.fx.emit({ x, y: y - R() * 2, z, vy: 1.4 + R(), s0: .5, s1: 2.6, l: 2.4, a: .4, r: .6, gC: .6, b: .62, drag: .4 }); } if (b.k <= .02) { this.aus(b); G.ui.note('Gelöscht', 'gut'); this.geloescht?.(b); } }
-  aus(b) { const G = this.G; for (const l of b.l) G.regie.loesch(l); G.extra = G.extra.filter(e => e !== b.ex); this.ex = this.ex.filter(e => e !== b.ex); this.L.delete(b.id); if (!this.L.size) { if (this.wasser) G.extra = G.extra.filter(e => !this.wasser.includes(e)); this.wasser = null; this.eimer = 0; for (const t of this.tr) t.weg(); this.tr = []; } }
+  aus(b) { const G = this.G; for (const l of b.l) G.regie.loesch(l); G.extra = G.extra.filter(e => e !== b.ex); this.ex = this.ex.filter(e => e !== b.ex); this.L.delete(b.id); if (!this.L.size) { if (this.wasser) G.extra = G.extra.filter(e => !this.wasser.includes(e)); this.wasser = null; for (const t of this.tr) t.weg(); this.tr = []; } }
   leer() { this.fackel.aus(); for (const b of [...this.L.values()]) this.aus(b); }
   bild(b) { for (const l of b.l) { l.flame = b.k < .03 ? 0 : l.f0 * (.3 + b.k * .8); l.i0 ??= l.int; l.int = l.i0 * clamp(b.k * 1.3); } }
   /** Nachbarn bilden eine Eimerkette */
