@@ -182,7 +182,12 @@ export class Figure {
   sheath(v) { if (this.gurt) this.gurt.visible = !v; for (const k in this.held) this.held[k].m.visible = !v; }
   /** Spieß aufrecht neben dem Körper führen; ruht er (Sitzen, Schlafen), ist er abgelegt */
   speerHalt(ruht, geht) { const w = this.held.w; if (!LANG.includes(w?.kind)) return; w.m.visible = !ruht; if (ruht) return; if (w.m.parent !== this.g) { this.g.add(w.m); w.m.scale.setScalar(1); } w.m.position.set(-.36, 1.24 + (geht ? .1 : 0), .2); w.m.rotation.set(geht ? .1 : .02, 0, geht ? -.05 : .03); this.g.updateMatrixWorld(true); const g = this.g; this.ik('upperarm_r', 'lowerarm_r', 'hand_r', g.localToWorld(V(-.33, 1.2 + (geht ? .1 : 0), .13)), V(-1, -.6, -.7).applyQuaternion(g.quaternion)); }
-  setLod(l) { if (l === this.lod) return; this.lod = l; for (const L of [0, 1]) for (const m of this.meshes[L]) m.visible = L === l; if (this.umhang) this.umhang.mesh.visible = true; }
+  setLod(l) { if (l === this.lod) return; this.lod = l; this.zeig(); }
+  zeig() { const z = !this.zuNah; for (const L of [0, 1]) for (const m of this.meshes[L]) m.visible = z && L === this.lod; if (this.umhang) this.umhang.mesh.visible = z; this.rig.visible = z; }
+  /** Direkt vor der Kamera: Körper ausblenden, die Person bleibt ansprechbar */
+  nah(v) { if (v !== !!this.zuNah) { this.zuNah = v; this.zeig(); } }
+  /** Mantel als bewegten Stoff führen oder wieder einfach */
+  wehe(v) { if (v === !!this.weht) return; this.weht = v; const k = this.zuNah; this.dress({}); if (k) this.zeig(); }
   /** Kopf einem Ziel zuwenden (nach der Animation) */
   look(yaw, pitch, k) { const h = this.bones.Head; if (!h || k < .01) return; const p = h.parent; p.updateWorldMatrix(true, false); const pq = new THREE.Quaternion().setFromRotationMatrix(p.matrixWorld), up = V(0, 1, 0).applyQuaternion(pq.clone().invert()); (this._hq ??= new THREE.Quaternion()).copy(h.quaternion); this._lk = 1; h.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(up, clamp(yaw, -1.1, 1.1) * k)); if (pitch) { const a = this.g.rotation.y + clamp(yaw, -1.1, 1.1) * k; h.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(V(Math.cos(a), 0, -Math.sin(a)).applyQuaternion(pq.invert()), -pitch * k)); } }
   /** Zweigelenk-Kette auf ein Weltziel richten */
