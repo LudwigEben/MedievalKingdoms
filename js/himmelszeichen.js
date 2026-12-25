@@ -26,8 +26,9 @@ export class Himmelszeichen {
     if (this.blick && (this.blick.t -= dt) <= 0) this.blick = null; if (this.blick) this.rufen(dt);
     if (this.an) return this['tu_' + this.an.k](dt, this.an.t += dt, H);
     if ((this.t -= dt) > 0) return; this.t = 2.5; if (!this.frei()) return;
-    if (!H.sonnen && k.day >= 2 && T > AUF + 1.6 && T < 9.6 && k.rain < .05 && (G.S.lvl > 1 || k.day > 2)) return this.los('sonnen');
-    if (H.sonnen && k.day - H.sonnen >= 11 && T > 6.6 && T < 8.6 && k.rain < .05 && R() < .1) return this.los('sonnen');
+    // sonntags nicht: da gehen alle zur Messe
+    if (!H.sonnen && k.day % 7 && k.day >= 2 && T > AUF + 1.6 && T < 9.6 && k.rain < .05 && (G.S.lvl > 1 || k.day > 2)) return this.los('sonnen');
+    if (H.sonnen && k.day % 7 && k.day - H.sonnen >= 11 && T > 6.6 && T < 8.6 && k.rain < .05 && R() < .1) return this.los('sonnen');
     if ((!H.nord && k.day >= 5 || H.nord && k.day - H.nord >= 9 && R() < .06) && (T > 22 || T < 2.4) && k.rain < .05) return this.los('nord');
     if (!H.finster && k.day >= 8 && T > 16 && T < 17.2 && k.rain < .05 && G.S.lvl >= 4) return this.los('finster');
   }
