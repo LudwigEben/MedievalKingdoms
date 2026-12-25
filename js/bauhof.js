@@ -1,6 +1,6 @@
 // Baukasten für Steinbauten: Wände mit Öffnungen, Arkaden, Säulen, Dächer, Treppen, Pforten, Lichtbahnen
 import * as THREE from 'three';
-import { M4, boxG, latheG, wallG } from './build.js'; import { dist2 } from './util.js';
+import { M4, boxG, latheG, wallG, leibung } from './build.js'; import { dist2 } from './util.js';
 const PI = Math.PI;
 /** Säule mit attischer Basis und Würfelkapitell; Ursprung am Fuß */
 const saeulen = {};
@@ -11,7 +11,7 @@ export function saeuleG(h, r = .24) {
   ringe.forEach(([y, f]) => { for (let i = 0; i <= N; i++) { const a = i / N * PI * 2 + PI / 4; P.push(Math.sin(a) * f(a), y, Math.cos(a) * f(a)); uv.push(i / N * r * 6.28 * .5, -y * .5); } }); for (let j = 0; j < ringe.length - 1; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i; ix.push(a, a + 1, a + N + 1, a + 1, a + N + 2, a + N + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); return (saeulen[k] = g);
 }
 /** Bogenreihe über Stützen: Wandfläche von y0 bis y1 mit n halbrunden Ausschnitten */
-export function bogenG(L, y0, y1, n, w, th, s = .33) { const sh = new THREE.Shape(), a = -L / 2, t = L / n; sh.moveTo(a, y0); for (let i = 0; i < n; i++) { const m = a + t * (i + .5); sh.lineTo(m - w / 2, y0); sh.absarc(m, y0, w / 2, PI, 0, true); } sh.lineTo(a + L, y0); sh.lineTo(a + L, y1); sh.lineTo(a, y1); const g = new THREE.ExtrudeGeometry(sh, { depth: th, bevelEnabled: false, curveSegments: 9 }); g.translate(0, 0, -th / 2); const U = g.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) * s, -U.getY(i) * s); return g; }
+export function bogenG(L, y0, y1, n, w, th, s = .33) { const sh = new THREE.Shape(), a = -L / 2, t = L / n; sh.moveTo(a, y0); for (let i = 0; i < n; i++) { const m = a + t * (i + .5); sh.lineTo(m - w / 2, y0); sh.absarc(m, y0, w / 2, PI, 0, true); } sh.lineTo(a + L, y0); sh.lineTo(a + L, y1); sh.lineTo(a, y1); const g = new THREE.ExtrudeGeometry(sh, { depth: th, bevelEnabled: false, curveSegments: 9 }); g.translate(0, 0, -th / 2); const U = g.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) * s, -U.getY(i) * s); return leibung(g, s); }
 /** Fläche mit Bild (0..1 je Wiederholung) */
 export function bildG(w, h, nx = 1, ny = 1) { const g = new THREE.PlaneGeometry(w, h, 1, 1), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * nx, 1 - (1 - u.getY(i)) * ny); return g; }
 export class Bau {
