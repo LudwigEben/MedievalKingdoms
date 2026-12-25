@@ -63,6 +63,7 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Enten und Schwäne** (`js/wasservoegel.js`): zwölf Plätze an Fluss, Weihern und Rhein. Enten gründeln, fliehen, fliegen als Schwarm auf, kreisen und landen; Schwäne stellen die Flügel auf. Kielwasser (auch hinter dem Schwimmer) und Regenringe liegen im Wasser-Shader. Prüfung: `tests/wasservoegel.mjs`.
 - **Kähne und Nikolausinsel** (`js/kahn.js`, `js/orte/rheinufer.js`): drei Kähne (Rheinufer bei Laurissa, Fischerhaus Lindenau, Oberlauf), Rudern auf Rhein und Lindach auch unter der Brücke hindurch, Laterne bei Nacht mit Lichtbahnen auf dem Wasser. Insel im Rhein mit Kapelle, nur im Kahn erreichbar, eigene Karte am Westrand. Prüfung: `tests/kahn.mjs`.
 - **„Das Licht auf dem Wasser“** (`js/geschichten/hort.js`): Schatzgräber, Fischer und ein Licht auf der Insel; Rettung im Sturm, bei der einer nicht ruft; Lichterabend auf dem Rhein, danach jeden Samstag; Wettrudern gegen Gisla. Prüfung: `tests/hort.mjs`.
+- **Wald und Fernsicht**: Buchen und Tannen aus eigener Erzeugung (`js/baeume.js`, Zeichnungen mit `tools/laub.mjs`) ersetzen die Kiefern, Birken sind sommergrün. Laub mit weichen Kanten (`alphaToCoverage`) und gleichbleibender Dichte in der Ferne (`laubTafel`). Dunst von Gelände, Bäumen und Bergen folgt derselben Formel. Streifen in der Umgebungsverdeckung beseitigt (`js/post.js`).
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
 
 ## Offen
