@@ -81,6 +81,10 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 - **Umhang der Spielfigur** (`js/umhang.js`): Stoffphysik mit Punktgitter 17×16, Wind, Körper, Pferd, Boden, Wasser. Reisekleidung hat einen Umhang in der Farbe der Figur, das Knappenkleid einen Kittel (`kittel`, `mantel` in `js/held.js`). Andere Figuren behalten den einfachen Umhang.
 - **Bogen und Köcher** (`js/bogen.js`): Eibenbogen mit Ledergriff, Hornkerben und Sehne, biegt sich beim Spannen; Köcher an der Hüfte.
 - **Haar**: runde Kopfform in der Beleuchtung statt einzelner Kerben (`js/haarpracht.js`).
+- **Mäntel anderer Personen**: Bis zu drei Männer in der Nähe tragen ihren Mantel ebenfalls als bewegten Stoff (`maentel` in `js/umhang.js`), Sitzende nicht.
+- **Hochsitz** im Burgsaal: gedrechselt, Brokat und Falkentuch; der Graf sitzt jetzt wirklich darauf.
+- **Fenster**: geölte Haut mit Flecken und Adern; nachts Kerzenschein, Flackern und wandernde Schattenrisse der Bewohner (Material `pergament`).
+- **Blumen** (`js/orte/blumen.js`): Fensterkästen, Rosenstöcke und Rundbeete im Kreuzgang. Eigene Zufallsfolgen, damit die übrige Welt unverändert bleibt.
 - **Alle Aufgabenstufen** lassen sich einzeln betreten, speichern und laden: `tests/stufen.mjs`.
 
 ## Offen
