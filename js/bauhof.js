@@ -1,5 +1,5 @@
 // Baukasten für Steinbauten: Wände mit Öffnungen, Arkaden, Säulen, Dächer, Treppen, Pforten, Lichtbahnen
-import * as THREE from 'three';
+import { heuberg } from './orte/heu.js'; import * as THREE from 'three';
 import { M4, boxG, latheG, wallG, leibung } from './build.js'; import { dist2 } from './util.js';
 const PI = Math.PI;
 /** Säule mit attischer Basis und Würfelkapitell; Ursprung am Fuß */
@@ -49,6 +49,8 @@ export class Bau {
   pult(x0, z0, x1, z1, y0, y1, hoch, o = {}) { const X = hoch === 'n' || hoch === 's', w = X ? z1 - z0 : x1 - x0, l = X ? x1 - x0 : z1 - z0, u = o.ueber ?? .4, a = Math.atan2(y1 - y0, w), sl = w / Math.cos(a) + u, ry = { n: 0, s: PI, w: PI / 2, o: -PI / 2 }[hoch]; this.add(boxG(l + (o.gu ?? 0) * 2, .15, sl, .4, false), o.mat || 'shingle', this.F.M.clone().multiply(M4((x0 + x1) / 2, 0, (z0 + z1) / 2, ry)).multiply(M4(0, (y0 + y1) / 2 - Math.sin(a) * u / 2 + .05, Math.cos(a) * u / 2, 0, 1, a)), { tint: o.tint }); }
   boden(x0, z0, x1, z1, y, o = {}) { const w = x1 - x0, d = z1 - z0, k = o.dick ?? .1; this.add(boxG(w, k, d, o.s || .4, !o.unten), o.mat || 'flag', this.F.m((x0 + x1) / 2, y - k, (z0 + z1) / 2), { noShadow: !o.schatten, tint: o.tint }); if (o.fest !== false) this.W.flat(this.F, (x0 + x1) / 2, (z0 + z1) / 2, w / 2, d / 2, y, 0, o.surf || 'stone'); }
   /** Zwischendecke mit Balken; darüber begehbar */
+  /** Aufgeschüttetes Strohlager */
+  schuettung(w, h, l, x, y, z, ry = 0, tint = [.8, .76, .68]) { this.add(heuberg(w, l, h, Math.abs((x * 71 + z * 37 + w * 9) | 0) + 2, 150), 'heu', this.F.m(x, y, z, ry), { tint, uv: 1 }); }
   decke(x0, z0, x1, z1, y, o = {}) { const w = x1 - x0, d = z1 - z0; this.box(w, .1, d, o.mat || 'plank', (x0 + x1) / 2, y - .1, (z0 + z1) / 2, 0, { tint: o.tint || [.7, .66, .6], s: .5 }); const X = w < d, n = Math.floor((X ? d : w) / 1.6); if (o.balken !== false) for (let i = 1; i < n; i++) { const p = i / n; X ? this.box(w, .2, .18, 'beam', (x0 + x1) / 2, y - .3, z0 + d * p) : this.box(.18, .2, d, 'beam', x0 + w * p, y - .3, (z0 + z1) / 2); } if (o.oben) this.W.flat(this.F, (x0 + x1) / 2, (z0 + z1) / 2, w / 2, d / 2, y, 0, 'wood'); if (o.kam !== false) this.W.solid(this.F, (x0 + x1) / 2, (z0 + z1) / 2, w / 2, d / 2, y - .1, y - .02); }
   /** Gerade Treppe: läuft von (x,z) in Richtung ry (0 = +z) um l Meter und steigt h */
   treppe(x, z, ry, b, l, h, y = 0, mat = 'flag') { const n = Math.max(2, Math.round(h / .19)), c = Math.cos(ry), s = Math.sin(ry); for (let i = 0; i < n; i++) { const t = (i + .5) / n * l; this.box(b, (i + 1) / n * h, l / n + .01, mat, x + s * t, y, z + c * t, ry); } this.W.flat(this.F, x + s * l / 2, z + c * l / 2, b / 2, l / 2, y, h, mat === 'plank' ? 'wood' : 'stone', ry); }
