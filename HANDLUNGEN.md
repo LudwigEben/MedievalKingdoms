@@ -2,7 +2,7 @@
 
 Zu Rückmeldung 1, Punkt B.6. Grundsatz: Die Figur tritt heran, dreht sich zum Gegenstand, greift auf seine wahre Höhe, und erst die Berührung wirkt. Wer während einer Handlung den Laufknopf neu drückt, bricht sie ab. Im Kampf wirkt alles sofort.
 
-Technik: `js/tun.js` (Abläufe), `js/griff.js` (Anfassen, Pferd, Kahn, Truhen, Türen), `js/arbeit.js` (Werkzeuge, Essen), `js/eimer.js` (Wasser). Welche Beschriftung welchen Ablauf bekommt, steht in `REIHE` in `js/griff.js`; einzelne Gegenstände können mit `griff` und `hoch` abweichen. Prüfung: `tests/griffe.mjs`.
+Technik: `js/tun.js` (Abläufe), `js/griff.js` (Anfassen, Pferd, Kahn, Truhen, Türen), `js/arbeit.js` (Werkzeuge, Essen), `js/eimer.js` (Wasser), `js/ruhe.js` (Sitzen, Schlafen), `Halten` in `js/tun.js` (etwas festhalten und dabei beweglich bleiben). Welche Beschriftung welchen Ablauf bekommt, steht in `REIHE` in `js/griff.js`; einzelne Gegenstände können mit `griff` und `hoch` abweichen. Prüfung: `tests/griffe.mjs`.
 
 Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüflauf abgesichert.
 
@@ -45,7 +45,9 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Pferd losbinden | mit beiden Händen den Knoten lösen | 1,5 s | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
-| Hinsetzen, schlafen, klettern, schwimmen, Schlitten, Eislauf, Hund versorgen, Pferd füttern | eigene ältere Abläufe | – | früher geprüft |
+| Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |
+| Schlafen | ans Bett gehen, auf die Kante setzen, umlegen, zudecken; morgens über die Kante wieder auf die Füße | 5 s, morgens 3 s | ja |
+| Klettern, schwimmen, tauchen, Schlitten, Eislauf, Hund kraulen, Pferd füttern | eigene Abläufe aus früheren Aufträgen | – | ja, damals |
 | Handeln, Gespräche, Würfeln, Warten | Fenster oder Zeitsprung, kein Griff | – | – |
 
 ## Noch offen
