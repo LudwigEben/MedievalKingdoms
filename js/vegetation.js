@@ -25,6 +25,8 @@ vec2 ip=instanceMatrix[3].xz;vH=fract(sin(dot(floor(ip*7.),vec2(12.98,78.23)))*4
 #endif`); }
   /** Von Bibern freigefressene Stellen */
   hell(x, z) { return this.licht?.some(([a, b, r]) => (x - a) ** 2 + (z - b) ** 2 < r * r); }
+  /** Hat sich der Boden geändert, wächst das Kraut ringsum neu auf */
+  frisch(x, z, r) { for (let i = Math.floor((x - r + HALF) / ZELLE); i <= (x + r + HALF) / ZELLE; i++) for (let j = Math.floor((z - r + HALF) / ZELLE); j <= (z + r + HALF) / ZELLE; j++) this.Z.delete(i * 128 + j); }
   zelle(i, j) {
     const key = i * 128 + j; let Z = this.Z.get(key); if (Z) return Z; if (this.neu <= 0) return null; this.neu--; Z = {}; this.Z.set(key, Z); const T = this.t, S = T.S, R = rng(key * 7919 + 13), x0 = i * ZELLE - HALF, z0 = j * ZELLE - HALF; if (i < 0) return this.inselZelle(Z, x0, z0, R); if (j < 0 || i > 52 || j > 52) return Z;
     const put = (n, x, z, s, rx = 0) => { if (Math.abs(x) > HALF - 2 || Math.abs(z) > HALF - 2 || this.hell(x, z)) return; const k = T.idx(x, z); if (T.bau[k]) return; (Z[n] ??= []).push(x, z, s, ...m4.compose(p3.set(x, T.height(x, z) - .03, z), q.setFromEuler(eu.set(rx, R() * 6.28, 0, 'YXZ')), s3.setScalar(s)).elements); };

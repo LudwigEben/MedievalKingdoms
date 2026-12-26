@@ -63,6 +63,12 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Dem Bären Hut und Mantel anziehen | er steht auf und hält still | Filmszene | ja |
 | Handtrommel schlagen | linke Hand hält den Rahmen, die rechte schlägt | Filmszene | ja |
 | Nasenring aufbiegen | Zange in der Hand; man drückt nur beim Ausatmen, der Ring öffnet sich in drei Schritten sichtbar | 10–15 s | ja |
+| Katze streicheln | herantreten, in die Hocke, Hand an den Kopf, zweimal über den Rücken bis zum Schwanz; sie schließt die Augen und schnurrt | 6 s | ja |
+| Riegel nach Abbundzeichen aussuchen, zu zweit einsetzen | Zeichen am Pfosten ansehen, sechs Riegel im Gras durchgehen; jeder fasst ein Ende mit beiden Händen, gemeinsam absenken; der falsche steht sichtbar schief und passt nicht | je 5–10 s | ja |
+| Gebinde aufrichten | zwei Reihen an zwei Seilen, Zug auf Zuruf; wer zu früh oder zu spät zieht, bringt nichts; ein Seil springt ab und muss gehalten werden | je 20–30 s | ja |
+| Holznagel einschlagen | Nagel mit der Linken halten, drei Schläge mit dem Klopfholz, er rückt mit jedem Schlag tiefer | Filmszene | ja |
+| Glut schöpfen, tragen, anblasen, ausschütten | hocken, dreimal vom Herd in den Topf greifen, mit beiden Händen heben; Laufen und Regen kühlen aus; zum Blasen den Topf vor den Mund heben | 7 s, dann laufend | ja |
+| Türen am versetzten Haus | Blatt schwingt um die Angel, geschlossen versperrt es den Weg | 0,6 s | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |
