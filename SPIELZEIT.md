@@ -1,15 +1,15 @@
 # Spielzeit: Schätzung
 
-Stand: 26.12.2026, mit den Geschichten „In andere Länder“, „Das Rad, das nachts läuft“, „Das Grab, das nicht einsinkt“ und „Glaubt dem Boten“. Gerechnet mit `node tools/spielzeit.mjs`, das Aufgaben, Stufen, Wege und Wörter aus dem Spiel selbst zählt.
+Stand: 26.12.2026, mit den Geschichten „In andere Länder“, „Das Rad, das nachts läuft“, „Das Grab, das nicht einsinkt“, „Glaubt dem Boten“ und „Vier Schritte links“. Gerechnet mit `node tools/spielzeit.mjs`, das Aufgaben, Stufen, Wege und Wörter aus dem Spiel selbst zählt.
 
 **Kein Mensch hat das Spiel bisher ganz durchgespielt.** Die Zahlen sind gerechnet, nicht gemessen. Deshalb stehen überall Spannen.
 
 | Teil | Umfang | Zügig | Gründlich |
 |---|---|---|---|
 | Haupthandlung | 10 Aufgaben, 67 Stufen, 21 700 Wörter | 2½ h | 5½ h |
-| Nebengeschichten | 55 Aufgaben, 196 Stufen, 66 800 Wörter | 8 h | 17½ h |
+| Nebengeschichten | 56 Aufgaben, 202 Stufen, 70 600 Wörter | 8½ h | 18½ h |
 | Freies Erkunden | siehe unten | 2 h | 8 h |
-| **Zusammen** | | **rund 12½ h** | **rund 31½ h** |
+| **Zusammen** | | **rund 13 h** | **rund 32 h** |
 
 Ein einzelner Durchgang, der die meisten Nebengeschichten mitnimmt, dürfte bei 15 bis 20 Stunden liegen.
 

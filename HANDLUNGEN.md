@@ -58,6 +58,11 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Brief vorlesen | Blick aus den eigenen Augen auf das Blatt; der Finger führt Zeile für Zeile, das Gegenüber antwortet dazwischen; weglassen oder freundlicher sagen ist möglich | laufend | ja |
 | Bahre zu zweit tragen | je eine Stange in jeder Hand, 0,9 m/s | Filmszene | ja |
 | Pferd losbinden | mit beiden Händen den Knoten lösen | 1,5 s | ja |
+| Bären füttern (Brot in der offenen Hand) | im Gras sitzen, Blick aus den eigenen Augen; wer hinsieht, dem bleibt er fern; mit gesenktem Blick kommen erst Tatzen, dann die Nase ins Bild, er nimmt das Brot mit den Lippen | 30–40 s | ja |
+| Bären führen | er geht neben einem her, sitzt, wenn man wartet, legt sich, wenn man sich duckt; zu Pferd kommt er nicht mit | laufend | ja |
+| Dem Bären Hut und Mantel anziehen | er steht auf und hält still | Filmszene | ja |
+| Handtrommel schlagen | linke Hand hält den Rahmen, die rechte schlägt | Filmszene | ja |
+| Nasenring aufbiegen | Zange in der Hand; man drückt nur beim Ausatmen, der Ring öffnet sich in drei Schritten sichtbar | 10–15 s | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |

@@ -31,7 +31,7 @@ export class UI {
   nachlese(r) { r.innerHTML = ''; r.append(el('div', 'sec', 'Zuletzt gesagt')); const L = this.gesagt || []; if (!L.length) r.append(el('p', 'dim', 'Bisher hat niemand etwas gesagt.')); for (const [n, t] of [...L].reverse()) { const p = el('p'); if (n) p.append(el('b', '', n + ': ')); p.append(t); r.append(p); } }
   /** Zuruf im Spiel: steht, solange man ihn liest; der nächste wartet, bis der vorige gelesen sein kann. nebenbei: Gerede am Weg, tritt hinter Wichtigem zurück */
   bark(p, t, nebenbei) {
-    const b = $('#bark'), Q = this.rufe ??= [], jetzt = performance.now(); if (this.app.G?.regie.auto === 1) { Q.length = 0; clearTimeout(this.bk); this.bk = 0; } if (nebenbei && (Q.length || jetzt < (this.bkBis || 0))) return; if (Q.length > 5) Q.shift(); Q.push([p.n, t]); this.merke(p.n, t);
+    const b = $('#bark'), Q = this.rufe ??= [], jetzt = performance.now(); if (this.app.G?.regie.auto === 1) { Q.length = 0; clearTimeout(this.bk); this.bk = 0; } if (nebenbei && (Q.length || jetzt < (this.bkBis || 0))) return; if (Q.length > 5) Q.shift(); const wer = p.n || 'Ihr'; Q.push([wer, t]); this.merke(wer, t);
     const zeig = () => { const z = Q.shift(); if (!z) { b.classList.remove('on'); this.bkBis = 0; this.bk = 0; return; } const d = Math.max(3200, 1500 + z[1].length * 64); b.innerHTML = ''; b.append(el('b', '', z[0] + ': '), z[1]); b.classList.add('on'); this.bkBis = performance.now() + d; this.bk = setTimeout(zeig, d); };
     b.onclick = () => { clearTimeout(this.bk); zeig(); }; if (!this.bk) zeig();
   }
