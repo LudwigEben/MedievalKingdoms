@@ -162,3 +162,13 @@ Nur Suchauszüge, keine Volltexte.
 - **Heiligtum unter dem Felsenmeer, Spiegelbahn, Strahlenkrone:** erfunden. Für eine Lichtführung in Dieburg oder Ladenburg wurde kein Beleg gefunden.
 - **Mühlespiel:** im Mittelalter verbreitet, eingeritzte Bretter mit drei Quadraten sind gefunden. **belegt**, ein Fund von 1184 aus der Gegend ist **ungeprüft**.
   [Taflgeschichte](https://leikmot.net/deutsch/dMuehle.html)
+
+## 11. Kamele
+
+Nur Suchauszüge, keine Volltexte.
+
+- **Kamele als Geschenk:** Heinrich der Löwe erhielt 1172 auf der Rückreise aus dem Heiligen Land vom Sultan von Ikonium, Kilidsch Arslan II., Gewänder, gezäumte Pferde, Zelte und Kamele (nach Arnold von Lübeck). **belegt**
+  [Braunschweiger Dom, Pilgerreise](https://braunschweigerdom.de/public/img/ueberdom/geschichte/die_pilgerreise_heinrichs_des_loewen.pdf)
+- **Ein Kamel im Troß des Kaisers auf der Maaraue 1184:** erfunden. Belegt sind Kamele am Hof erst bei Friedrich II.
+- **Pferde scheuen vor Kamelen:** Herodot 1,80. **belegt**
+  [Battle of Thymbra](https://www.worldhistory.org/Battle_of_Thymbra/)

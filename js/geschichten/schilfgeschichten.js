@@ -34,7 +34,7 @@ const ringe = {
     }
     hinweis(k) { const G = this.G, D = this.D; if (D['h_' + k]) return; D['h_' + k] = 1; G.xp(25); const n = ['reimund', 'marten', 'steg', 'truhe', 'walpurg'].filter(q => D['h_' + q]).length; if (k !== 'jost') G.ui.note(k === 'truhe' ? 'Der Beweis: das halbe Siegel' : `Hinweise gegen Brun: ${n}`, 'gut'); }
     takt2() { const G = this.G, t = G.E.sky.time, u = t > 12 ? t - 20.6 : t + 3.4; if (this.steg) return; if (G.E.sky.day - (this.D.nacht ??= G.E.sky.day) > 1 || t > 5 && t < 20) return this.zumSteg(); const nah = this.d(SL.x, SL.z) < 70; if (nah && !G.talkTo && !G.regie.S) G.ui.lage('Bis zum Morgengrauen', clamp(1 - u / 8.4), ''); this.lg = nah; }
-    zumSteg() { const G = this.G; if (this.steg) return; this.steg = 1; G.ui.lage(null); G.talkEnd?.(); G.fest('Der letzte Steg'); this.weiter(3); }
+    zumSteg() { const G = this.G; if (this.steg || G.regie.S || G.talkTo || G.pl.combat > 0 || G.pl.dead || G.gesch.L.some(a => a !== this && a.sperrt)) return; this.steg = 1; G.ui.lage(null); G.talkEnd?.(); G.fest('Der letzte Steg'); this.weiter(3); }
     // ---------- 3: Der letzte Steg
     an3() {
       const G = this.G, D = this.D; this.steg = 1; G.leise(() => {

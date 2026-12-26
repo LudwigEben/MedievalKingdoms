@@ -36,7 +36,7 @@ export class Ablauf extends Geschichte {
   get sperrt() { return this.st === 2; }
   get A() { return this.D.arbeit ??= {}; }
   // ---------- 1: Vorbereitung und Lager
-  an1() { for (const k in ARBEIT) if (this.A[k]) this.werk(k); else this.stelle(k); this.ex(-142.6, 91.4, () => Object.keys(this.A).length >= 3 ? 'Das Zeichen geben und auf die Nacht warten' : 'Schon jetzt auf die Nacht warten', () => this.G.leise(() => this.weiter(2)), { r: 2.4, pr: .4 }); this.lager(); }
+  an1() { for (const k in ARBEIT) if (this.A[k]) this.werk(k); else this.stelle(k); this.ex(-142.6, 91.4, () => Object.keys(this.A).length >= 3 ? 'Das Zeichen geben und auf die Nacht warten' : 'Schon jetzt auf die Nacht warten', () => this.G.leise(() => this.weiter(2)), { r: 2.4, pr: .4, wenn: () => this.st === 1 }); this.lager(); }
   bleibt4 = 1; bleibt5 = 4;
   an4(alt) { if (alt !== 1) this.lager(); } an5(alt) { if (alt !== 4) this.lager(); }
   stelle(k) { const a = ARBEIT[k], e = this.ex(a.x, a.z, a.n, () => { const G = this.G, n = Object.keys(this.A).length; if (n >= 3) return G.ui.note('Dafür reicht der Tag nicht mehr', 'schlecht'); G.pl.gesture('interact', 1.1, 1.2); G.leise(() => { this.A[k] = 1; this.exweg(e); this.werk(k); if (G.E.sky.time < 17) this.K.uhr(Math.min(19, Math.max(G.E.sky.time, 8) + 3)); G.xp(20); G.ui.banner(a.n, a.t); }); }, { r: 2.6, wenn: () => this.st === 1 }); }
@@ -104,5 +104,5 @@ export class Ablauf extends Geschichte {
     this.K.szene([{ d: 2.2, zu: 1, v: [o(-140, 90, 3)], a: [o(-153, 104, 3)] }, { d: 5.6, auf: 1, titel: 1, t: 'Der Morgen am Grubenhof', v: [o(-136, 90, 5), o(-139, 92, 4)], a: [o(-153, 106, 2)], fov: [50, 42], los: s => { this.K.uhr(6.4, 'klar'); if (!s) G.A.play('birds', { v: .3 }); } }, { d: 2, v: [o(-139, 92, 4)], a: [o(-153, 106, 2)], fov: 42, zu: 1, t: verl ? 'Es riecht nach nassem Rauch. Aber alle leben.' : 'Der Handschuh hängt noch am Tor. Heinrich nimmt ihn ab und benutzt ihn zum Melken.' }], () => { this.schl = 0; this.fass = null; this.gemeldet = 0; G.heinrich.szene = 0; G.heinrich.hidden = false; G.pl.place(-148.6, 97, 0); G.pl.cam.init = 0; this.aus(verl ? 'verbrannt' : 'gehalten', w); }, 'm_still');
   }
   an3() { const G = this.G; G.heinrich.szene = 0; G.heinrich.hidden = false; }
-  tod() { const G = this.G; G.musik = undefined; G.ui.lage(null); G.glut.leer(); G.heinrich.szene = 0; G.heinrich.hidden = false; this.schl = 0; this.fass = null; if (this.st === 2) this.G.setQ('fehde', 1); this.st = undefined; }
+  tod() { const G = this.G; G.musik = undefined; G.ui.lage(null); G.glut.leer(); G.heinrich.szene = 0; G.heinrich.hidden = false; this.schl = 0; this.fass = null; if (this.st === 2) this.G.setQ('fehde', 1); G.gesch.neu(this); }
 }

@@ -19,7 +19,7 @@ Alle Dateien liegen lokal im Projekt, es gibt keine Hotlinks. CC0 verlangt keine
 | `waren.glb` | Food Apple 01, Food Pears Asian 01, Yellow Onion, Wicker Basket 01/02, Ceramic Pot, Jug 01, Wooden Bowl 01, Wooden Bucket 01, Wine Barrel 01 | Poly Haven | CC0 1.0 | github.com/zuujis-cc0/polyhaven-models-* |
 | `trees.glb` | mit ez-tree 1.1.0 erzeugte Bäume | Bibliothek: Daniel Greenheck | MIT (`vendor/LIZENZ-ez-tree.txt`) | npm |
 
-Eigene Arbeiten: Gelände, Burg-, Brücken- und Ruinengeometrie, Helme, Rund- und Wappenschild, Umhänge, Kutten, Schürzen, Hauben und Kragen, Sattel, Gruft, Zielscheiben, Kräuter und Pilze, Brot und Käse, Fernberge, Gegenstandssymbole, Oberfläche, Texte und Code.
+Eigene Arbeiten: Tanzbär, Katze und Kamel (`baer.bin`, `katze.bin`, `kamel.bin`, erzeugt mit den gleichnamigen Werkzeugen in `tools/`), das Pergament des Reisebuchs (`assets/tex/pergament.webp`, erzeugt mit `tools/pergament.py`) samt gemalten Anfangsbuchstaben, Gelände, Burg-, Brücken- und Ruinengeometrie, Helme, Rund- und Wappenschild, Umhänge, Kutten, Schürzen, Hauben und Kragen, Sattel, Gruft, Zielscheiben, Kräuter und Pilze, Brot und Käse, Fernberge, Gegenstandssymbole, Oberfläche, Texte und Code.
 
 ## Texturen (`assets/tex/`)
 

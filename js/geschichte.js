@@ -1,5 +1,5 @@
 // Grundlage einer Geschichte: Bühne mit Zustand im Spielstand
-import * as THREE from 'three'; import { Buehne } from './bausteine.js';
+import { schlusswort } from './reisebuch.js'; import * as THREE from 'three'; import { Buehne } from './bausteine.js';
 const V3 = THREE.Vector3;
 export class Geschichte extends Buehne {
   get D() { return (this.G.S.g ??= {})[this.id] ??= {}; }
@@ -14,5 +14,5 @@ export class Geschichte extends Buehne {
   stell(x, z, ry, y) { const p = this.G.pl; if (p.mount) p.absitzen(true); p.place(x, z, ry, y); p.cam.yaw = ry; p.cam.init = 0; p.speed = 0; p.combat = 0; p.ziehT = 0; p.f.steck(true); p.f.an.base('idle', 0); }
   abraeum(...L) { for (const s of L) { s?.weg?.(); this.fig = this.fig.filter(q => q !== s); } }
   weiter(st) { this.G.setQ(this.id, st); }
-  ende(text, o = {}) { const G = this.G; G.setQ(this.id, 99); if (o.xp) G.xp(o.xp); if (o.gold) G.gold(o.gold); if (text) G.ui.banner(o.titel || 'Ausgang', text); }
+  ende(text, o = {}) { const G = this.G; schlusswort(G.S, this.id, text); G.setQ(this.id, 99); if (o.xp) G.xp(o.xp); if (o.gold) G.gold(o.gold); if (text) G.ui.banner(o.titel || 'Ausgang', text); }
 }

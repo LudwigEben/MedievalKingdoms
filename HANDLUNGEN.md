@@ -87,6 +87,17 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Eisen prüfen | Finger in die Wasserschale, Tropfen auf das Eisen: er tanzt, dampft oder bleibt liegen, je nach Hitze; Wachs läuft auseinander oder bleibt stumpf; die Hand darüber spürt die Wärme. Die Farbe des Eisens folgt der Temperatur | je 2 s | ja |
 | Eisen neun Schritte tragen | die eigene Hand schließt sich darum, jeder Schritt wird einzeln gesetzt; ist es noch zu heiß, wird das Bild rot, die Hand zittert und geht schließlich von selbst auf | 8–15 s | ja |
 | Verbundene Hand | Leinenwickel mit Siegel, drei Tage sichtbar; Schläge sind schwächer, Schwimmen und Kämpfen schaden der Wunde, Honig hilft | drei Spieltage oder auf der Bank | ja |
+| Stein aus der Klaue lösen | der Schafsfuß liegt in der linken Hand, das Messer in der rechten; langsames Wiegen lockert den Stein, hastiges lässt das Schaf zucken | 15–40 s | ja |
+| Sich einem scheuen Tier nähern | gehen, solange es kaut, stehen, wenn es aufhört; von hinten tritt es aus, vor Laufschritt weicht es | 20–60 s | ja |
+| In die Nüstern atmen | flache Hand unter das Maul, Finger halten und rechtzeitig loslassen; zu viel Luft, und es spuckt | 10–25 s | ja |
+| Zeltplane losbinden | beide Hände an den Knoten; Stange und Stoffbahnen fallen und bleiben liegen, der falsche Knoten hält | je 4 s | ja |
+| Wunde waschen | Eimer am Ufer füllen, abstellen, Lappen dreimal eintauchen und auswaschen | 12 s | ja |
+| Kamel knien lassen, aufsitzen, absitzen | auf „ch, ch, ch“ knickt es vorn, dann hinten ein; beim Aufstehen kommt es hinten zuerst hoch, man lehnt sich zurück und dann vor, sonst fällt man ins Gras | 4–8 s | ja |
+| Kalb zur Welt bringen | Strick über beide Fesseln, mit der Wehe ziehen, in der Pause nachlassen; Maul auswischen, Halm in die Nase, mit Stroh abreiben | 2–4 min | ja |
+| Schaf umdrehen | in die Wolle greifen, aufschaukeln, über den Rücken rollen, stützen, bis die Beine tragen; zu früh losgelassen fällt es | 20–40 s | ja |
+| Grenzstein wälzen | zu zweit in die Knie gehen, unter die Kante fassen, kippen, Stück für Stück bis in die Grube; dann aufrichten, gerade halten, Erde feststampfen | 1–2 min | ja |
+| Futter auslegen | hocken, ein Stück aus dem Beutel vor sich ins Gras legen | 2 s | ja |
+| Stein springen lassen | Kiesel aufheben, in der Hand prüfen, aus der Hüfte werfen; Tempo, Winkel und Form entscheiden, wie oft er springt | 10 s je Wurf | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |

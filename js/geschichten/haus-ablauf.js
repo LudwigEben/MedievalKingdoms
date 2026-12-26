@@ -83,7 +83,7 @@ class Glut extends Halten {
 export class Ablauf extends Geschichte {
   get darf() { return da(this.G); } get sperrt() { return !!this.film || !!this.abb || !!this.ri; } h0(x, z) { return this.G.E.terrain.height(x, z); }
   start() { const G = this.G; setzeG(G); this.leeren(); this.abbau(); if (G.has('gluttopf')) G.take('gluttopf', 1); }
-  leeren() { this.film = this.abb = this.ri = 0; this.kf = null; this.fort2 = 0; this.bertaWeg = 0; this.spOk = 0; this.be = null; this.we = this.hi = null; this.trag = null; this.stE = null; }
+  leeren() { this.film = this.abb = this.ri = 0; this.kf = null; this.fort2 = 0; this.bertaWeg = 0; this.spOk = 0; this.be = null; this.we = this.hi = null; this.trag = null; this.stE = this.siEx = null; }
   abbau() { this.Ha?.weg(); this.Ha = null; this.sig = null; this.wald?.(); this.wald = null; this.kz?.weg(); this.kz = null; }
   fort() { const w = this.film || this.abb || this.ri; this.abb?.weg?.(); this.ri?.weg?.(); this.trag?.weg?.(); const p = this.G.pl; if (w && p?.state === 'geste') p.state = 'frei'; this.G.ui?.lage?.(null); super.fort(); this.leeren(); }
   zielHin(z) { const s = this.G.E.world.spots.hs_ziel; s.x = z.x; s.z = z.z; s.y = this.h0(z.x, z.z); }

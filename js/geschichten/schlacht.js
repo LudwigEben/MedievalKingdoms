@@ -18,7 +18,7 @@ export const schlacht = {
     get sperrt() { return this.st > 0 && this.st < 99; }
     fort() { super.fort(); const G = this.G; this.H?.weg(); this.H = null; this.OL = this.RL = null; this.filmt = 0; this.an_ = 0; this.V = this.HV = this.I = this.B = this.VO = this.W = null; if (this.nebel) { G.E.sky.nebelPlus = 0; this.nebel = 0; } G.ui?.lage?.(null); if (this.weg0) { for (const p of this.weg0) p.hidden = false; this.weg0 = null; } }
     film(L, ende, musik) { this.filmt = 1; this.K.szene(L, () => { this.filmt = 0; ende?.(); }, musik); }
-    tod() { this.G.musik = undefined; }
+    tod() { this.G.gesch.neu(this); }
     beginn(wo) { const G = this.G; this.D.wo = wo; const k = kraefte(G); this.D.o = k.o; this.D.r = k.r; G.setQ('schlacht', 1); }
     // ---------- Aufstellung
     /** Beide Heere; phase 1: in Reihen, 2: Flügel im Handgemenge, 3: Entscheidung */
@@ -152,7 +152,7 @@ export const schlacht = {
           { d: 6.6, v: [this.K.o(M[0] - 20, M[1] + 22, 2.2), this.K.o(M[0] - 8, M[1] + 20, 2.4)], a: [this.K.o(M[0] - 6, M[1] + 32, 1.2), this.K.o(M[0] + 8, M[1] + 32, 1.2)], fov: [48, 44], t: o ? 'Es wird nicht gejubelt. Die Männer gehen über die Wiese und rufen Namen. Manchmal antwortet einer.' : 'Sie haben gewonnen und wissen nicht, wie das geht. Einer fängt an zu singen. Er hört wieder auf. Er sucht seinen Bruder.' },
           o ? this.gross(wer, 'Wezilo', '(Er setzt sich neben Euch, schwer wie ein Sack.) Der Rechner aus dem Ried lag am Bach. Reimund. Er hatte seine Liste in der Hand. Vierzig Namen. Er hat noch angefangen, sie durchzustreichen. Er ist bis elf gekommen.', { d: 11, w: .4 }) : sen ? { d: 8.4, v: [() => new V3(wer.p.x + 3, wer.p.y + 1.3, wer.p.z + 3.4), () => new V3(wer.p.x + 2.2, wer.p.y + 1.2, wer.p.z + 2.6)], a: [() => new V3(wer.p.x, wer.p.y + .9, wer.p.z)], fov: [42, 34], t: 'Ida gräbt. Sie hat es geschworen. Der Mann hieß Kaspar, er kam aus Lindenau, er hatte sechs Kinder und eine Sau. Niemand darf ihr helfen.' } : this.gross(wer, 'Ida', 'Vierzig. Ich habe gezählt. Einunddreißig. Ich habe noch einmal gezählt. (Sie hält die Hände, als trüge sie etwas.) Es bleibt bei einunddreißig.', { d: 8 }),
           { d: 6.4, zu: 1, v: [new V3(282, 66, 32), new V3(296, 70, 20)], a: [new V3(340, 68, -30), new V3(338, 72, -32)], fov: [46, 34], t: 'Im Osten, hoch über dem Wald, brennt auf dem Burcheldon ein Licht. Nur eins. Jemand ist nach Hause gekommen.', los: s => { if (!s) { G.A.play('horn', { v: .3, rate: .7 }); this.licht(335.6, -33.6, 75.4, { abs: 1, flame: 1, int: 60, range: 40 }); } } }
-        ], () => { void Y; p.f.an.base('idle', .2); if (o) F(G).reimundTot = 1; else if (sen) F(G).kasparTot = 1; F(G).schlachttag = G.E.sky.day; F(G).heerda = 0; G.E.world.heerteil?.zeige(false); G.xp(500); G.setQ('schlacht', 99); G.musik = undefined; this.K.nach(.5, () => (o ? G.gesch.ordnung : G.gesch.sturm)?.beginn?.()); }, 'm_trauer');
+        ], () => { void Y; p.f.an.base('idle', .2); if (o) F(G).reimundTot = 1; else if (sen) F(G).kasparTot = 1; F(G).schlachttag = G.E.sky.day; F(G).heerda = 0; G.E.world.heerteil?.zeige(false); G.xp(500); G.setQ('schlacht', 99); G.gesch.lager.vorbei(); G.musik = undefined; this.K.nach(.5, () => (o ? G.gesch.ordnung : G.gesch.sturm)?.beginn?.()); }, 'm_trauer');
       });
     }
   }

@@ -20,6 +20,8 @@ export const ordnung = {
   rufe: { hofleute: ['Guten Tag, Herr! … Darf man „Herr“ sagen? Man darf.', 'Der alte Herr hat hier immer gestanden und geschimpft. Es fehlt einem fast.', 'Die elfte Kuh hört jetzt auf Euren Namen. Verzeiht. Das war die Magd.'] },
   folgen: { gerede: [['dorf', G => HOF(G, 'ordnung'), ['Der von der Aue hat seinen Hof wieder. Ich habe es immer gewusst. Ich habe es nur nicht laut gesagt.', 'Der eigene Bruder. Man isst jahrelang vom selben Brot und weiß nichts.']], ['buerger', G => HOF(G, 'ordnung'), ['Ihr seid doch der Geächtete! Der ehemalige. Verzeiht. Wollt Ihr mein Tuch sehen?']], ['kloster', G => HOF(G, 'ordnung'), ['Das Silber ist wieder da. Zwölf Leuchter. Der Abt fragt nicht nach dem Kelch, und wir auch nicht.']], ['burgwacht', G => HOF(G, 'ordnung'), ['Neun Leitern. Ich habe neun Leitern gezählt. Lutz sagt zwölf. In einem Jahr sind es zwanzig.']]] },
   Ablauf: class extends Burgkampf {
+    tod() { if (this.st > 1 && this.st < 7) this.G.gesch.neu(this); }
+    start() { const G = this.G; if (G.q('schlacht') === 99 && F(G).schlachtsieg === 'ordnung' && !G.q('ordnung')) this.K.nach(1, () => this.beginn()); }
     beginn() { const G = this.G; if (this.st) return; G.setQ('ordnung', 1); }
     // ---------- 1: Der Weg hinauf
     an1() {
@@ -75,6 +77,7 @@ export const ordnung = {
     pfeile() { if (this.st !== 3 || this.aus3) return; const G = this.G, p = G.pl; if (p.p.y > Y0 + 4) { new Pfeilhagel(this, BP(-12, 38), [p.p.x, p.p.z - 1.6], { n: 12, r: 3.4, breit: 12, d: 1.6, streu: .5, treffer: (x, z) => { if (p.dead || G.regie.S || dist2(x, z, p.p.x, p.p.z) > .8 || this.pt > G.S.sec || p.p.y < Y0 + 4) return; this.pt = G.S.sec + 1; if (p.blocking) { G.A.play('wood', { v: .8 }); return; } if (G.S.hp > 20) p.hurt(9, { ry: 0, p: new V3(x, p.p.y, z + 1) }, {}); } }); } this.K.nach(13 + R() * 6, () => this.pfeile()); }
     takt3(dt) {
       const G = this.G, ges = 9, P = this.D.p || {}; if (!this.los3 || this.filmt || G.pl.dead) return; this.leitern(dt); this.lt -= dt; const off = this.LE.filter(l => !l.fertig && !l.weg); if (this.ln < ges && this.lt <= 0 && off.length < 3) { const bel = off.map(l => l.x), W = LEI.filter(([x]) => !bel.includes(x)), [x, z] = W[R() * W.length | 0], [nx, nz] = nach(x, z); this.leiter(x, z, nx, nz, { zeit: 9.5 - this.ln * .3 }); this.ln++; this.lt = 7.4 - this.ln * .32; } void P;
+      /* Wer vom Wehrgang gefallen ist und nicht mehr heraufkommt, gibt auf */ for (const f of this.lebend) if (!f.gone && f.p.y < Y0 + 2.5 && this.d(f.p) > 6) { f.unten = (f.unten || 0) + dt; if (f.unten > 12) { f.free?.(); f.remove(); f.gone = 1; } }
       const da = this.lebend.filter(f => !f.gone).length; G.ui.lage('Die Mauer hält', clamp(1 - (this.oben || 0) / 14), `${this.umg} von ${ges} Leitern`); if (this.ln >= ges && !this.LE.some(l => !l.fertig) && !da) { this.los3 = 0; this.aus3 = 1; G.ui.lage(null); G.xp(220); G.musik = null; this.D.oben = this.oben; G.ui.banner('Die Mauer hält', `${this.umg} Leitern liegen im Graben.`); this.K.nach(2.6, () => this.brand()); }
       if (G.pl.p.y < Y0 + 3 && (this.zr = (this.zr || 0) - dt) < 0) { this.zr = 9; G.ui.note('Hinauf! Die Treppe ist rechts neben dem inneren Tor.', 'schlecht'); }
     }

@@ -130,11 +130,11 @@ export class Ablauf extends Geschichte {
     // Entdecken: nachts das Klappern, wo niemand mahlt
     if (!q && this.darf && !d.nachts && w.w > .3 && this.nah < 62 && !G.regie.S && !G.talkTo && G.pl.combat < 1 && G.E.sky.time > 20.6) { d.nachts = 1; G.ui.note('Unten am Bach klappert eine Mühle. Um diese Zeit mahlt niemand.', ''); }
     if (!q && d.nachts && this.darf && this.nah < 11 && w.w > .3 && !G.regie.S) { G.setQ(id, 1); G.xp(20); G.ui.note('Das Rad läuft. Der Mahlboden ist dunkel und leer.', ''); }
-    this.saecke(); if (q < 3) this.spurenAuf(); if (this.d99 && q !== 99 && !d.lauf) this.d99 = 0;
+    this.saecke(); if (q < 3) this.spurenAuf(); if (this.d99 && q !== 99 && q !== 8 && !d.lauf) this.d99 = 0;
     if (q === 99 && d.lauf) this.mahltakt(dt); this.jungesTakt(dt); this.abendklang(dt);
     if (G.gerwig) G.gerwig.hidden = !!this.film || !!this.gerWeg; if (G.reginlind) G.reginlind.hidden = !!this.film && !!this.regFilm || !!this.regWeg;
   }
-  fort() { this.film = this.laeuft = 0; this.hand = null; this.gerWeg = this.regWeg = this.regFilm = 0; this.nb = null; if (this.last) { this.last.weg(); this.last = null; } if (this.G.gerwig) this.G.gerwig.hidden = false; if (this.G.reginlind) this.G.reginlind.hidden = false; this.fig2 = this.am = this.aml = null; this.lauer?.ende(); this.spA = 0; this.jung = null; this.rohrM = this.bohr = this.kernM = this.sw = null; this.G.ui.lage(null); super.fort(); for (const b of this.bib || []) this.G.E.scene.remove(b.g); this.bib = null; }
+  fort() { this.film = this.laeuft = this.d99 = 0; this.hand = null; this.gerWeg = this.regWeg = this.regFilm = 0; this.nb = null; if (this.last) { this.last.weg(); this.last = null; } if (this.G.gerwig) this.G.gerwig.hidden = false; if (this.G.reginlind) this.G.reginlind.hidden = false; this.fig2 = this.am = this.aml = null; this.lauer?.ende(); this.spA = 0; this.jung = null; this.rohrM = this.bohr = this.kernM = this.sw = null; this.G.ui.lage(null); super.fort(); for (const b of this.bib || []) this.G.E.scene.remove(b.g); this.bib = null; }
   // ---------- Säcke unter dem Vordach
   saecke() { const q = wo(this.G), d = D(this.G), n = q < 8 ? 4 : q === 8 ? ((d.m || 0) < 1 ? 4 : (d.m || 0) < 5 ? 1 : 0) : 3; if (this.fig2?.n === n) return; this.saeckeWeg(); const L = [[-5.2, -1.4, .8], [-4.75, -2, .78], [-5.35, -2.4, .8], [-4.8, -2.9, .75]], g = this.fig2 = { n, m: [] }; for (let i = 0; i < n; i++) { const [x, z, s] = L[n === 1 ? 0 : q >= 8 && n === 3 ? i + 1 : i], w = this.P(x, 0, z), m = this.prop('Bag', w.x, w.z, i * 1.9 + .3, s, .0); if (i === 0 && q !== 99) { /* Reginlind sitzt darauf: Er liegt */ m.rotation.set(PI / 2, 0, 0); m.position.y += .21; m.position.z -= .3; } m.userData.sack = i; g.m.push(m); } }
   saeckeWeg() { for (const m of this.fig2?.m || []) this.meshweg(m); this.fig2 = null; }
@@ -282,7 +282,7 @@ export class Ablauf extends Geschichte {
     this.ex(H.x, H.z, 'Reginlinds Korn in den Rumpf schütten', () => this.lacht(), { y: H.y, r: 2, pr: 2.4, griff: null, wenn: () => ist(5) && !!this.last });
   }
   mahltakt(dt) {
-    const G = this.G, d = D(G), w = this.mw; this.mahlAuf(); d.m ??= 0; if ((d.m === 1 || d.m === 5) && !this.last && !G.pl.tun) { d.m--; this.regWeg = 0; } if (this.last && (G.pl.mount || G.pl.combat > 2 || G.pl.nass || this.d(this.P(0, 0, 0)) > 30)) { this.last.weg(); this.last = null; G.ui.note('Ihr habt den Sack fallen lassen. Er liegt wieder unter dem Vordach.', ''); }
+    const G = this.G, d = D(G), w = this.mw; this.mahlAuf(); d.m ??= 0; if ((d.m === 1 || d.m === 5) && !this.last && !G.pl.tun) { d.m--; this.regWeg = 0; } if (this.last && (G.pl.mount || G.pl.combat > 2 || G.pl.nass || this.d(this.P(0, 0, 0)) > 30)) { this.last.weg(); this.last = null; if (this.sw) { this.abraeum(this.sw); this.sw = null; } G.ui.note('Ihr habt den Sack fallen lassen. Er liegt wieder unter dem Vordach.', ''); }
     if (d.m < 2 && d.m !== 1) { w.rumpf = 0; w.kasten = 0; } if (d.m === 2) w.rumpf = max(w.rumpf, .9); if (d.m === 3 && w.rumpf <= 0 && w.kasten < .12) w.rumpf = .9;
     const Z = [[-5.2, 0, -1.4], [1.2, MM.stein.y, MM.rad.z[0]], [6.2, 0, MM.steg], [.4, 0, MM.rad.z[0]], [-5.2, 0, -1.4], [1.2, MM.stein.y, MM.rad.z[0]]][min(5, d.m)], p = this.P(...Z), s = G.E.world.spots.rad_ziel; s.x = p.x; s.y = p.y; s.z = p.z; void dt;
   }

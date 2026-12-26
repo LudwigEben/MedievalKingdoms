@@ -19,7 +19,7 @@ export class Reiterblick extends Lauf {
     else if (this.t > 6 || d > 75) { this.fort(); G.musik = undefined; if (this.n === 1) G.ui.banner('Ein Reiter ohne Wappen', 'Er hat Euch angesehen. Dann war er fort.'); else { const o = this.o, t = this.n === 2 ? '„Ihr zieht das Schwert für einen Grafen, der auf dem Platz eines anderen sitzt. Fragt Euch, warum das Grab des Ulrich von Falkenstein so leicht ist.“' : '„Mitternacht. Der Steinkreis im Westen. Kommt allein, oder kommt nie.“'; G.ui.banner('Der schwarze Reiter', 'Wo er stand, liegt etwas im Gras.'); this.ex({ x: o.x, z: o.z, y: G.E.terrain.height(o.x, o.z), r: 2.3, label: 'Pergament aufheben', glanz: 1, f: () => { G.pl.gesture('pickup', .8, 1.3); G.ui.read('Pergament ohne Siegel', t); if (this.n > 2) G.setQ('reiter', 1); this.brief = 1; } }); this.st = 2; this.t = 0; return false; } return true; }
     if (this.st === 2 && (this.brief || this.t > 200)) { if (!this.brief) G.S.fl.reiter = this.n - 1; this.fort(); return true; } return false;
   }
-  abbruch() { if (this.st < 2) this.G.musik = undefined; super.abbruch(); }
+  abbruch() { if (this.st < 2) this.G.musik = undefined; if (!this.brief && !this.weg) this.G.S.fl.reiter = this.n - 1; super.abbruch(); }
 }
 export class Mitternacht extends Lauf {
   constructor(G) { super(G); this.C = PLACES.kreis; const C = this.C; this.ex({ x: C.x + 1.6, z: C.z + 3, y: G.E.terrain.height(C.x + 1.6, C.z + 3), r: 5, label: 'Bis Mitternacht warten', wenn: () => this.st === 0 && !this.zeit(), f: () => G.leise(() => this.K.uhr(23.7, 'klar')) }); }
