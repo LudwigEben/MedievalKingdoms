@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { clamp, damp, dampA, dist2 } from './util.js'; import { WATER } from './layout.js'; import { ei, farbe, kegel, eins } from './federvieh.js'; import { schalen, stoff } from './fell.js'; import { spritz } from './schwimmen.js';
 const PI = Math.PI, R = Math.random, { sin, cos, abs, min, max, atan2 } = Math, V3 = THREE.Vector3;
 /** Burg und die Stellen am Ufer, an denen genagt wird: x, z, Blickrichtung zum Holz */
-export const BIBER = [{ x: -511.4, z: 133.2, ufer: [[-510.2, 122.6], [-500.6, 142.2], [-513.6, 118.6]] }, { x: -357.6, z: -197, ufer: [[-353.2, -203.4], [-376.4, -201], [-373.4, -187.4], [-362.4, -178.6]] }];
+export const BIBER = [{ x: -511.4, z: 133.2, ufer: [[-510.2, 122.6], [-500.6, 142.2], [-513.6, 118.6]] }, { x: -357.6, z: -197, ufer: [[-353.2, -203.4], [-376.4, -201], [-373.4, -187.4], [-362.4, -178.6]] }, { id: 'muehle', x: 35.2, z: 112, ufer: [[19.6, 121], [19.4, 115.6], [39.4, 121.6]], wenn: G => !G.S.g?.rad?.leer }];
 /** Uferplätze aufs Trockene rücken: von der Burg weg, bis der Boden aus dem Wasser ragt */
 export const uferplatz = (t, O) => O.u ??= O.ufer.map(([x, z]) => { const a = atan2(x - O.x, z - O.z); let u = x, v = z; for (let i = 0; i < 30 && t.height(u, v) < WATER + .16; i++) { u += sin(a) * .35; v += cos(a) * .35; } return [u, v]; });
 let TG, HOLZ;
@@ -49,7 +49,7 @@ export class Biberschar {
   ansLand(b, q) { b.p.set(q[0], this.G.E.terrain.height(...q), q[1]); b.st = 'nagt'; b.w = 8 + R() * 14; b.hat = 1; b.sw = 0; b.auf = 1; b.ry = R() * 6; }
   flucht(b) { if (b.st === 'taucht') return; b.hat = b.i === 0 ? b.hat : 0; b.st = b.sw > .5 ? 'klatscht' : 'rennt'; b.w = .28; const O = this.o; b.zi = b.sw > .5 ? null : this.vor([b.p.x, b.p.z]) || [O.x, O.z]; }
   update(dt) {
-    const G = this.G, p = G.pl.p, t = G.E.sky.time, wach = t > 18.6 || t < 6.2; let O = null, od = 78; if (p.y > -20) for (const o of BIBER) { const d = dist2(p.x, p.z, o.x, o.z); if (d < od) { od = d; O = o; } } if (O !== this.o) { this.leer(); if (O && wach) this.start(O); } if (!this.o) return; O = this.o; this.t = (this.t || 0) + dt; const leise = G.heim.k > .4 ? .5 : 1;
+    const G = this.G, p = G.pl.p, t = G.E.sky.time, wach = t > 18.6 || t < 6.2; let O = null, od = 78; if (p.y > -20) for (const o of BIBER) { if (o.wenn && !o.wenn(G)) continue; const d = dist2(p.x, p.z, o.x, o.z); if (d < od) { od = d; O = o; } } if (O !== this.o) { this.leer(); if (O && wach) this.start(O); } if (!this.o) return; O = this.o; this.t = (this.t || 0) + dt; const leise = G.heim.k > .4 ? .5 : 1;
     for (const b of this.L) {
       b.t += dt; if (!b.da) { b.g.visible = false; if ((b.w -= dt) < 0 && wach) { b.da = 1; b.unten = 1; b.p.set(O.w[0], WATER - .8, O.w[1]); b.st = 'taucht'; b.w = .6; b.hat = 0; const z = this.see(b); b.zi = z || O.w; } continue; }
       const d = dist2(b.p.x, b.p.z, p.x, p.z), gefahr = !G.beob && !G.regie?.S && d < (b.sw > .5 ? 9 : 11) * leise * (G.pl.speed > 3 ? 1.35 : 1) && (G.pl.speed > .3 || d < 5 * leise); let v = 0, w = b.ry, auf = 0, sw = 1, na = 0, land = 0;

@@ -2,14 +2,14 @@
 import { SNBODEN, SN } from './winter.js';
 import * as THREE from 'three'; import { frei } from './build.js';
 import { clamp, lerp, smooth, fbm, noise, rng } from './util.js'; import { VORAUS } from './voraus.js';
-import { SIZE, HALF, WATER, riverX, BRIDGE, PADS, ROADS, FIELDS, PLACES, SEEN, rheinX, KOLKE, FURTEN, BURG, INSEL } from './layout.js';
+import { SIZE, HALF, WATER, riverX, BRIDGE, PADS, ROADS, FIELDS, PLACES, SEEN, rheinX, KOLKE, FURTEN, BURG, INSEL, MUEHLE } from './layout.js';
 const N = 560, CELL = SIZE / N, S = 896;
 /* Eis: Weiher tragen eine geschlossene Decke, am Fluss friert der Rand, in der Mitte treiben Schollen */
 const EIS = `
 float eN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 h=fract(sin(vec4(dot(i,vec2(12.98,78.23)),dot(i+vec2(1,0),vec2(12.98,78.23)),dot(i+vec2(0,1),vec2(12.98,78.23)),dot(i+vec2(1,1),vec2(12.98,78.23))))*43758.5);return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);}
 vec3 eW(vec2 p){vec2 i=floor(p),f=fract(p);float a=9.,b=9.,id=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y),q=i+g;vec2 o=fract(sin(vec2(dot(q,vec2(127.1,311.7)),dot(q,vec2(269.5,183.3))))*43758.5);float d=length(g+o*.8+.1-f);if(d<a){b=a;a=d;id=o.x;}else if(d<b)b=d;}return vec3(a,b-a,id);}
 void eis(inout vec3 c,inout float al,vec3 n,vec3 sky,vec3 V,float light,float ds){vec2 p=vP.xz;float r=eN(p*.31)*.6+eN(p*1.7)*.3+eN(p*6.)*.1,m=vS>.5?1.:smoothstep(.0,.07,.62+(r-.5)*1.1-vD),sch=0.;vec2 q=p;
-if(vS<.5&&m<1.){q.y+=uT*.42;q.x+=sin(q.y*.05)*2.;vec3 w=eW(q*.34+eN(q*.9)*.22);float da=step(.46,w.z)*smoothstep(1.2,2.2,vD);sch=da*smoothstep(.05,.1,w.y-.06-.12*eN(q*2.3));float e=da*smoothstep(.0,.05,w.y-.02)*(1.-sch);m=max(m,sch);c=mix(c,vec3(.5,.6,.66)*light*1.4,e*.35);}
+if(vS<.5&&m<1.){q.y-=uT*.42;q.x+=sin(q.y*.05)*2.;vec3 w=eW(q*.34+eN(q*.9)*.22);float da=step(.46,w.z)*smoothstep(1.2,2.2,vD);sch=da*smoothstep(.05,.1,w.y-.06-.12*eN(q*2.3));float e=da*smoothstep(.0,.05,w.y-.02)*(1.-sch);m=max(m,sch);c=mix(c,vec3(.5,.6,.66)*light*1.4,e*.35);}
 if(m<.01)return;float s=smoothstep(.36,.6,eN(q*.16+3.)*.6+eN(q*.6)*.4+uSn.x*.12-.03);if(sch>0.)s=.75+.25*r;vec3 k=eW(p*.12+eN(p*.5)*.25);float ri=vS>.5?(1.-smoothstep(.004,.02,k.y))*.8+(1.-smoothstep(.002,.012,eW(p*.31+7.).y))*.35:0.;
 vec3 I=normalize(vec3((eN(p*2.1)-.5)*.05,1.,(eN(p.yx*2.1)-.5)*.05));float F=.04+.8*pow(1.-max(dot(V,I),0.),4.);vec3 b=mix(vec3(.1,.17,.19),vec3(.2,.29,.31),r)*light*1.5;b+=vec3(.42,.5,.54)*light*(ri*.8+.12*smoothstep(.5,.8,eN(p*3.7)));b=mix(b,sky*.95,F);b+=uSunC*pow(max(dot(reflect(-V,I),uSun),0.),90.)*.7;
 float g=eN(p*2.6)-eN(p*2.6+vec2(.25,.12));vec3 sn=(vec3(.6,.64,.7)*(uSunC*max(uSun.y+g*.5,0.)*.62+mix(uHor,uZen,.5)*.62));b=mix(b,sn,s);c=mix(c,b,m);al=mix(al,1.,m);}`;
@@ -49,6 +49,7 @@ function raw(x, z) {
   const r = roadAt(x, z); if (r.d < 14) h = lerp(h, r.y - .06, 1 - smooth(r.r.w + .6, r.r.w + 8, r.d));
   const d = riverD(x, z); const bank = 15; if (d < bank) { const bed = WATER - 1.7 + smooth(0, 5.5, d) * .9; h = lerp(h, bed, 1 - smooth(4.6, bank, d) ** .8); for (const [a, b, r, t] of KOLKE) { const q = Math.hypot(x - a, z - b); if (q < r) h -= t * smooth(r, r * .3, q) * smooth(7.6, 5, d); } }
   for (const [a, b, r] of FURTEN) { const u = Math.abs(z - b - Math.sin(d * .12) * 2), w = r + d * .16; if (d < 34 && u < w) { const z1 = Math.max(Math.min(h, WATER - .3 + Math.max(0, d - 4.4) * .24), WATER - .42); h = lerp(h, z1, smooth(w, w * .35, u)); } }
+  if (x > 9 && x < 27 && z > 122 && z < 154) { /* Gerinne der Mühle und Grube unter dem Mahlboden */ const M = MUEHLE, q = Math.max(M.g0 + .5 - x, x - M.g1 + .4, M.z0 - 2 - z, z - M.z1 - 1), k = Math.max(M.x - 2.6 - x, x - M.g0 - 1, Math.abs(z - M.z) - 3.6); h = Math.min(h, lerp(WATER - 1.2, h, smooth(0, 1.6, q)), lerp(-1.1, h, smooth(0, 1.2, k))); }
   h += wall(x - BURG.x, z - BURG.z); { /* Rampe zum Brückenkopf */ const dx = x - BURG.x - 42.6, dz = z - BURG.z, k = smooth(11, 2.2, Math.hypot(dx, dz)) * smooth(-4.4, -3, dx); if (k > 0) h = lerp(h, BURG.y - .03, k); }
   return h;
 }

@@ -34,6 +34,12 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Übergabe im Gespräch | der eine reicht Gegenstand oder Geldbeutel, der andere nimmt ihn | 1,7 s | ja |
 | Falke: vom Reck nehmen, tragen, abwerfen | Hand unter den Fuß, er steigt über; zur Kante, Arm senken, Stoß in den Wind | 7 s | ja |
 | Falke aus dem Baum lösen | Stamm hinauf, Riemen abnehmen; oder Pfeil durch den Riemen | 2 s | ja |
+| Auf der Lauer liegen | ins Gras hocken, umsehen, langsam vorschieben; hastige Bewegung lässt einen Zweig knacken | beliebig | ja |
+| Rohr bohren | Löffelbohrer ansetzen, mit beiden Händen am Quergriff drehen; nach zwei Gängen die Späne herausziehen | 3 s je Gang | ja |
+| Stamm zu zweit tragen | jeder nimmt ein Ende auf die Schulter; Gerwig folgt hinten auf festem Abstand | nach Weg | ja |
+| Sack auf die Schulter, in den Rumpf kippen | hocken, mit beiden Händen fassen, hochwuchten; höchstens 2,1 m/s; oben über den Rand legen und auslaufen lassen | 2 s, 3 s | ja |
+| Schütz aufziehen | in drei Zügen mit beiden Händen, das Brett steigt mit; Wasser und Rad folgen | 3 s | ja |
+| Mehl prüfen | bücken, Hand in den Kasten, zum Gesicht heben | 2 s | ja |
 | Spiegel drehen, Steinplatte schieben, mit anpacken | mit beiden Armen dagegenstemmen | 2 s | ja |
 | Schlamm wegwischen, im Heu wühlen, im Beet arbeiten | wischen oder mit beiden Händen graben, Halme fliegen | 2,5 s | ja |
 | Verwundeten oder Gestürzten helfen | in die Hocke, Hand an die Schulter | 2 s | ja |

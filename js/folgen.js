@@ -65,6 +65,8 @@ class Buehne {
 export class Folgen {
   constructor(G) { this.G = G; this.B = {}; this.t = 0; this.szenen = SZENEN; this.neues = NEUES; this.gerede = GEREDE; this.orte = ORTE; }
   start() { for (const k in this.B) this.B[k].weg(); this.B = {}; this.t = 0; this.setz(true); }
+  /** Einzelne Waren: Mahlt die Mühle am Bach wieder, wird das Brot billiger */
+  ware(id) { return id === 'brot' && this.G.q('rad') === 99 ? .7 : 1; }
   preis(shop) { return (PREISE[shop]?.(this.G) ?? 1) * this.G.wohn.preis(shop); }
   /** Bemerkung eines namenlosen Bewohners: meist etwas Aktuelles, sonst Alltägliches */
   satz(g, alt) { const L = this.gerede.filter(q => q[0] === g && q[1](this.G)).flatMap(q => q[2]); if (L.length && R() < .7) { const i = (this.ig = (this.ig || 0) + 1 + (R() * 2 | 0)) % L.length; return L[i]; } return alt; }

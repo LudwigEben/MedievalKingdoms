@@ -1,15 +1,15 @@
 # Spielzeit: Schätzung
 
-Stand: 26.12.2026, mit der Geschichte „In andere Länder“. Gerechnet mit `node tools/spielzeit.mjs`, das Aufgaben, Stufen, Wege und Wörter aus dem Spiel selbst zählt.
+Stand: 26.12.2026, mit den Geschichten „In andere Länder“ und „Das Rad, das nachts läuft“. Gerechnet mit `node tools/spielzeit.mjs`, das Aufgaben, Stufen, Wege und Wörter aus dem Spiel selbst zählt.
 
 **Kein Mensch hat das Spiel bisher ganz durchgespielt.** Die Zahlen sind gerechnet, nicht gemessen. Deshalb stehen überall Spannen.
 
 | Teil | Umfang | Zügig | Gründlich |
 |---|---|---|---|
 | Haupthandlung | 10 Aufgaben, 67 Stufen, 21 700 Wörter | 2½ h | 5½ h |
-| Nebengeschichten | 52 Aufgaben, 175 Stufen, 51 400 Wörter | 7 h | 15 h |
+| Nebengeschichten | 53 Aufgaben, 184 Stufen, 54 700 Wörter | 7 h | 16 h |
 | Freies Erkunden | siehe unten | 2 h | 8 h |
-| **Zusammen** | | **rund 12 h** | **rund 28 h** |
+| **Zusammen** | | **rund 12 h** | **rund 29 h** |
 
 Ein einzelner Durchgang, der die meisten Nebengeschichten mitnimmt, dürfte bei 15 bis 20 Stunden liegen.
 
