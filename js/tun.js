@@ -18,10 +18,10 @@ export class Tun {
     dt *= this.o.tempo || 1; if (this.weg) return true; if (this.gestoert()) { this.ende(); return true; } this.t += dt; if (this.G.I.enabled && !G0(this)) { /* Steuern bricht ab: nach dem Loslassen sofort, bei gehaltenem Knüppel nach einer Weile */ const v = this.G.I.vec(), m = Math.hypot(v.x, v.y); if (m < .15) { this.lose = 1; this.zieh = 0; } else if (m > .5 && (this.zieh = (this.zieh || 0) + dt) > (this.los && this.o.frei ? 0 : this.lose ? .2 : 1.1)) { this.ende(); return true; } } { const c = this.p.cam, L = G0(this); c.nah = Math.max(c.nah || 0, .3); /* Kamera gleitet zur Seite, solange der Spieler sie nicht selbst führt */ if (Math.abs(wrapA(c.yaw - (this.cy ?? c.yaw))) > .004) this.frei = 1.5; this.frei = Math.max(0, (this.frei ?? .25) - dt); if (!this.frei && !L && this.o.sicht !== 0) { const w = wrapA(c.yaw - this.p.ry), z = this.p.ry + (w < 0 ? -1 : 1) * (this.o.sicht || 1.05); c.yaw = dampA(c.yaw, z, 1.5, dt); c.pitch = damp(c.pitch, .16, 1.5, dt); } this.cy = c.yaw; } const r = this.erst ? this.g.next(dt) : (this.erst = 1, this.g.next()); if (this.weg) return true; this.pos.copy(this.p.p); if (r.done) { this.fertig = 1; this.ende(); return true; } return false;
   }
   /** Eine andere Bewegung hat übernommen: loslassen, ohne an der Figur etwas zu ändern */
-  still() { if (this.weg) return; this.weg = 1; const p = this.p; if (p.tun === this) p.tun = null; if (p.nachher === this.nh) p.nachher = p.traegt ? dt => p.traegt.halt(dt) : null; this.aus?.(true); this.o.dann?.(true); }
+  still() { if (this.weg) return; this.weg = 1; const p = this.p; if (p.tun === this) p.tun = null; if (p.nachher === this.nh) p.nachher = p.traegt ? p.traegt.nh ?? (dt => p.traegt?.halt(dt)) : null; this.aus?.(true); this.o.dann?.(true); }
   /** Hände und Rücken kehren weich zurück, während die Figur schon wieder frei ist */
   klingt() { const p = this.p, H = this.H; if (p.traegt || !(H.r.k > .05 || H.l.k > .05 || this.vor > .05 || this.tief > .03)) return null; for (const s of ['r', 'l']) { const h = H[s]; if (h.k > 0 && h.ort) { const o = h.ort.clone().sub(p.p), r0 = p.ry; h.von = null; h.ziel = () => o.clone().applyAxisAngle(HOCH, p.ry - r0).add(p.p); } h.soll = 0; h.v = 7; } this.beuge(0, 0, 9); this.dinge = []; this.blick = this.fuss = null; const nh = dt => { this.koerper(dt); if (H.r.k <= 0 && H.l.k <= 0 && this.vor < .02 && this.tief < .02 && p.nachher === nh) p.nachher = null; }; return nh; }
-  ende() { if (this.weg) return; this.weg = 1; const p = this.p; if (p.tun === this) { p.tun = null; p.nachher = p.traegt ? dt => p.traegt.halt(dt) : this.klingt(); if (p.state === 'geste') { p.state = 'frei'; p.f.an.stop(.25); } } this.aus?.(!!this.fertig); this.o.dann?.(!!this.fertig); }
+  ende() { if (this.weg) return; this.weg = 1; const p = this.p; if (p.tun === this) { p.tun = null; p.nachher = p.traegt ? p.traegt.nh ?? (dt => p.traegt?.halt(dt)) : this.klingt(); if (p.state === 'geste') { p.state = 'frei'; p.f.an.stop(.25); } } this.aus?.(!!this.fertig); this.o.dann?.(!!this.fertig); }
   abbruch() { this.ende(); }
   // ---------- Schritte
   *warte(s) { let t = 0; while (t < s) t += yield; }
@@ -39,13 +39,24 @@ export class Tun {
   beuge(tief, vor, v = 5, neig = 0) { this.zt = tief; this.zv = vor; this.zn = neig; this.tv = v; }
   /** nach der Bewegung der Figur, vor dem Bild */
   koerper(dt) {
-    dt *= this.o.tempo || 1; const p = this.p, f = p.f; if (p.traegt && !this.H.r.soll) p.traegt.halt(dt); for (const k of [['tief', 'zt'], ['vor', 'zv'], ['neig', 'zn']]) this[k[0]] = damp(this[k[0]], this[k[1]], this.tv, dt); f.buecken(this.tief, this.vor, this.neig); f.g.updateMatrixWorld(true); this.fuss?.(f);
+    dt *= this.o.tempo || 1; const p = this.p, f = p.f; if (p.traegt && p.traegt !== this && !this.H.r.soll) p.traegt.halt(dt); for (const k of [['tief', 'zt'], ['vor', 'zv'], ['neig', 'zn']]) this[k[0]] = damp(this[k[0]], this[k[1]], this.tv, dt); f.buecken(this.tief, this.vor, this.neig); f.g.updateMatrixWorld(true); this.fuss?.(f);
     for (const s of ['r', 'l']) { const h = this.H[s]; h.k = clamp(h.k + Math.sign(h.soll - h.k) * h.v * dt * (h.soll > h.k ? 1 : .8)); if (h.k <= 0 || !h.ziel) { h.ort = null; continue; } let z = h.ziel(); if (h.von) { h.uw += dt * h.v; const u = smooth(0, 1, h.uw); if (u >= 1) h.von = null; else z = h.von.clone().lerp(z, u); } h.ort = z.clone(); const q = s === 'r' ? 1 : -1, r = rechts(p.ry), n = h.knie ? h.knie() : r.clone().multiplyScalar(.7 * q).add(new V3(0, -1, 0)).addScaledVector(vorn(p.ry), -.35); f.ik('upperarm_' + s, 'lowerarm_' + s, 'hand_' + s, z, n, smooth(0, 1, h.k)); }
     if (this.blick) { const b = typeof this.blick === 'function' ? this.blick() : this.blick, dx = b.x - p.p.x, dz = b.z - p.p.z, d = Math.hypot(dx, dz); f.look(wrapA(Math.atan2(dx, dz) - p.ry), clamp(Math.atan2(b.y - p.p.y - 1.58 + this.tief + this.vor * .25, d), -1, .7), .8); }
     for (const d of this.dinge) d(dt);
   }
   griff(s, v = new V3()) { return this.p.f.bones['hand_' + s].getWorldPosition(v); }
 }
+/** Etwas über längere Zeit festhalten, während die Figur frei bleibt: Hände, Rücken und Gegenstände folgen den angegebenen Zielen */
+export class Halten {
+  constructor(G, tempo = 4.4) { this.G = G; const p = this.p = G.pl; this.tempo = tempo; this.o = {}; this.t = 0; this.H = { r: { k: 0, soll: 0, v: 5 }, l: { k: 0, soll: 0, v: 5 } }; this.tief = this.vor = this.neig = this.zt = this.zv = this.zn = 0; this.tv = 5; this.dinge = []; this.m = []; p.traegt = this; this.nh = dt => this.halt(dt); if (!p.tun) p.nachher = this.nh; }
+  zeug(m) { this.G.E.scene.add(m); this.m.push(m); return m; }
+  /** Wer reitet, stirbt oder in einer Szene steckt, behält die Hände für sich; der Gegenstand zieht mit */
+  halt(dt) { this.t += dt; const p = this.p; if (p.dead || this.G.regie.S) return; if (p.mount) { for (const d of this.dinge) d(dt); return; } this.koerper(dt); }
+  weg() { if (this.aus) return; this.aus = 1; const p = this.p; if (p.traegt === this) p.traegt = null; if (!p.tun && (p.nachher === this.nh || !p.nachher)) p.nachher = this.klingt(); for (const m of this.m) { m.removeFromParent(); m.traverse(q => q.geometry?.dispose()); } }
+}
+for (const k of ['hand', 'beuge', 'koerper', 'griff', 'klingt']) Halten.prototype[k] = Tun.prototype[k];
+/** Hände einer anderen Figur an zwei Punkte legen, dazu Becken senken und Rücken neigen */
+export const fassen = (a, r, l, tief = 0, vor = 0) => { const f = a.f, q = rechts(a.ry); f.g.updateMatrixWorld(true); f.buecken(tief, vor, 0); f.g.updateMatrixWorld(true); for (const [s, z, w] of [['r', r, 1], ['l', l, -1]]) if (z) f.ik('upperarm_' + s, 'lowerarm_' + s, 'hand_' + s, z, q.clone().multiplyScalar(.7 * w).add(new V3(0, -1, 0)).addScaledVector(vorn(a.ry), -.35), 1); };
 /** Seil oder Faden zwischen zwei Punkten */
 export class Strick { constructor(G, dick = .011, farbe = 0x9a8258) { this.G = G; this.m = new THREE.Mesh(Strick.g ??= new THREE.CylinderGeometry(1, 1, 1, 7), new THREE.MeshStandardMaterial({ color: farbe, roughness: 1 })); this.d = dick; this.m.castShadow = true; G.E.scene.add(this.m); } setz(a, b) { const d = b.clone().sub(a), l = d.length() || .001; this.m.position.copy(a).addScaledVector(d, .5); this.m.scale.set(this.d, l, this.d); this.m.quaternion.setFromUnitVectors(HOCH, d.multiplyScalar(1 / l)); } weg() { this.m.removeFromParent(); this.m.material.dispose(); } }
 void Q;

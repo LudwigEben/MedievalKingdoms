@@ -1,7 +1,7 @@
 // Arbeiten mit Werkzeug: Spaten, Messer, Stange, Kienspan, Münze, Glockenseil. Jede Arbeit ist ein Ablauf für Tun; wirk() läuft genau dann, wenn das Werkzeug trifft
 import * as THREE from 'three'; import { clamp, smooth, dist2 } from './util.js'; import { bei, rechts, vorn } from './tun.js';
 const V3 = THREE.Vector3, PI = Math.PI, HOCH = new V3(0, 1, 0); let stoffe = null;
-const S = () => stoffe ??= { holz: new THREE.MeshStandardMaterial({ color: 0x7a5a3a, roughness: .85 }), eisen: new THREE.MeshStandardMaterial({ color: 0x5b5c5e, roughness: .45, metalness: .75 }), silber: new THREE.MeshStandardMaterial({ color: 0xc9c4b4, roughness: .3, metalness: .9 }), glut: new THREE.MeshBasicMaterial({ color: 0xffb347 }), stein: new THREE.MeshStandardMaterial({ color: 0x8a867c, roughness: .95 }), erde: new THREE.MeshStandardMaterial({ color: 0x5e452d, roughness: 1 }), loch: new THREE.MeshStandardMaterial({ color: 0x1c130c, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }) };
+const S = () => stoffe ??= { holz: new THREE.MeshStandardMaterial({ color: 0x7a5a3a, roughness: .85 }), eisen: new THREE.MeshStandardMaterial({ color: 0x5b5c5e, roughness: .45, metalness: .75 }), silber: new THREE.MeshStandardMaterial({ color: 0xc9c4b4, roughness: .3, metalness: .9 }), glut: new THREE.MeshBasicMaterial({ color: 0xffb347 }), stein: new THREE.MeshStandardMaterial({ color: 0x8a867c, roughness: .95 }), stroh: new THREE.MeshStandardMaterial({ color: 0x8c6c36, roughness: 1 }), erde: new THREE.MeshStandardMaterial({ color: 0x5e452d, roughness: 1 }), loch: new THREE.MeshStandardMaterial({ color: 0x1c130c, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }) };
 const teil = (g, G, m, y = 0) => { const t = new THREE.Mesh(G, S()[m]); t.position.y = y; t.castShadow = true; g.add(t); return t; };
 /** Werkzeuge; Ursprung = Spitze, die Achse zeigt nach oben */
 export const ZEUG = {
@@ -15,12 +15,16 @@ export const ZEUG = {
   werkstueck() { const g = new THREE.Group(); teil(g, new THREE.BoxGeometry(.03, .012, .3).rotateX(PI / 2).translate(0, 0, 0), 'glut', .15); return g; },
   moerser() { const g = new THREE.Group(); teil(g, new THREE.CylinderGeometry(.075, .05, .11, 16, 1, true), 'stein', .055).material.side = THREE.DoubleSide; teil(g, new THREE.CylinderGeometry(.052, .05, .02, 16), 'stein', .01); return g; },
   stoessel() { const g = new THREE.Group(); teil(g, new THREE.CylinderGeometry(.013, .02, .2, 10), 'holz', .1); return g; },
+  // Lunellum: halbrundes Schabmesser der Pergamentmacher, Griff in der Mitte
+  schabeisen() { const g = new THREE.Group(); teil(g, new THREE.CylinderGeometry(.085, .085, .003, 24, 1, false, -PI / 2, PI).rotateX(PI / 2), 'eisen', 0); teil(g, new THREE.CylinderGeometry(.013, .015, .13, 10), 'holz', .09); return g; },
+  // Bienenkorb aus gewundenem Stroh, unten offen
+  bienenkorb() { const g = new THREE.Group(); for (let i = 0; i < 11; i++) { const u = i / 10, r = .2 * Math.sqrt(1 - (u * .96) ** 2.4); teil(g, new THREE.TorusGeometry(Math.max(.02, r), .02, 6, 22).rotateX(PI / 2), 'stroh', u * .34); } return g; },
   kelle() { const g = new THREE.Group(); teil(g, new THREE.CylinderGeometry(.01, .012, .62, 8), 'holz', .33); teil(g, new THREE.SphereGeometry(.045, 10, 6, 0, PI * 2, PI / 2, PI / 2), 'holz', .03); return g; },
   stein() { const g = new THREE.Group(); teil(g, new THREE.DodecahedronGeometry(.11, 0).scale(1.15, .8, 1), 'stein'); return g; },
 };
 const q0 = new THREE.Quaternion();
 /** Werkzeug von der Spitze a zum Griff b ausrichten */
-const richte = (m, a, b) => { m.position.copy(a); m.quaternion.setFromUnitVectors(HOCH, b.clone().sub(a).normalize()); };
+export const richte = (m, a, b) => { m.position.copy(a); m.quaternion.setFromUnitVectors(HOCH, b.clone().sub(a).normalize()); };
 const halte = (T, G, m) => { G.E.scene.add(m); const alt = T.aus; T.aus = f => { m.removeFromParent(); m.traverse(q => q.geometry?.dispose()); alt?.(f); }; return m; };
 /** Aufgeworfene Erde bleibt eine Weile liegen */
 export class Erdwerk {
@@ -59,6 +63,8 @@ export const ARBEIT = {
   *ruehren(T, W, z) { const G = W.G, p = T.p, m = halte(T, G, ZEUG.kelle()), P = W.nahe(z.p, .62); P.y = clamp(P.y, p.p.y + .45, p.p.y + 1.15) - .02; let a = 0; const O = () => P.clone().addScaledVector(vorn(p.ry), Math.cos(a) * .1).addScaledVector(rechts(p.ry), Math.sin(a) * .1), H = () => O().add(new V3(0, .42, 0)).addScaledVector(vorn(p.ry), -.16); T.hand('r', H, 3); T.hand('l', () => bei(p, -.26, 1, .2), 2); T.dinge.push(() => { richte(m, O().add(new V3(0, -.12, 0)), T.griff('r').add(new V3(0, .04, 0))); }); T.blick = () => P; T.beuge(.02, .22, 4); yield* T.warte(.45); G.A.play('river', { v: .22, rate: 1.8 }); yield* T.lauf(2.4, (_, l) => { a = l * PI * 6; if (Math.random() < .25) G.E.fx.emit({ x: P.x, y: P.y + .1, z: P.z, vy: .5, s0: .06, s1: .3, l: 1.1, a: .16, r: .8, gC: .82, b: .8, drag: .4 }); }, true); T.los = 1; yield* T.warte(.1); },
   /** Mit dem Handballen Schmutz abreiben */
   *wischen(T, W, z, wirk) { const G = W.G, p = T.p; let a = 0, w = 0; const P = W.nahe(z.p, .55); P.y = Math.max(P.y, p.p.y + .35); const tief = clamp((1 - (P.y - p.p.y)) * .8, 0, .5); T.blick = () => P; T.beuge(tief, .25 + tief, 5); T.hand('r', () => P.clone().addScaledVector(rechts(p.ry), Math.sin(a) * .15 * w).add(new V3(0, Math.sin(a * 2) * .05 * w, 0)), 3.4); T.hand('l', () => P.clone().addScaledVector(rechts(p.ry), -.26).add(new V3(0, .04, 0)), 2.6); yield* T.warte(.4); w = 1; for (let i = 0; i < 3; i++) { G.A.play('cloth', { v: .35, rate: .8 }); yield* T.lauf(.46, (_, l) => { a = (i + l) * PI * 2; if (Math.random() < .3) G.E.fx.emit({ x: P.x, y: P.y, z: P.z, vy: -.2, g: -5, s0: .03, s1: .02, l: .5, a: .8, r: .2, gC: .15, b: .1 }); }, true); } w = 0; W.wirke(T, wirk); if (T.weg) return; T.los = 1; T.beuge(0, 0, 5); yield* T.warte(.15); },
+  /** Einen Knoten mit beiden Händen lösen */
+  *knoten(T, W, z, wirk) { const G = W.G, p = T.p, P = W.nahe(z.p, .52); P.y = p.p.y + clamp(z.h, 1.05, 1.3); let a = 0; const H = q => () => P.clone().addScaledVector(rechts(p.ry), q * (.055 + .03 * Math.sin(a * 1.3 + q))).add(new V3(0, .03 * Math.sin(a + q * 1.6), 0)); T.blick = () => P; T.hand('r', H(1), 3.4); T.hand('l', H(-1), 3.4); T.beuge(0, .16, 5); yield* T.warte(.35); for (let i = 0; i < 2; i++) { G.A.play('cloth', { v: .3, rate: 1.3 }); yield* T.lauf(.5, (_, l) => { a = (i + l) * 8; }); } T.hand('r', () => bei(p, .34, 1.1, .2), 5); yield* T.warte(.18); W.wirke(T, wirk); if (T.weg) return; T.los = 1; T.beuge(0, 0, 5); yield* T.warte(.15); },
   /** In die Hocke zu jemandem, der liegt: eine Hand an die Schulter, die andere stützt */
   *knien(T, W, z, wirk) { const p = T.p, P = z.p.clone(); P.y = p.p.y + .32; T.blick = () => P; T.beuge(.52, .5, 4); yield* T.warte(.35); T.hand('r', () => P.clone().addScaledVector(rechts(p.ry), .1), 2.6); T.hand('l', () => bei(p, -.2, .5, .34), 2.6); yield* T.warte(.7); W.wirke(T, wirk); if (T.weg) return; yield* T.warte(.25); T.los = 1; T.beuge(0, 0, 3); yield* T.warte(.3); },
   /** Mit beiden Armen gegen eine Last stemmen */

@@ -1,5 +1,5 @@
 // Eimer sind Gegenstände: vom Brunnenrand nehmen, am Seil hinablassen, füllen, tragen, Tiere tränken, ausgießen, von selbst abstellen
-import * as THREE from 'three'; import { clamp, damp, dampA, dist2, smooth, wrapA } from './util.js'; import { WATER } from './layout.js'; import { karrenteil } from './bausteine.js'; import { Tun, Strick, bei, vorn, rechts } from './tun.js'; import { Zusatz } from './tiere.js';
+import * as THREE from 'three'; import { clamp, damp, dampA, dist2, smooth, wrapA } from './util.js'; import { WATER } from './layout.js'; import { karrenteil } from './bausteine.js'; import { Tun, Halten, Strick, bei, vorn, rechts } from './tun.js'; import { Zusatz } from './tiere.js';
 const HALS = -1; // Drehsinn des Halsknochens nach unten
 const V3 = THREE.Vector3, PI = Math.PI, B_H = .3, BUEGEL = .235; // Höhe des Daubeneimers, Höhe des Henkels darüber
 let teile = null, form = null;
@@ -28,7 +28,7 @@ export class Eimerwerk {
   get naechster() { const p = this.G.pl.p; let b = null, bd = 2.7; for (const e of this.L) { if (e === this.trag || e.fremd) continue; const d = dist2(e.p.x, e.p.z, p.x, p.z); if (d < bd && Math.abs(e.p.y - p.y) < 1.8) { bd = d; b = e; } } return b; }
   brunnen(x, z, r = 3) { let b = null, bd = r; for (const w of this.G.E.world.brunnen || []) { const d = dist2(w[0], w[1], x, z); if (d < bd) { bd = d; b = w; } } return b; }
   such(add) {
-    const G = this.G, p = G.pl, t = this.trag; if (p.tun || p.mount) return; if (t) {
+    const G = this.G, p = G.pl, t = this.trag; if (p.tun || p.mount || p.traegt instanceof Halten) return; if (t) {
       const b = this.brunnen(p.p.x, p.p.z); if (b) add({ x: b[0], z: b[1], y: p.p.y, griff: null, f: () => void (t.voll < .8 ? this.schoepfen() : this.abstellen(true)) }, 3, t.voll < .8 ? 'Eimer füllen' : 'Eimer auf den Brunnenrand stellen', .3); else if (t.voll < .8 && this.ufer()) add({ x: p.p.x, z: p.p.z, y: p.p.y, griff: null, f: () => void (this.eintauchen(this.ufer())) }, 3, 'Eimer am Wasser füllen', .2);
       if (t.voll > .3) for (const h of this.durst()) add({ x: h.p.x, z: h.p.z, y: h.p.y, griff: null, f: () => void (this.traenken(h)) }, 3, (h.n || (h === G.ross ? 'Alma' : 'Das Pferd')) + ' tränken', 1.3); add({ x: p.p.x, z: p.p.z, y: p.p.y, griff: null, f: () => void (this.abstellen()) }, 9, t.voll > .05 ? 'Vollen Eimer abstellen' : 'Eimer abstellen', -2.4); return;
     }

@@ -38,10 +38,16 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Schlamm wegwischen, im Heu wühlen, im Beet arbeiten | wischen oder mit beiden Händen graben, Halme fliegen | 2,5 s | ja |
 | Verwundeten oder Gestürzten helfen | in die Hocke, Hand an die Schulter | 2 s | ja |
 | Brot auslegen | aus der Tasche nehmen, ablegen; es bleibt liegen | 2 s | ja |
+| Haut für Pergament schaben | an den Rahmen treten, rundes Messer rechts, linke Hand spannt die Haut; Zug nach unten, Späne fallen | laufend | ja |
+| Am Glockenseil im Fluss ziehen | alle fassen das Seil und lehnen sich im Takt zurück | laufend | ja |
+| Unter Wasser: Schlamm wischen, Seil an die Glocke binden | beide Hände an der Glocke | 1,3 s | ja |
+| Bienenschwarm fangen, tragen, einschlagen | Korb unter die Traube heben, gegen den Ast stoßen; in beiden Armen tragen; vor dem Stock umdrehen und dreimal schütteln | 3–4 s | ja |
+| Pferd losbinden | mit beiden Händen den Knoten lösen | 1,5 s | ja |
+| Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
+| Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, schlafen, klettern, schwimmen, Schlitten, Eislauf, Hund versorgen, Pferd füttern | eigene ältere Abläufe | – | früher geprüft |
 | Handeln, Gespräche, Würfeln, Warten | Fenster oder Zeitsprung, kein Griff | – | – |
 
 ## Noch offen
 
 - Käufe im Handelsfenster selbst zeigen keine Übergabe, weil das Fenster die Figuren verdeckt.
-- Spielhandlungen im Takt („Schaben!“, „Ruck!“) behalten ihre eigene Bewegung.
