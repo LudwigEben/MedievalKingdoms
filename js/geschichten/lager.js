@@ -7,7 +7,7 @@ const HL = PLACES.heer; export const FU = FURTEN[0], LI = [-90, 290], KR = [-24,
 export const da = G => !!F(G).heerda; const fort = G => !da(G);
 /** Dienst noch zu vergeben? */
 const offen = (G, k) => G.q('lager') === 1 && !G.q(k) && F(G)['h_' + k] === undefined, tun = (G, k) => { G.fest('Vor dem Dienst'); G.setQ(k, 1); }, D = G => (G.S.g ??= {}).lager ??= {};
-const wache = i => ({ look: KNECHT(i), g: 'heerwacht', an: 'idle', gone: fort }), mann = (i, sp, an, o = {}) => ({ sp, an, g: 'heerleute', gone: fort, look: KNECHT(i, { weapon: null, shield: null, helmet: i % 2 ? 'kappe' : undefined }), tag: () => [[0, 'hl_bett' + i % 8, 'schlaf'], [5.4 + i * .1, sp, an], [11.4, `hl_sitz${i % 3}${i % 3}`, 'sit'], [13, sp, an], [18.2, `hl_sitz${(i + 1) % 3}${i % 3}`, 'sit'], [21.8 + i * .1, 'hl_bett' + i % 8, 'schlaf']], ...o });
+const wache = i => ({ look: KNECHT(i), g: 'heerwacht', an: 'idle', gone: fort }), mann = (i, sp, an, o = {}) => ({ sp, an, g: 'heerleute', gone: fort, look: KNECHT(i, { weapon: null, shield: null, helmet: i % 2 ? 'kappe' : undefined }), tag: () => [[0, 'hl_bett' + (i < 4 ? i : 4 + i), 'schlaf'], [5.4 + i * .1, sp, an], [11.4, `hl_sitz${i % 3}${i % 3}`, 'sit'], [13, sp, an], [18.2, `hl_sitz${(i + 1) % 3}${i % 3}`, 'sit'], [21.8 + i * .1, 'hl_bett' + (i < 4 ? i : 4 + i), 'schlaf']], ...o });
 export const lager = {
   id: 'lager',
   q: { lager: { n: 'Zwei Lager', main: 1, st: {

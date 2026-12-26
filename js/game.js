@@ -66,7 +66,7 @@ export class Game {
   // ---------- Kampf
   strike(pl, h) {
     const reach = (pl.wp?.reach || 1.3) + .35; let n = 0; for (const e of this.foes) { if (e.dead) continue; const d = e.p.distanceTo(pl.p); if (d > reach + e.r) continue; if (Math.abs(wrapA(pl.face(e.p) - pl.ry)) > (h.wide ? 1.7 : 1.05) && d > .7) continue; this.kn.ueben('schwert', h.heavy ? 6 : 4, 'kampf', 70); e.hurt(pl.dmg * h.dm * (pl.matt ? this.kn.kniff('schwert') ? .75 : .55 : 1) * (.92 + Math.random() * .16), pl, h); n++; if (n >= (h.wide ? 3 : 2)) break; }
-    if (!n) for (const a of this.E.world.inter) if (a.type === 'puppe' && dist2(a.x, a.z, pl.p.x, pl.p.z) < reach + .35 && Math.abs(wrapA(pl.face(a) - pl.ry)) < 1.2) { this.E.fx.burst(a.x, a.y + 1.25, a.z, 'holz'); this.A.play('chop', { v: .8 }); this.shake(.07); this.kn.ueben('schwert', h.heavy ? 5 : 3.5, 'puppe', 26); this.step('siegel', 3); this.gesch.knappe.schlag(h.heavy); n++; break; } if (!n) n = this.gewalt.hieb(pl, h, reach); if (n) this.shake(h.heavy ? .16 : .08);
+    if (!n) for (const a of this.E.world.inter) if (a.type === 'puppe' && dist2(a.x, a.z, pl.p.x, pl.p.z) < reach + .35 && Math.abs(wrapA(pl.face(a) - pl.ry)) < 1.2) { this.E.fx.burst(a.x, a.y + 1.25, a.z, 'holz'); this.A.play('chop', { v: .8 }); this.shake(.07); this.kn.ueben('schwert', h.heavy ? 5 : 3.5, 'puppe', 26); this.step('siegel', 3); this.gesch.knappe.schlag(h.heavy); n++; break; } if (!n && this.haufen) n = this.haufen(pl, h, reach); if (!n) n = this.gewalt.hieb(pl, h, reach); if (n) this.shake(h.heavy ? .16 : .08);
   }
   /** Ort, um den herum die Welt lebt: der Spieler, im Falkenflug der Vogel */
   get ort() { return this.flug ? this.flug.p : this.pl.p; }
