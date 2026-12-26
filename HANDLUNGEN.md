@@ -69,6 +69,11 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Holznagel einschlagen | Nagel mit der Linken halten, drei Schläge mit dem Klopfholz, er rückt mit jedem Schlag tiefer | Filmszene | ja |
 | Glut schöpfen, tragen, anblasen, ausschütten | hocken, dreimal vom Herd in den Topf greifen, mit beiden Händen heben; Laufen und Regen kühlen aus; zum Blasen den Topf vor den Mund heben | 7 s, dann laufend | ja |
 | Türen am versetzten Haus | Blatt schwingt um die Angel, geschlossen versperrt es den Weg | 0,6 s | ja |
+| Schachfigur ziehen | eigene Hand greift die Figur, hebt sie, Ringe zeigen die erlaubten Felder, absetzen mit leisem Klacken; eine geschlagene Figur wird erst vom Brett genommen und an den Rand gestellt; der Gegner zieht ebenso mit der Hand | je 1–2 s | ja |
+| Turm auf dem Steg versetzen (Adelind, Meinhard) | sie kommen morgens und abends zu Fuß, greifen den Turm und stellen ihn ein Feld weiter | 6 s | ja |
+| Stopfen aus dem Krug ziehen | linke Hand hält den Krug, die rechte zieht mit zweimaligem Rütteln, dreht ihn um und stellt ihn auf das Bord | 7 s | ja |
+| Kastanie gegen König tauschen | Kastanie vom Brett nehmen, König auf ihren Platz stellen | 5 s | ja |
+| Am Leinen schwimmen | Leinen umbinden, Adelind hält das andere Ende mit beiden Händen; es hängt durch, spannt sich nach gut zehn Metern und hält; die Strömung trägt ab, wer gerade hinüber will, treibt hinter den Pfosten | laufend | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |

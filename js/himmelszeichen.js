@@ -15,7 +15,7 @@ export class Himmelszeichen {
   }
   get da() { return this.an?.k; }
   /** Freier Augenblick unter offenem Himmel */
-  frei() { const G = this.G, p = G.pl; return !G.regie.S && !G.talkTo && !p.dead && !(p.combat > 0) && p.p.y > -20 && G.E.indoor < .2 && G.S.fl.prolog !== 1 && !G.regie.A.some(a => a.sperrt || a.lang) && !G.gesch.sperrt; }
+  frei() { const G = this.G, p = G.pl; return !G.regie.S && !G.beob && !G.talkTo && !p.dead && !(p.combat > 0) && p.p.y > -20 && G.E.indoor < .2 && G.S.fl.prolog !== 1 && !G.regie.A.some(a => a.sperrt || a.lang) && !G.gesch.sperrt; }
   reset() { const k = this.G.E.sky; this.an = null; this.blick = null; k.finster = 0; k.halt = null; this.S0 = this.G.S; for (const n of ['uHa', 'uNo', 'uMh', 'uKo']) k.u[n].value = 0; k.u.uS1.value.w = k.u.uS2.value.w = 0; }
   update(dt) {
     const G = this.G, k = G.E.sky, u = k.u; if (this.S0 !== G.S) this.reset(); const H = G.S.himmel ??= {}, T = k.time; for (const b of [...this.B]) { b.t += dt; const a = b.t < .07 ? 1 : b.t < .13 ? .25 : b.t < .22 ? 1 : Math.max(0, 1 - (b.t - .22) / .22); b.m.material.opacity = a; if (b.t > .46) { G.E.scene.remove(b.m); b.m.geometry.dispose(); b.m.material.dispose(); this.B.splice(this.B.indexOf(b), 1); } }

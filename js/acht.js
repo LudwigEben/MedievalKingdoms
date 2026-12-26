@@ -37,7 +37,7 @@ export class Acht {
   wachen() { return this.G.people.filter(n => n.folk && WACHT[n.D.g] && !n.off && !n.hidden && !n.schlaeft && n._f?.g.visible); }
   update(dt) {
     const G = this.G, p = G.pl; this.ruhe = Math.max(0, this.ruhe - dt); const D = this.S; if (D.tag !== undefined && G.E.sky.day - D.tag > 2) { for (const k in D.heiss) if ((D.heiss[k] -= 1) <= 0) delete D.heiss[k]; D.tag = Object.keys(D.heiss).length ? G.E.sky.day - 1 : undefined; }
-    if (this.J) this.jage(dt); if ((this.t -= dt) > 0) return; const s = .15 - this.t; this.t = .15; this.neu = 0; if (!this.J && !this.ruhe && !G.regie.S && !G.talkTo && !p.dead && !G.duelRun && !G.peace && !G.ui.open && p.p.y > -20) { for (const n of this.wachen()) { const ort = WACHT[n.D.g]; if (this.gesucht(ort) <= 0) continue; if (this.merkt(n, ort, s)) { n.arg = 0; this.halt(n, ort); break; } } } else if (!this.J) for (const n of G.people) if (n.arg) n.arg = 0;
+    if (this.J) this.jage(dt); if ((this.t -= dt) > 0) return; const s = .15 - this.t; this.t = .15; this.neu = 0; if (!this.J && !this.ruhe && !G.regie.S && !G.beob && !G.talkTo && !p.dead && !G.duelRun && !G.peace && !G.ui.open && p.p.y > -20) { for (const n of this.wachen()) { const ort = WACHT[n.D.g]; if (this.gesucht(ort) <= 0) continue; if (this.merkt(n, ort, s)) { n.arg = 0; this.halt(n, ort); break; } } } else if (!this.J) for (const n of G.people) if (n.arg) n.arg = 0;
     this.v = Math.max(this.neu, this.v - .02); if (this.v < .05) this.warn = 0; G.heim.fremd = this.J ? 0 : this.neu; this.zwischenrufe(s);
   }
   /** Leute erkennen den Geächteten: Gerede statt Gewalt */
