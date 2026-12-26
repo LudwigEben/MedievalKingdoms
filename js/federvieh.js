@@ -26,7 +26,7 @@ if(vFed.z>.0005){vec2 q=vFed.xy/vFed.z*vec2(1.,1.35);float w=fwidth(q.x)+fwidth(
   m.customProgramCacheKey = () => 'gefieder'; return m;
 }
 const platte = (P2, d, f) => { const s = new THREE.Shape(P2.map(([z, y]) => new THREE.Vector2(z, y))), g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: d * .4, bevelThickness: d * .4, bevelSegments: 1, curveSegments: 3 }); g.translate(0, 0, -d / 2); g.rotateY(-PI / 2); const n = g.attributes.position.count; g.setIndex([...Array(n).keys()]); return farbe(g, f); };
-function bau(k) {
+export function bau(k) {
   const A = ARTEN[k], g = k === 'gans', hahn = k === 'hahn', WE = () => [1, 1, 1], [bx, bl] = A.bein, OR = () => [.95, .36, .07], GE = () => [.66, .46, .16];
   if (g) {
     const w = (x, y, z) => { const u = clamp((.34 - y) / .1, 0, 1); return [1 - .1 * u, 1 - .13 * u, 1 - .2 * u]; };

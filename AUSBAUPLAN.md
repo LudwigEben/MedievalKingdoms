@@ -8,7 +8,7 @@ Stand: 26.12.2026. Verlangt in Rückmeldung 1, Punkt C.10. Jede Etappe ist für 
 |---|---|---|---|
 | 1 | Nach dem iPad-Test: Ton, Speicher, Bildrate, Schwierigkeit | keine | hängt an Messungen, die nur auf dem iPad möglich sind |
 | 2 | Karte in Gebiete teilen, die einzeln geladen werden | keine | größter technischer Umbau |
-| 3 | Mainz, Pfingsten 1184: der Hoftag des Kaisers | 3 bis 5 h | große Menschenmenge |
+| 3 | Mainz, Pfingsten 1184: weitere Erinnerungen (die erste ist fertig) | 1 bis 3 h | große Menschenmenge |
 | 4 | Das Jahr auf dem Auenhof | 4 bis 8 h | Wiederholung |
 | 5 | Worms und der Rhein: Handel, Schiffe, Gericht | 4 bis 7 h | braucht Etappe 2 |
 | 6 | Fünf Jahre später: 1189 | 6 bis 10 h | muss beide Enden fortführen |
@@ -36,14 +36,12 @@ Heute ist die ganze Welt (840 × 840 m, dazu die Nikolausinsel) auf einmal gelad
 
 ## Etappe 3: Mainz, Pfingsten 1184
 
-Der Hoftag wird im Spiel oft erwähnt, aber nie gezeigt. An Pfingsten 1184 (um den 20. Mai) feierte Friedrich I. die Schwertleite seiner Söhne Heinrich und Friedrich in einer Zeltstadt am Rhein. Ein Sturm warf dabei Bauten um und tötete Menschen.
+**Der Kern ist fertig:** Die Geschichte „Wer klopft da?“ zeigt den Hoftag als spielbare Erinnerung eines Zimmermanns: Zeltstadt, Kirche und Pfalz aus Holz, Hühnerhäuser, Messe, Reitplatz, Sturm. Die Festwiese (`js/orte/hoftag.js`) wird nur für diese Zeit aufgebaut und danach wieder abgeräumt. Damit steht die Bühne für weitere Geschichten dort.
 
-- Zeltstadt mit Holzkirche, Küchen, Turnierplatz, Schiffen am Ufer.
-- Hauptgeschichte: als Knappe eines Gefolges ankommen, einen Platz in der Rangordnung finden, im Sturm entscheiden, wen man herausholt.
-- Drei bis vier Nebengeschichten: ein Spielmann ohne Herrn, ein Streit um den Sitzplatz (belegt ist einer zwischen dem Abt von Fulda und dem Erzbischof von Köln), ein Dieb unter 70 000 Gästen (die Zahl stammt aus den Quellen und ist sicher zu hoch).
-- Folgen daheim: Wer in Mainz war, wird in Königsfurt anders empfangen.
+- Offen: zwei bis drei Nebengeschichten auf derselben Wiese, erzählt von anderen Leuten: ein Spielmann ohne Herrn, ein Dieb unter 70 000 Gästen (die Zahl stammt aus den Quellen und ist sicher zu hoch), Wendelas Küche in der Nacht vor dem Fest.
+- Offen: Folgen daheim. Wer in Mainz war, wird in Königsfurt anders empfangen.
 
-**Einordnung in alte Stände:** Der Hoftag wird als Rückblick erzählt („Damals in Mainz“), auszulösen am Feuer im Auenhof. So passt er in jeden Stand, gleich wie weit er ist.
+**Einordnung in alte Stände:** Jede Erinnerung passt in jeden Stand, gleich wie weit er ist.
 
 ## Etappe 4: Das Jahr auf dem Auenhof
 

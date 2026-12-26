@@ -93,6 +93,15 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Zeltplane losbinden | beide Hände an den Knoten; Stange und Stoffbahnen fallen und bleiben liegen, der falsche Knoten hält | je 4 s | ja |
 | Wunde waschen | Eimer am Ufer füllen, abstellen, Lappen dreimal eintauchen und auswaschen | 12 s | ja |
 | Kamel knien lassen, aufsitzen, absitzen | auf „ch, ch, ch“ knickt es vorn, dann hinten ein; beim Aufstehen kommt es hinten zuerst hoch, man lehnt sich zurück und dann vor, sonst fällt man ins Gras | 4–8 s | ja |
+| Holznagel spalten und schnitzen | Eisen ansetzen, mit dem Schlegel treiben, bis die Eiche aufgeht; dann Bahn für Bahn mit dem Messer zur Spitze | 1–2 min | ja |
+| Loch bohren, Nagel einschlagen | Bohrer im Kreis drehen, Späne fallen; der Ton des Nagels wird mit jedem Schlag heller, bis er sitzt; ein Schlag zu viel reißt das Holz | 30–60 s je Nagel | ja |
+| Bohrer, Schlegel und Messer greifen | Finger schließen sich um den Stiel, das Handgelenk dreht mit; der Holznagel wird zwischen Daumen und Zeigefinger gehalten | laufend | ja |
+| Pfosten abklopfen | dreimal mit der Hand; gutes Holz klingt hell, faules dumpf, Mehl rieselt heraus; Kreis und Kreuz aus Rötel bleiben am Holz | 2 s je Stelle | ja |
+| Durch ein Astloch sehen | ein Auge an das Loch; mit dem Finger verschiebt man den Blick | 40 s | ja |
+| Holm einer Schranke aufheben, tragen, einlegen, annageln | bücken, vor dem Bauch tragen, in die Lücke legen, vier Schläge; Reiter weichen nicht aus | 30–90 s | ja |
+| Einen Pfosten im Sturm halten | Finger halten heißt drücken; das Holz neigt sich und knarrt, lässt man zu lange los, kommt es | 50 s | ja |
+| Unter Trümmern graben | Brett um Brett anheben und zur Seite legen | 1,5 s je Brett | ja |
+| Strebe setzen und wegnehmen | Balken an den Pfosten stellen, den letzten Nagel selbst setzen; steht sie auf der falschen Seite, fällt der Schuppen im Sturm | 1 min | ja |
 | Kalb zur Welt bringen | Strick über beide Fesseln, mit der Wehe ziehen, in der Pause nachlassen; Maul auswischen, Halm in die Nase, mit Stroh abreiben | 2–4 min | ja |
 | Schaf umdrehen | in die Wolle greifen, aufschaukeln, über den Rücken rollen, stützen, bis die Beine tragen; zu früh losgelassen fällt es | 20–40 s | ja |
 | Grenzstein wälzen | zu zweit in die Knie gehen, unter die Kante fassen, kippen, Stück für Stück bis in die Grube; dann aufrichten, gerade halten, Erde feststampfen | 1–2 min | ja |
