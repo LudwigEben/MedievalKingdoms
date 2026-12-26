@@ -1,6 +1,6 @@
 // Tiere sind keine Luft: jeder Körper ist eine Kapsel aus Brustkorb und Hals, wer dagegen läuft, wird außen herumgeschoben, und das Tier merkt es
 /** Kapsel je Tierart in Metern: hinten, vorn, Halbmesser; gemessen an den Modellen */
-const LEIB = { horse: [-.9, 1.0, .31], cow: [-.82, 1.2, .34], sheep: [-.3, .5, .24], pig: [-.52, .62, .26], deer: [-.48, .7, .2], wolf: [-.62, .6, .17] };
+const LEIB = { baer: [-.55, .75, .27], horse: [-.9, 1.0, .31], cow: [-.82, 1.2, .34], sheep: [-.3, .5, .24], pig: [-.52, .62, .26], deer: [-.48, .7, .2], wolf: [-.62, .6, .17] };
 const alle = new Set();
 /** Jedes gezeichnete Tier meldet sich an; vergessene Tiere verschwinden von selbst aus der Liste */
 export const anmelden = (b, kind) => { if (LEIB[kind]) alle.add(new WeakRef(Object.assign(b, { leib: LEIB[kind], art: kind }))); };

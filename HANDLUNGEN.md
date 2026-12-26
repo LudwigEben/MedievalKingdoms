@@ -51,6 +51,12 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Nadelprobe | Blick aus den eigenen Augen über den Tisch; die Nadel sitzt zwischen Daumen und Zeigefinger, man rückt vor, setzt sie auf Hand, Unterarm oder Ellenbogen und hört die Antwort; der Befragte zuckt oder zuckt nicht | 3 s | ja |
 | Grab aufgraben, Deckel heben | graben in sechs Stufen, der Hügel sinkt, der Sarg kommt hervor; Deckel anheben und zur Seite legen, elf Steine | je Stufe 3 s | ja |
 | Vom Siechenstein aus zusehen | auf den Boden setzen, Blick mit dem Finger führen; was man länger ansieht, merkt man sich | laufend | ja |
+| Fundstück aus der Nähe ansehen (Band, Stab, Schnur, Striche, Schiene) | die Kamera gleitet zum Gegenstand, die Figur bleibt stehen; Zurücktreten jederzeit | beliebig | ja |
+| Mantelbündel vom Absatz nehmen | hingehen, mit beiden Händen fassen, vor den Bauch heben, aufwickeln | 4 s | ja |
+| Toten zudecken | in die Hocke, den Mantel über Schultern und Beine legen | Filmszene | ja |
+| Stab übergeben | der andere fasst mit der Rechten zu, erst dann lässt man los; der Daumen geht über die Kerben | Filmszene | ja |
+| Brief vorlesen | Blick aus den eigenen Augen auf das Blatt; der Finger führt Zeile für Zeile, das Gegenüber antwortet dazwischen; weglassen oder freundlicher sagen ist möglich | laufend | ja |
+| Bahre zu zweit tragen | je eine Stange in jeder Hand, 0,9 m/s | Filmszene | ja |
 | Pferd losbinden | mit beiden Händen den Knoten lösen | 1,5 s | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
