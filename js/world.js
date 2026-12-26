@@ -5,7 +5,7 @@ import { BuildSet, M4, boxG, latheG, wallG } from './build.js';
 import { PLACES as P, BRIDGE, WATER, ROADS, riverX, FIELDS } from './layout.js';
 import { rng, lerp, pick } from './util.js';
 import { roadList } from './terrain.js'; import { krypta, scheibe } from './extra.js'; import { bauten } from './geschichten.js'; import { bauLaurissa } from './orte/laurissa.js'; import { bauKoenigsfurt } from './orte/koenigsfurt.js'; import { bauLindenau } from './orte/lindenau.js'; import { bauBurcheldon } from './orte/burcheldon.js'; import { bauWildnis } from './orte/wildnis.js'; import { bauHeerlager } from './orte/heerlager.js'; import { begehbar } from './wohnen.js';
-import { bauFelsenmeer } from './orte/felsenmeer.js'; import { bauRheinufer } from './orte/rheinufer.js'; import { bauMuehle } from './orte/muehle.js';
+import { bauFelsenmeer } from './orte/felsenmeer.js'; import { bauRheinufer } from './orte/rheinufer.js'; import { bauMuehle } from './orte/muehle.js'; import { bauSiechenhaus } from './orte/siechenhaus.js';
 const PI = Math.PI;
 class Frame { constructor(x, y, z, r) { this.x = x; this.y = y; this.z = z; this.r = r; this.c = Math.cos(r); this.s = Math.sin(r); this.M = M4(x, y, z, r); } m(lx = 0, ly = 0, lz = 0, ry = 0, s = 1, rx = 0, rz = 0) { return this.M.clone().multiply(M4(lx, ly, lz, ry, s, rx, rz)); } p(lx, lz) { return [this.x + lx * this.c + lz * this.s, this.z - lx * this.s + lz * this.c]; } }
 /** Grabstein mit rundem oder abgetrepptem Kopf */
@@ -84,7 +84,7 @@ export class World {
     this.B.kit.w_brot = [{ mat: 'vc', ...this.B.plain((() => { const g = new THREE.SphereGeometry(.13, 14, 9); g.scale(1.45, .72, .95); g.translate(0, .06, 0); const P = g.attributes.position, c = []; for (let i = 0; i < P.count; i++) { const k = P.getY(i) / .16, q = Math.abs(Math.sin(P.getX(i) * 26)) < .22 && P.getY(i) > .09 ? 1.7 : 1; c.push((.3 + .16 * (1 - k)) * q, (.15 + .12 * (1 - k)) * q, (.05 + .06 * (1 - k)) * q); } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g; })()) }];
     geschirr(this.B);
   }
-  build() { this.B.fruehe = []; this.speisen(); this.village(); this.town(); this.castle(); this.farms(); this.camp(); this.ruins(); this.bridge(); this.roadside(); this.forst(); bauLaurissa(this); bauLindenau(this); bauBurcheldon(this); bauWildnis(this); bauHeerlager(this); bauFelsenmeer(this); bauRheinufer(this); bauMuehle(this); bauten(this); this.gerichtet = kerzen(this); const t0 = performance.now(); this.halter = halter(this); this.halter.ms = performance.now() - t0; this.B.fruehe = null; for (const m of this.B.finish(this.group)) this.meshes.push(m); this.krypta = new THREE.Group(); this.krypta.visible = false; this.B.finish(this.krypta, 'krypta'); }
+  build() { this.B.fruehe = []; this.speisen(); this.village(); this.town(); this.castle(); this.farms(); this.camp(); this.ruins(); this.bridge(); this.roadside(); this.forst(); bauLaurissa(this); bauLindenau(this); bauBurcheldon(this); bauWildnis(this); bauHeerlager(this); bauFelsenmeer(this); bauRheinufer(this); bauMuehle(this); bauSiechenhaus(this); bauten(this); this.gerichtet = kerzen(this); const t0 = performance.now(); this.halter = halter(this); this.halter.ms = performance.now() - t0; this.B.fruehe = null; for (const m of this.B.finish(this.group)) this.meshes.push(m); this.krypta = new THREE.Group(); this.krypta.visible = false; this.B.finish(this.krypta, 'krypta'); }
   village() {
     const y = P.dorf.y, H = (x, z, r, o) => this.house(this.frame(x, z, r), o), B = this.B;
     // Schenke »Zum Goldenen Eber«

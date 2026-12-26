@@ -48,6 +48,9 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Am Glockenseil im Fluss ziehen | alle fassen das Seil und lehnen sich im Takt zurück | laufend | ja |
 | Unter Wasser: Schlamm wischen, Seil an die Glocke binden | beide Hände an der Glocke | 1,3 s | ja |
 | Bienenschwarm fangen, tragen, einschlagen | Korb unter die Traube heben, gegen den Ast stoßen; in beiden Armen tragen; vor dem Stock umdrehen und dreimal schütteln | 3–4 s | ja |
+| Nadelprobe | Blick aus den eigenen Augen über den Tisch; die Nadel sitzt zwischen Daumen und Zeigefinger, man rückt vor, setzt sie auf Hand, Unterarm oder Ellenbogen und hört die Antwort; der Befragte zuckt oder zuckt nicht | 3 s | ja |
+| Grab aufgraben, Deckel heben | graben in sechs Stufen, der Hügel sinkt, der Sarg kommt hervor; Deckel anheben und zur Seite legen, elf Steine | je Stufe 3 s | ja |
+| Vom Siechenstein aus zusehen | auf den Boden setzen, Blick mit dem Finger führen; was man länger ansieht, merkt man sich | laufend | ja |
 | Pferd losbinden | mit beiden Händen den Knoten lösen | 1,5 s | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
