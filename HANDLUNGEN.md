@@ -83,6 +83,10 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | An der Mündung liegen, Hand heben und senken | man liegt neben der Mündung auf der Erde; gehobene Hand: der Zapfen schließt, das Metall steht; gesenkte Hand: es läuft weiter | 40–60 s | ja |
 | Mantel zerschlagen | mit dem Hammer von oben nach unten; Schale für Schale bricht ab und bleibt in Stücken liegen | 6 s | ja |
 | Glocke läuten | am Seil ziehen, sie schwingt mit Verzögerung aus | 2 s | ja |
+| In der Asche graben | hinknien, mit beiden Händen die Asche zur Seite schieben, bis etwas zum Vorschein kommt | 5 s | ja |
+| Eisen prüfen | Finger in die Wasserschale, Tropfen auf das Eisen: er tanzt, dampft oder bleibt liegen, je nach Hitze; Wachs läuft auseinander oder bleibt stumpf; die Hand darüber spürt die Wärme. Die Farbe des Eisens folgt der Temperatur | je 2 s | ja |
+| Eisen neun Schritte tragen | die eigene Hand schließt sich darum, jeder Schritt wird einzeln gesetzt; ist es noch zu heiß, wird das Bild rot, die Hand zittert und geht schließlich von selbst auf | 8–15 s | ja |
+| Verbundene Hand | Leinenwickel mit Siegel, drei Tage sichtbar; Schläge sind schwächer, Schwimmen und Kämpfen schaden der Wunde, Honig hilft | drei Spieltage oder auf der Bank | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |

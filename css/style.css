@@ -24,14 +24,14 @@ button.on,button[aria-pressed=true],button[aria-selected=true]{background:#4b382
 #bars{position:absolute;left:calc(18px + var(--l));top:calc(14px + var(--t));width:min(250px,28vw)}
 #bars .hp{height:15px}.hp i{background:linear-gradient(#e2553c,#a62a19)}#bars .hp b{position:absolute;inset:0;font:600 12px/13px "EB Garamond",serif;text-align:center;text-shadow:0 1px 2px #000}
 #bars .st{margin-top:4px;width:86%}.st i{background:linear-gradient(#b5cf72,#738f38)}.st.low{animation:low .3s 2}@keyframes low{50%{border-color:var(--zinn);background:#7c2114}}
-#lvl,#buffs{font-size:15px;text-shadow:0 1px 3px #000,0 0 6px #0008;margin-top:3px}#buffs{color:var(--gold)}
-#track{position:absolute;left:calc(18px + var(--l));top:calc(106px + var(--t));width:min(270px,30vw);font-size:16px;line-height:1.25;text-shadow:0 1px 2px #000,0 0 7px #000a}
+#lvl,#buffs{font-size:15px;text-shadow:0 1px 2px #000,0 0 3px #000c,0 0 8px #000c;margin-top:3px}#buffs{color:var(--gold)}
+#track{position:absolute;left:calc(18px + var(--l));top:calc(106px + var(--t));width:min(270px,30vw);font-size:16px;line-height:1.25;text-shadow:0 1px 2px #000,0 0 3px #000c,0 0 8px #000c,0 0 16px #0009}
 #track b{color:var(--gold);font-weight:600;display:block}
 #comp{position:absolute;left:50%;top:calc(10px + var(--t));transform:translateX(-50%);width:min(400px,34vw)}#comp canvas{width:100%;display:block}
 #top{position:absolute;right:calc(14px + var(--r));top:calc(12px + var(--t));display:flex;gap:6px}
 #top button{padding:6px 11px;background:#17120dcc;font-size:16px}
 #foe{position:absolute;left:50%;top:calc(58px + var(--t));transform:translateX(-50%);width:min(340px,36vw);text-align:center;text-shadow:0 1px 3px #000}#foe .bar i{background:#c93a25}
-#lage{position:absolute;left:50%;top:calc(104px + var(--t));transform:translateX(-50%);width:min(520px,46vw);text-align:center;text-shadow:0 1px 3px #000}#lage[hidden]{display:none}#lage span{font-weight:600;color:var(--gold)}#lage .bar{max-width:360px;margin:0 auto}#lage .bar i{background:#d9a03a}#lage small{display:block;font-size:16px;margin-top:3px}
+#lage{position:absolute;left:50%;top:calc(104px + var(--t));transform:translateX(-50%);width:min(520px,46vw);text-align:center;text-shadow:0 1px 2px #000,0 0 3px #000c,0 0 8px #000c,0 0 16px #0009}#lage[hidden]{display:none}#lage span{font-weight:600;color:var(--gold)}#lage .bar{max-width:360px;margin:0 auto}#lage .bar i{background:#d9a03a}#lage small{display:block;font-size:16px;margin-top:3px}
 #pads{position:absolute;right:calc(20px + var(--r));bottom:calc(20px + var(--b));width:290px;height:270px;display:none}
 .touch #pads{display:block}
 #pads button{position:absolute;border-radius:50%;width:66px;height:66px;padding:0;background:#17120da8;border:1.5px solid #c0ae8e88;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none}
@@ -159,4 +159,5 @@ body.flug #pads button{display:none!important}body.flug.touch #pads .p1,body.flu
 @media(max-height:520px){.btt{font-size:17px;min-height:2.9em}#beob.brief p,#beob.brief p.r{font-size:18px}.brf{min-width:92px}.kno{max-width:80px}}
 #beob.brief.brett{background:linear-gradient(rgba(6,4,2,.8),transparent 26%)}#beob.brief.brett p{bottom:auto;top:calc(14px + var(--t,0px))}#beob.brief.brett.hoch{background:linear-gradient(transparent 58%,rgba(6,4,2,.78) 100%)}#beob.brief.brett.hoch p{top:auto;bottom:calc(88px + var(--b))}@media(orientation:portrait){#beob.brief.brett.hoch p{bottom:calc(154px + var(--b))}}
 @media(orientation:landscape){#beob.brett:not(.hoch) .pl{left:auto;right:calc(16px + var(--r,0px));bottom:calc(20px + var(--b));flex-direction:column;align-items:stretch;padding:0}}
+#beob.brief.brett.viel{background:linear-gradient(rgba(6,4,2,.8),transparent 26%,transparent 66%,rgba(6,4,2,.7) 100%)}#beob.brief.brett.viel .pl{left:0;right:0;bottom:calc(14px + var(--b));flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:0 14px}
 .schrift{pointer-events:auto;font:inherit;font-size:20px;min-height:52px;width:min(340px,70vw);padding:4px 14px;border-radius:6px;border:1px solid #c9a24d;background:#f0e6cf;color:#1a1208;letter-spacing:.08em;text-transform:uppercase}#beob.brief.brett .pl.paar{left:0;right:0;flex-direction:row;justify-content:space-between;padding:0 max(22px,var(--r,0px))}.pl.paar button{min-width:132px;min-height:92px;font-size:23px}
