@@ -150,3 +150,5 @@ body.beob #hud,body.beob #touch,body.beob #float,body.beob #banner,body.beob #ba
 .diag th{text-align:left;font-weight:600;color:var(--gold);vertical-align:top;padding:3px 12px 3px 0;width:36%}
 .diag td{padding:3px 0;overflow-wrap:anywhere;border-bottom:1px solid #ffffff14}
 #menu .hinweis{margin:0 0 6px;padding:8px 13px;border-left:3px solid var(--gold);background:#17120dd0;font-size:16px;line-height:1.35}
+/* Falkenflug: nur Sturz, Steigen und Zurück */
+body.flug #pads button{display:none!important}body.flug.touch #pads .p1,body.flug.touch #pads .p4,body.flug.touch #pads .p7{display:flex!important}body.flug.touch #pads .p4{width:84px;height:84px;right:112px;bottom:8px}body.flug.touch #pads .p7{right:14px;bottom:124px;width:66px;height:66px}body.flug #bars,body.flug #foe,body.flug #uebung,body.flug #auge{display:none!important}

@@ -89,7 +89,7 @@ export const GROUPS = [
   { id: 'schatten', pos: [[160, 161], [156, 158]], k: ['dietmar2', 'soeldner'], when: G => G.q('schatten') === 1, once: 1 },
   { id: 'kunz', at: ['kunz'], k: ['kunz'], when: G => G.q('siegel') === 11, once: 1 },
   { id: 'wald1', pos: [[-120, -40], [-125, -46]], k: ['wolf', 'wolf'], when: () => true, days: 2 }, { id: 'wald2', pos: [[-70, -95], [-76, -99], [-66, -101]], k: ['wolf', 'wolf', 'wolf'], when: () => true, days: 2 },
-  { id: 'strasse', pos: [[147, 46], [151, 44]], k: ['raeuber', 'schlaeger'], when: G => G.q('siegel') > 6, days: 2 }, { id: 'warte', pos: [[150, 158], [153, 170]], k: ['raeuber', 'schuetze'], when: () => true, days: 3 }, { id: 'ost', pos: [[190, -20], [195, -26]], k: ['wolf', 'wolf'], when: () => true, days: 2 }
+  { id: 'strasse', pos: [[147, 46], [151, 44]], k: ['raeuber', 'schlaeger'], when: G => G.q('siegel') > 6, days: 2 }, { id: 'warte', pos: [[150, 158], [153, 170]], k: ['raeuber', 'schuetze'], when: G => !(G.q('falke') >= 4 && G.q('falke') < 90), days: 3 }, { id: 'ost', pos: [[190, -20], [195, -26]], k: ['wolf', 'wolf'], when: () => true, days: 2 }
 ];
 export const CHESTS = { burg: [['heil2', 1], ['eisen', 3], 45], hof: [['apfel', 4], ['brot', 2], 8], lager: [['wappen', 1], ['heil', 2], 60], kloster: [['kraft', 1], ['eisen', 2], 25], warte: [['eisenhut', 1], ['kohle', 3], 30], kreis: [['heil2', 1], ['pilz', 3], 35], gruft: [['kraft', 1], ['heil2', 1], ['eisen', 4], 90], kammer: [['abtring', 1], ['heil2', 2], ['pokal', 1], 160] };
 /** Fundstellen für Kräuter und Pilze */

@@ -55,7 +55,7 @@ export const wille = {
         { d: 4.4, v: [this.vorn(Z, 1.9, -.5, 1.5), this.vorn(Z, 1.5, -.4, 1.5)], a: [this.kopf(Z)], fov: [38, 32], wer: 'Der Fremde', t: 'Und der Mönch? Der war damals Zeuge.', licht: this.lampe(Z, -.8), dabei: this.redet(Z) },
         this.gross(V, 'Volkmar', '(Lange nichts.) Er hat ihm das Beten beigebracht. Und mir das Zählen.', { w: .5, d: 6.4 }),
         { d: 4.2, v: [this.vorn(Z, 1.5, -.35, 1.5)], a: [this.kopf(Z)], fov: 32, wer: 'Der Fremde', t: 'Das war keine Antwort, Herr.', licht: this.lampe(Z, -.8), dabei: this.redet(Z) },
-        { d: 6.6, zu: 1, v: [this.K.o(x - 2, z - 3.4, 1.4), this.K.o(x - 3, z - 5, 1.7)], a: [() => new V3(V.p.x, V.p.y + 1.4, V.p.z)], fov: [40, 48], los: s => { if (!s) { G.A.play('grollen', { v: .5 }); this.K.nach(2.6, () => Z.geh(x + 14, z + 12, 1.5)); } } }
+        { d: 6.6, zu: 1, v: [this.K.o(x - 3.2, z - 3, 1.5), this.K.o(x - 4.6, z - 4.4, 1.8)], a: [() => new V3(V.p.x, V.p.y + 1.4, V.p.z)], fov: [40, 48], los: s => { if (!s) { G.A.play('grollen', { v: .5 }); this.K.nach(2.6, () => Z.geh(x + 14, z + 12, 1.5)); } } }
       ], () => { this.abraeum(V, Z); p.f.g.visible = true; G.musik = undefined; this.K.uhr(t0 < 20 ? 7.6 : t0, 'klar'); G.S.day = G.E.sky.day; p.place(...h0.slice(0, 3), h0[3]); p.cam.init = 0; G.setQ('wille', 1); G.save('auto', true); }, 'm_dunkel'); });
     }
     // ---------- 1: Hartwig oder, falls er nicht mehr lebt, Berthild

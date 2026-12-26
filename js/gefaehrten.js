@@ -6,11 +6,13 @@ import { kittel } from './kluft.js';
 const V3 = THREE.Vector3;
 /** Figur ohne eigenen Willen: folgt Anweisungen einer Szene */
 export class Statist extends Actor {
-  constructor(G, spec, x, z, ry = 0, o = {}) { super(G, typeof spec === 'string' ? G.cast.animal(spec, o.tint) : G.cast.make(kittel(spec))); this.beast = typeof spec === 'string'; this.farbe = o.tint; this.n = o.n || ''; this.D = o.D || { r: '' }; this.id = o.id || 'statist'; this.haltung = o.an || 'idle'; this.place(x, z, ry, o.y ?? null); this.v0 = 0; this.f.an.base(this.haltung, 0); if (this.beast) { this.r = .55; this.h = .9; } G.statisten.push(this); }
-  get headY() { return this.liegt ? .5 : this.beast ? .3 : this.mount ? 2.5 : 1.62; }
+  constructor(G, spec, x, z, ry = 0, o = {}) { super(G, typeof spec === 'string' ? G.cast.animal(spec, o.tint) : G.cast.make(kittel(spec))); this.beast = typeof spec === 'string'; this.farbe = o.tint; this.n = o.n || ''; this.D = o.D || { r: '' }; this.id = o.id || 'statist'; this.haltung = o.an || 'idle'; this.place(x, z, ry, o.y ?? null); this.v0 = 0; this.f.an.base(this.haltung, 0); this.wegstecken(this.haltung); if (this.beast) { this.r = .55; this.h = .9; } G.statisten.push(this); }
+  get headY() { return this.liegt ? .5 : this.haltung === 'crouch' && !this.mount ? .92 : this.beast ? .3 : this.mount ? 2.5 : 1.62; }
   geh(x, z, v = 1.4, dann) { this.ziel = { x, z, v, dann }; return this; }
-  steh(an) { this.ziel = null; this.haltung = an || 'idle'; this.f.an.base(this.haltung, .25); return this; }
-  spiel(k, o = {}) { this.f.an.once(k, { fade: .12, ...o }); return this; }
+  steh(an) { this.ziel = null; this.haltung = an || 'idle'; this.f.an.base(this.haltung, .25); this.wegstecken(this.haltung); return this; }
+  /** Mit verschränkten Armen oder am Tisch hält niemand eine blanke Klinge; zum Hieb kommt sie wieder heraus */
+  wegstecken(k) { if (this.beast || !this.f.steck) return; if (/^(fold|sit|sittalk|drink|harvest|crouch|pickup)$/.test(k)) { if (!this.f.steckt && this.f.steck(true)) this.gst = 1; } else if (this.gst && /^(a\d|block|bash|swordidle|chop)$/.test(k)) { this.f.steck(false); this.gst = 0; } }
+  spiel(k, o = {}) { this.wegstecken(k); this.f.an.once(k, { fade: .12, ...o }); return this; }
   /** Liegt fest an einem Bettplatz */
   bett(s) { this.fest = s; return this.leg(1); }
   leg(sofort) { this.liegt = 1; this.f.an.once('death', { fade: sofort ? 0 : .1, hold: true, from: sofort ? 1.6 : 0, speed: sofort ? .01 : 1.2 }); return this; }
