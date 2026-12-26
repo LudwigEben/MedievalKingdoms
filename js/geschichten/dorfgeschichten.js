@@ -34,8 +34,8 @@ const gl = {
     /** Alle fassen das Seil; je weiter die Anzeige steigt, desto mehr lehnen sie sich zurück */
     packen() {
       const S = this, G = this.G, x0 = KX - 14.9, z0 = KZ + .8; new Tun(G, function* (T) { yield* T.geh(x0, z0 - .36, { ry: PI / 2, max: 3, eng: 1 }); }, { reiter: 0, sicht: 0, frei: 1, dann: () => {
-        const p = G.pl; if (!S.Z || S.hl) return; const H = S.hl = new Halten(G, 1.5), hz = d => () => new V3(p.p.x + d - S.Z?.v * .12, S.sy(p.p.x + d), z0); H.hand('l', hz(.62), 4); H.hand('r', hz(.26), 4); H.dinge.push(() => { const v = S.Z?.v || 0; H.beuge(.05 + .16 * v, .12 - .42 * v, 9); }); } });
-      this.zieh.forEach((s, i) => { s.fasst = () => { const v = S.Z?.v || 0; if (!S.Z) return; const r = new V3(s.p.x + .28 - v * .1, S.sy(s.p.x + .28), z0), l = new V3(s.p.x + .64 - v * .1, S.sy(s.p.x + .64), z0); fassen(s, r, l, .04 + .15 * v, .1 - .4 * v); }; void i; });
+        const p = G.pl; if (!S.Z || S.hl) return; const H = S.hl = new Halten(G, 1.5), hz = d => () => new V3(p.p.x + d - S.Z?.v * .12, S.sy(p.p.x + d), z0); const SEIL = new V3(1, 0, 0), ha = d => { const f = hz(d); return () => ({ p: f(), d: SEIL }); }; H.stab('l', ha(.62), 4); H.stab('r', ha(.26), 4); H.dinge.push(() => { const v = S.Z?.v || 0; H.beuge(.05 + .16 * v, .12 - .42 * v, 9); }); } });
+      this.zieh.forEach((s, i) => { s.fasst = () => { const v = S.Z?.v || 0; if (!S.Z) return; const r = new V3(s.p.x + .28 - v * .1, S.sy(s.p.x + .28), z0), l = new V3(s.p.x + .64 - v * .1, S.sy(s.p.x + .64), z0); fassen(s, r, l, .04 + .15 * v, .1 - .4 * v, { r: new V3(1, 0, 0), l: new V3(1, 0, 0) }); }; void i; });
     }
     lassen() { this.hl?.weg(); this.hl = null; for (const s of this.zieh || []) s.fasst = null; }
     oben() { const G = this.G; this.lassen(); this.Z = null; G.ui.lage(null); for (const e of [...this.exs]) this.exweg(e); const p = this.g.position, o = (x, z, y) => new V3(p.x + x, p.y + y, p.z + z); G.fest?.('Die Glocke im Fluss'); for (const s of this.fig) s.steh?.('idle'); G.musik = null;

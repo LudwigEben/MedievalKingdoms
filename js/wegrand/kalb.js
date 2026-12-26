@@ -1,5 +1,5 @@
 // Die mit der Laterne: Nachts liegt auf der Weide am Hof am Bach eine Kuh, die nicht fertig wird, und daneben steht eine, die nur die Laterne halten kann
-import * as THREE from 'three'; import { Fund } from './fund.js'; import { Zupacken } from './hand.js'; import { Rind, kalbForm, nass, schnitt, streicheln } from './vieh.js'; import { Blick } from '../brief.js'; import { Strick, Tun, bei, rechts, vorn } from '../tun.js'; import { streu } from '../orte/heu.js'; import { held } from '../held.js'; import { clamp, damp, dist2, lerp, smooth, wrapA } from '../util.js';
+import * as THREE from 'three'; import { Fund } from './fund.js'; import { Zupacken } from './hand.js'; import { Rind, kalbForm, nass, schnitt, streicheln } from './vieh.js'; import { Blick } from '../brief.js'; import { Strick, Tun, bei, rechts, vorn } from '../tun.js'; import { streu } from '../orte/heu.js'; import { BODEN, laterneM } from '../laterne.js'; import { held } from '../held.js'; import { clamp, damp, dist2, lerp, smooth, wrapA } from '../util.js';
 const V3 = THREE.Vector3, V = (x = 0, y = 0, z = 0) => new V3(x, y, z), PI = Math.PI, R = Math.random, { sin, cos, min, max } = Math;
 const O = [-12.6, 128.6], FELL = 0x9a6a47, NOT = { sex: 'f', outfit: 'gown', tex: 'c', gown: '#6a4a34', apron: '#b0a488', haube: '#cfc4a8', hairC: '#6a4326', form: [.2, .5, -.2], scale: .97 };
 const nachts = t => t > 20.7 || t < 4.2; /* so weit liegt die Kruppe hinter der Mitte der liegenden Kuh, so weit rollt der Leib zur Seite */ const KRUPPE = 1, SEITE = -.33;
@@ -37,7 +37,7 @@ export class Kalb extends Fund {
     this.rede(this.not, 'Mit der Frau reden', () => this.gespraech(), { wenn: () => !this.zu && (this.ph === 0 || this.ph === 5) }); this.lt = 1;
   }
   stroh(w, d) { const m = new THREE.Mesh(streu(w, d, 620, 5), new THREE.MeshStandardMaterial({ map: this.G.E.world.B.mats.get('heu').map, color: 0xe8d6ae, side: THREE.DoubleSide, roughness: 1 })); m.position.set(this.x + .5, this.y + .03, this.z0); m.receiveShadow = true; this.mesh(m); this.G.E.terrain.clearGrass?.(this.x + .5, this.z0, 1.9); }
-  leuchte(x, z) { const g = new THREE.Group(); this.lat = g; import('../geschichten/herzog-ablauf.js').then(m => { g.add(m.laterneM()); }); g.position.set(x, this.h(x, z) + .255, z); this.mesh(g); this.li = this.licht(x, z, .55, { flame: 0, int: 16, range: 11, farbe: 0xffb060 }); }
+  leuchte(x, z) { const g = new THREE.Group(); this.lat = g; g.add(laterneM(1)); g.position.set(x, this.h(x, z) + BODEN, z); this.mesh(g); this.li = this.licht(x, z, .55, { flame: 0, int: 16, range: 11, farbe: 0xffb060 }); }
   /** n: 0 im Leib, 1 im Stroh. Erst waagerecht heraus, dann sinkt es */
   kalbweg(n) { this.weg = n; const c = this.kalbS, x = this.x + KRUPPE + lerp(-.61, .62, n), t = smooth(.4, .8, n); c.p.set(x, this.y, this.zk); c.ry = PI / 2; this.kalb.hoch = lerp(.3, -.5, t) ; c.sync(); }
   seile(h, zug) { if (!this.sl) this.sl = [0, 1].map(() => new Strick(this.G, .009)); this.kalbS.f.g.updateMatrixWorld(true); const v = V(); ['L', 'R'].forEach((n, i) => { this.kalb.klaue(n, v); this.sl[i].setz(v.clone(), h); }); void zug; }

@@ -10,12 +10,12 @@ export class Tagwerk {
   eintrag(p) { const G = this.G, s = p.statt || p.D.statt?.(G); if (s) return [0, ...s]; const T = typeof p.D.tag === 'function' ? p.D.tag(G, wochentag(G.E.sky.day)) : p.D.tag, h = G.E.sky.time; let e = T[T.length - 1]; for (const q of T) if (q[0] <= h) e = q; return e; }
   update(dt) {
     const G = this.G; this.rechnet = 0; const q = G.ort; for (const n of this.N) if (!n.fertig && q.x > n.x0 - 90 && q.x < n.x1 + 90 && q.z > n.z0 - 90 && q.z < n.z1 + 90) { n.baue(6); break; }
-    const t = G.E.sky.day * 24 + G.E.sky.time, sprung = this.h !== null && Math.abs(t - this.h) > .34 + dt / 30; this.h = t; /* Nach einem Zeitsprung zählt nur, wer schon umgesetzt ist, als anwesend */ if (sprung) for (const p of this.L) { const e = this.eintrag(p); p.alt = e[1] + '|' + e[2] !== p.soll; } for (const p of this.L) { this.fuehre(p, dt, sprung); p.alt = false; }
+    const t = G.E.sky.day * 24 + G.E.sky.time, sprung = this.h !== null && Math.abs(t - this.h) > .34 + dt / 30; this.h = t; /* Nach einem Zeitsprung zählt nur, wer schon umgesetzt ist, als anwesend */ if (sprung) for (const p of this.L) { const e = this.eintrag(p); p.alt = e[1] + '|' + e[2] !== p.soll || !!p.D.gone?.(G); } for (const p of this.L) { this.fuehre(p, dt, sprung); p.alt = false; }
     for (const n of this.N) for (const d of n.T || []) if (d.zuT && (d.zuT -= dt) <= 0) { d.zuT = 0; if (this.L.some(p => p.route && dist2(p.p.x, p.p.z, d.mx ?? d.x, d.mz ?? d.z) < 1.8) || dist2(q.x, q.z, d.mx ?? d.x, d.mz ?? d.z) < 1.1) d.zuT = 1; else this.tuer(d, false); }
   }
   tuer(d, an) { const G = this.G, L = d.sol && G.pforten.L.includes(d) ? G.pforten : null; if (L) { if (L.offen(d) !== an) L.schalte(d, an); } else if (!!G.wohn.offen(d) !== an) G.wohn.schalte?.(d, an); }
   fuehre(p, dt, sprung) {
-    const G = this.G; if (p.tot) return; if ((p.tq = (p.tq ?? Math.random() * .7) - dt) < 0 || sprung) { p.tq = .6; const e = this.eintrag(p), k = e[1] + '|' + e[2]; if (k !== p.soll) { const neu = p.soll === undefined; if (neu || sprung) { p.soll = k; this.stelle(p, e); } else if ((p.warte = (p.warte ?? Math.random() * (e[3]?.eile ? .5 : 5)) - .6) <= 0 && this.schick(p, e)) { p.soll = k; p.warte = undefined; } } }
+    const G = this.G; if (p.tot) return; if (sprung && p.D.gone?.(G)) { /* abgereist: wer wiederkommt, sucht sich einen neuen Platz */ p.soll = undefined; p.route = null; return; } if ((p.tq = (p.tq ?? Math.random() * .7) - dt) < 0 || sprung) { p.tq = .6; const e = this.eintrag(p), k = e[1] + '|' + e[2]; if (k !== p.soll) { const neu = p.soll === undefined; if (neu || sprung) { p.soll = k; this.stelle(p, e); } else if ((p.warte = (p.warte ?? Math.random() * (e[3]?.eile ? .5 : 5)) - .6) <= 0 && this.schick(p, e)) { p.soll = k; p.warte = undefined; } } }
     if (p.route && G.talkTo !== p) this.lauf(p, dt);
   }
   ort(s, p) { const k = G => typeof s === 'string' ? G.E.world.spots[s] : { x: s[0], z: s[1], ry: s[2] || 0, y: s[3] ?? G.E.phys.ground(s[0], s[1], p.p.y + 1) }; const o = k(this.G); if (!o) throw new Error('Ort fehlt: ' + s); return o; }
@@ -29,7 +29,7 @@ export class Tagwerk {
     }
   }
   /** sofort an den Ort setzen */
-  stelle(p, e) { const s = this.frei(p, this.ort(e[1], p), e[2], e[1]); p.neben = null; if (p.schlaeft && p._f) p._f.an.stop(.05); p.route = null; p.p.set(s.x, s.y, s.z); p.ry = s.ry; p.home = { x: s.x, y: s.y, z: s.z, ry: s.ry }; if (p._f) p.sync(); this.haltung(p, s.an || e[2]); }
+  stelle(p, e) { const s = this.frei(p, this.ort(e[1], p), e[2], e[1]); p.neben = null; if (!p.hidden) p.off = false; if (p.schlaeft && p._f) p._f.an.stop(.05); p.route = null; p.p.set(s.x, s.y, s.z); p.ry = s.ry; p.home = { x: s.x, y: s.y, z: s.z, ry: s.ry }; if (p._f) p.sync(); this.haltung(p, s.an || e[2]); }
   /** Steht dort schon jemand, daneben treten: Zwei Leute auf demselben Fleck gibt es nicht */
   frei(p, s, an, name) {
     if (an === 'heim') return s; const fest = an === 'schlaf' || /sit/.test(an), eng = fest ? .55 : .72, P = this.G.E.phys, voll = (x, z) => this.L.some(q => q !== p && !q.alt && q.soll !== undefined && !q.off && !q.hidden && !q.tot && !q.drin && (q.route ? q.neben && dist2(q.neben.x, q.neben.z, x, z) < eng : Math.abs(q.p.y - s.y) < 1 && dist2(q.p.x, q.p.z, x, z) < eng)); if (!voll(s.x, s.z)) return s;

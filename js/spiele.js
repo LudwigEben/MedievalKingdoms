@@ -1,4 +1,4 @@
-// Zeitvertreib und Ruhm: Würfelspiel, Wettschießen, Pferderennen, Chronik der Taten, Handlaterne
+// Zeitvertreib und Ruhm: Würfelspiel, Wettschießen, Pferderennen, Chronik der Taten
 import * as THREE from 'three';
 import { QUESTS } from './story.js'; import { PLACES } from './layout.js'; import { clamp, damp, dist2, wrapA } from './util.js';
 const V3 = THREE.Vector3, R = Math.random, el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; }, btn = (t, f, c) => { const b = el('button', c, t); b.onclick = f; return b; };
@@ -67,9 +67,4 @@ export class Chronik {
   update(dt) { if ((this.t -= dt) > 0) return; this.t = 1.6; const G = this.G, S = G.S; S.taten ??= {}; if (G.regie.S || G.talkTo) return; for (const [k, n, d, f] of TATEN) if (!S.taten[k] && f(G)) { S.taten[k] = 1; G.xp(20); G.A.play('gem', { v: .5, vary: 0 }); G.ui.banner('Tat: ' + n, `${Object.keys(S.taten).length} von ${TATEN.length} Taten in der Chronik.`); break; } }
   /** Zählt zusammenhängende Kämpfe und verlangsamt den letzten Treffer */
   gefallen(f) { const G = this.G, rest = G.foes.some(e => !e.dead && !['ruhe', 'heim'].includes(e.state) && e.p.distanceTo(G.pl.p) < 30); this.n = (this.n || 0) + 1; if (rest || G.regie.S) return; const n = this.n; this.n = 0; if (n >= 3 && !this.weh) { G.S.fl.unversehrt = 1; G.ui.note('Unversehrt gesiegt', 'gut'); } this.weh = 0; if (f.p.distanceTo(G.pl.p) < 9 && (n > 1 || f.D.boss)) { G.slow(.22, .55); G.pl.cam.nah = .8; G.A.play('pauke', { v: .8, rate: .8 }); } }
-}
-// ---------- Handlaterne: brennt nachts von selbst
-export class Laterne {
-  constructor(G) { this.G = G; const g = this.g = new THREE.Group(), M = (c, e = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, metalness: e ? 0 : .7, emissive: e, emissiveIntensity: 3.2 }), a = (q, m, y) => { const k = new THREE.Mesh(q, m); k.position.y = y; g.add(k); }; const e = M(0x2a241e); a(new THREE.CylinderGeometry(.055, .062, .02, 8), e, 0); a(new THREE.CylinderGeometry(.04, .046, .12, 8), M(0xffc070, 0xff9030), .07); a(new THREE.ConeGeometry(.066, .06, 8), e, .16); a(new THREE.TorusGeometry(.028, .006, 6, 14), e, .21); this.l = { x: 0, y: 0, z: 0, int: 0, range: 13, flame: 0, night: false, mit: 1, farbe: 0xffcf9a }; G.E.world.lamps.push(this.l); }
-  update(dt) { const G = this.G, p = G.pl, n = G.E.U.uNight.value, an = !p.dead && !this.aus && (G.hoehle.da || p.p.y > -20 && n > .3 && G.E.indoor < .5) && p.f.g.visible && !G.heim.an && !p.nass && !p.mount?.kahn; if (this.g.parent !== p.f.g) { p.f.g.add(this.g); this.g.position.set(.25, .84, .06); } this.g.visible = an; this.g.rotation.x = Math.sin(p.t * 5) * Math.min(.3, p.speed * .06); this.k = damp(this.k || 0, an ? 1 : 0, 3, dt); const l = this.l, s = Math.sin(p.ry), c = Math.cos(p.ry); l.int = this.k < .03 ? 0 : 9 * this.k; l.x = p.p.x + s * .55 + c * .55; l.z = p.p.z + c * .55 - s * .55; l.y = p.p.y + (p.mount ? 2 : 1.25); if (G.hoehle.da) { l.x = p.p.x + c * .8 - s * .12; l.z = p.p.z - s * .8 - c * .12; l.y = p.p.y + 1.55; l.int *= 1.3; } }
 }

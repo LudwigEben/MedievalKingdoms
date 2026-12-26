@@ -9,8 +9,10 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Handlung | Was man sieht | Dauer | Bild |
 |---|---|---|---|
 | Wasser schöpfen am Brunnen | Eimer vom Rand nehmen, ans Seil hängen, hinablassen, eintauchen, Zug um Zug heraufholen, vom Seil nehmen | 11 s | ja |
-| Eimer tragen | Arm gestreckt, Körper gleicht aus, Wasser schwappt; voll höchstens 2,6 m/s | – | ja |
+| Eimer tragen | Henkel in der geschlossenen Faust, Eimer hängt frei neben dem Bein, Arm gestreckt, Körper gleicht aus, Wasser schwappt; voll höchstens 2,6 m/s | – | ja |
 | Pferd oder Kuh tränken | vor den Kopf treten, Eimer mit beiden Händen anheben, Maul taucht ein, Wasser sinkt, Eimer wird von selbst abgestellt | 12–16 s | ja |
+| Laterne bei Nacht | rechte Hand nimmt sie vom Gürtel, übergibt vor dem Bauch an die linke; dort trägt sie die Faust am Ring, sie pendelt mit dem Schritt. Kampf, Reiten und jede zweihändige Arbeit: zurück an den Gürtel | 1,4 s | ja |
+| Zügel halten | beide Fäuste schließen sich um die Zügel, auch bei Begleitern | – | ja |
 | Eimer am Ufer oder Fass füllen, Feuer löschen | hocken und durchziehen; schwungvoll ausgießen. Bei Brand 1,8-mal so schnell | 2–4 s | ja, außer Fass |
 | Aufsitzen, Absitzen | zur linken Seite gehen, Hand an Mähne und Sattel, Fuß in den Bügel, Bein über die Kruppe; umgekehrt beim Absitzen. Ist links kein Platz, dann rechts | 2–5 s | ja |
 | In den Kahn steigen, aussteigen | Schritt über den Bordrand, Arme halten Gleichgewicht, Kahn schaukelt | 1–2 s | Einsteigen ja |

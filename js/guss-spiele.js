@@ -110,8 +110,8 @@ export class AmBalg extends Sicht {
   druck(x) { this.tritt(x < innerWidth / 2 ? 1 : 0); }
   tritt(i) { if (this.fertig) return; const k = this.b.druck(i); if (k > .75) this.gut = min(1, (this.gut || 0) + .34); else if (k > 0) this.gut = max(0, (this.gut || 0) - .2); if (k > 0 && k < .5 && !this.w1) { this.w1 = 1; this.sag('Zu früh. Der Balg war noch halb leer. Wartet, bis er sich gefüllt hat.'); } }
   arbeit(dt) { const l = this.b.takt(dt); this.gut = max(0, (this.gut || 0) - dt * .22); this.h = clamp(this.h + l * .034 * (.55 + .6 * this.gut) - dt * .0045, this.o.hitze * .9, 1); this.o.feuer(this.h, l / dt); const L = this.o.reden; if (L[this.i] && this.h >= L[this.i][0]) this.sag(L[this.i++][1]); if (this.h >= this.o.bis && !this.fertig) { this.fertig = 1; this.sag(this.o.schluss).knoepfe([this.o.knopf || 'Den Balg loslassen', () => this.ende(1)]); } }
-  auge(hoch) { const p = this.o.steh, v = vorn(p.ry); return { pos: V(p.x, p.y + 1.78, p.z).addScaledVector(v, -.3), ziel: V(p.x, p.y + (hoch ? .9 : .95), p.z).addScaledVector(v, 1.6), fov: hoch ? 76 : 70 }; }
-  haende(dt, f) { const a = this.b.griff(0), b = this.b.griff(1), y = V(0, .035, 0); /* rechts ist x+ des Balgs, der Spieler sieht in +z: Hände vertauscht */ this.fi.f = f; const p = { f, ry: this.o.steh.ry }; fassen2(p, a.add(y), b.add(y), .06, .3 + .12 * (1 - min(this.b.B[0].k, this.b.B[1].k))); }
+  auge(hoch) { const p = this.o.steh, v = vorn(p.ry); return { pos: V(p.x, p.y + 1.86, p.z).addScaledVector(v, -.52), ziel: V(p.x, p.y + (hoch ? .82 : .8), p.z).addScaledVector(v, 1.6), fov: hoch ? 76 : 70 }; }
+  haende(dt, f) { const a = this.b.griff(0), b = this.b.griff(1); /* rechts ist x+ des Balgs, der Spieler sieht in +z: Hände vertauscht */ this.fi.f = f; const p = { f, ry: this.o.steh.ry }; const q = rechts(p.ry); fassen2(p, a, b, .06, .3 + .12 * (1 - min(this.b.B[0].k, this.b.B[1].k)), { r: q.clone().negate(), l: q }); }
 }
 // ---------- An der Mündung
 /**
