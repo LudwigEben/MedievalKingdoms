@@ -74,6 +74,15 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Stopfen aus dem Krug ziehen | linke Hand hält den Krug, die rechte zieht mit zweimaligem Rütteln, dreht ihn um und stellt ihn auf das Bord | 7 s | ja |
 | Kastanie gegen König tauschen | Kastanie vom Brett nehmen, König auf ihren Platz stellen | 5 s | ja |
 | Am Leinen schwimmen | Leinen umbinden, Adelind hält das andere Ende mit beiden Händen; es hängt durch, spannt sich nach gut zehn Metern und hält; die Strömung trägt ab, wer gerade hinüber will, treibt hinter den Pfosten | laufend | ja |
+| Talgglocke abdrehen | die Form dreht sich auf der Spindel, die eigene Hand führt das Eisen von vorn heran; Späne fallen, die Form wird sichtbar schlanker, bis sie an der Rippe anliegt | 40–60 s | ja |
+| Wachsbuchstaben setzen | Spruch wählen oder selbst schreiben; Buchstabe für Buchstabe wird an die Schulter der Form gedrückt | 10–20 s | ja |
+| Grube füllen und ausgraben | mit der Schaufel in den Erdhaufen stechen, heben, in die Grube werfen; die Erde steigt Schicht um Schicht, Bretter kommen dazu; am Morgen umgekehrt | je Schicht 6 s | ja |
+| Zinn abwiegen | Barren vom Tisch nehmen, auf die Schale legen; der Balken neigt sich nach dem Gewicht, schwingt und kommt zur Ruhe | 20–60 s | ja |
+| Balg drücken | zwei Hände, zwei Bälge im Wechsel; die Flamme wächst und wechselt die Farbe, zu hastig bringt wenig Luft | je 20–30 s | ja |
+| Gaben in den Ofen werfen | Gabe annehmen, zum Ofen gehen, über den Rand werfen; Funken steigen auf | 5 s | ja |
+| An der Mündung liegen, Hand heben und senken | man liegt neben der Mündung auf der Erde; gehobene Hand: der Zapfen schließt, das Metall steht; gesenkte Hand: es läuft weiter | 40–60 s | ja |
+| Mantel zerschlagen | mit dem Hammer von oben nach unten; Schale für Schale bricht ab und bleibt in Stücken liegen | 6 s | ja |
+| Glocke läuten | am Seil ziehen, sie schwingt mit Verzögerung aus | 2 s | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |

@@ -70,7 +70,7 @@ export function inselH(x, z, bett = -2.85) {
   let h = lerp(bett, .25 + fbm(x * .06, z * .06 + 4, 3) * .5 + smooth(.75, .1, e) * 1.25, smooth(1.34, .74, e)); const bank = smooth(1.5, .4, Math.hypot(u * 1.5, (z - INSEL.z + INSEL.rz * .98) / 17)); h = Math.max(h, lerp(bett, WATER + .42, bank)); return lerp(h, Math.min(h, WATER - 1.1), bucht);
 }
 // Mitte x, z, halbe Breite, halbe Tiefe, Drehung, höchste Geländehöhe
-const GRUBEN = [[-85, 29, 3, 4, 0, 2.12], [-96, 18, 2, 3, .7, 2.42], [-41, 150, 4, 6, 1.57, 2.08], [-43, 64, 3, 4, -3.02, 2.08], [-21, 112.4, 3, 4, -3.04, 3.04], [-66, 111, 2, 3, 1.87, 2.18], [3, 60, 2, 3, 1.67, 1.02], [364.6, -40.4, 5, 2.4, .22, 55.95], [364.8, -7.4, 4.6, 2.7, 2.94, 55.95], [371.6, -33.4, 2.1, 1.7, -.45, 55.98], [-323, -301.4, 1.5, .95, 0, -.02]];
+const GRUBEN = [[-85, 29, 3, 4, 0, 2.12], [-96, 18, 2, 3, .7, 2.42], [-41, 150, 4, 6, 1.57, 2.08], [-43, 64, 3, 4, -3.02, 2.08], [-21, 112.4, 3, 4, -3.04, 3.04], [-66, 111, 2, 3, 1.87, 2.18], [3, 60, 2, 3, 1.67, 1.02], [364.6, -40.4, 5, 2.4, .22, 55.95], [364.8, -7.4, 4.6, 2.7, 2.94, 55.95], [371.6, -33.4, 2.1, 1.7, -.45, 55.98], [-323, -301.4, 1.5, .95, 0, -.02], [249, 47.25, .1, 2.25, 0, 5.45]];
 /** Normalen in halber Größe, für das Auge gleich */
 const knorm = n => { const L = n.length / 3, q = new Int16Array(L * 4); for (let i = 0; i < L; i++) for (let k = 0; k < 3; k++) q[i * 4 + k] = Math.round(n[i * 3 + k] * 32767); return new THREE.BufferAttribute(q, 4, true); };
 export class Terrain {
