@@ -92,7 +92,7 @@ export class Ablauf extends Geschichte {
   baum() {
     const G = this.G, y = G.E.world.spots.falkenbaum.y, A = V(TOT.ast[0], y + TOT.ast[1], TOT.ast[2]), B = V(TOT.ast[0], y + TOT.ast[1] - .55, TOT.ast[2]), f = new Falke(G, 'falke'); f.modus = 'fliegt'; f.nick = 1.32; f.ry = 2.2; f.schlag = 0; const b = this.b = { f, A, B, t: 0, sw: 0, zap: 2 }; b.seil = new Seil(this, A, B, { n: 4, r: .2, dick: .009, farbe: 0x5a3a22, f: () => this.los('pfeil') });
     b.griffe = G.E.world.totbaum.bild(new THREE.MeshStandardMaterial({ color: 0x54483a, roughness: 1 })); if (b.griffe) this.mesh(b.griffe);
-    b.x = this.ex(TOT.x, TOT.z, 'Den Riemen vom Ast lösen', () => this.nimm(), { y: y + TOT.gabel, r: 1.6, pr: 2, wenn: () => !!this.b && !G.klettern.an && G.pl.p.y > y + 3.4 });
+    b.x = this.ex(TOT.x, TOT.z, 'Den Riemen vom Ast lösen', () => this.nimm(), { y: y + TOT.gabel, r: 1.6, pr: 2, griff: null, wenn: () => !!this.b && !G.klettern.an && G.pl.p.y > y + 3.4 });
   }
   baumWeg() { const b = this.b; if (!b) return; this.b = null; b.f.weg(); if (b.x) this.exweg(b.x); for (const z of b.seil.Z || []) { z.weg = 1; this.zie = this.zie.filter(q => q !== z); if (this.G.ziele) this.G.ziele = this.G.ziele.filter(q => q !== z); } if (this.G.ziele && !this.G.ziele.length) this.G.ziele = null; this.meshweg(b.seil.m); if (b.griffe) this.meshweg(b.griffe); }
   baumTakt(dt) {
@@ -116,7 +116,7 @@ export class Ablauf extends Geschichte {
     const G = this.G, st = wo(G); if (!st) { const an = this.frei && !G.regie.S && this.d(TOT.x, TOT.z) < 130; if (an && !this.b) this.baum(); else if (!an && this.b && this.d(TOT.x, TOT.z) > 150) this.baumWeg(); if (this.b) this.baumTakt(dt); } else if (this.b) this.baumWeg();
     if (st === 1 && !this.gr && !this.film) this.faust(); if (st !== 1 && this.gr && !this.fl && !this.film) this.handleer(); this.gr?.update(dt);
     const nah = dist2(G.ort.x, G.ort.z, KZ.x, KZ.z) < 90, da = st >= 2 && nah && !this.fl && !this.film && !this.wirft && !(D(G).frei && !D(G).wieder && G.E.sky.day <= (D(G).tag ?? 0)); this.aufReck(da); this.sitz?.update(dt);
-    if (!this.wx && [2, 3, 4, 8, 99].includes(st)) this.wx = { fest: 1, x: KANTE.x, z: KANTE.z, y: KZ.y, r: 1.7, pr: 1.4, label: 'Swinde fliegen lassen', wenn: () => this.darf(), f: () => this.wurf() }, G.extra.push(this.wx); if (this.wx && !G.extra.includes(this.wx)) G.extra.push(this.wx);
+    if (!this.wx && [2, 3, 4, 8, 99].includes(st)) this.wx = { fest: 1, x: KANTE.x, z: KANTE.z, y: KZ.y, r: 1.7, pr: 1.4, griff: null, label: 'Swinde fliegen lassen', wenn: () => this.darf(), f: () => this.wurf() }, G.extra.push(this.wx); if (this.wx && !G.extra.includes(this.wx)) G.extra.push(this.wx);
     if (this.fl) this.fl.takte?.(dt);
   }
   darf() { const G = this.G, q = wo(G), h = G.E.sky.time; return !this.fl && !this.film && !!this.sitz && !G.pl.tun && !G.pl.mount && G.pl.combat < 1 && (q === 2 || q === 3 || q === 8 || q === 4 && !!D(G).los || q === 99 && h > 4.6 && h < 21); }

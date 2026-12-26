@@ -1,0 +1,33 @@
+# Spielzeit: Schätzung
+
+Stand: 26.12.2026, mit der Geschichte „In andere Länder“. Gerechnet mit `node tools/spielzeit.mjs`, das Aufgaben, Stufen, Wege und Wörter aus dem Spiel selbst zählt.
+
+**Kein Mensch hat das Spiel bisher ganz durchgespielt.** Die Zahlen sind gerechnet, nicht gemessen. Deshalb stehen überall Spannen.
+
+| Teil | Umfang | Zügig | Gründlich |
+|---|---|---|---|
+| Haupthandlung | 10 Aufgaben, 67 Stufen, 21 700 Wörter | 2½ h | 5½ h |
+| Nebengeschichten | 52 Aufgaben, 175 Stufen, 51 400 Wörter | 7 h | 15 h |
+| Freies Erkunden | siehe unten | 2 h | 8 h |
+| **Zusammen** | | **rund 12 h** | **rund 28 h** |
+
+Ein einzelner Durchgang, der die meisten Nebengeschichten mitnimmt, dürfte bei 15 bis 20 Stunden liegen.
+
+## So ist gerechnet
+| Anteil | Zügig | Gründlich |
+|---|---|---|
+| Lesen | 55 % der Texte, 200 Wörter je Minute | 80 % der Texte, 150 Wörter je Minute |
+| Handeln je Stufe (suchen, kämpfen, tragen, reden) | 1,2 Minuten | 3 Minuten |
+| Wege | Luftlinie × 1,3 bei 5 m/s | Luftlinie × 1,8 bei 3,6 m/s |
+
+Texte werden nie zu 100 % gelesen, weil Entscheidungen Zweige ausschließen. Wege machen nur etwa ein Achtel aus; das Spiel wird also nicht durch Laufen gestreckt.
+
+## Freies Erkunden
+Geschätzt, nicht gezählt: Orte entdecken und Inschriften lesen, Truhen und Schatzkarten, Mühle, Würfel, Pferderennen, Bogenwettkampf, Schlitten, Eislaufen, Falkenflug, Klettern, Handwerk, Kräuter, die Tiere des Tierbuchs, Zufallsbegegnungen und Himmelszeichen. Wer daran keine Freude hat, ist schnell fertig.
+
+## Was die Schätzung unsicher macht
+- Kämpfe dauern je nach Können sehr verschieden lang.
+- Der Wert „Handeln je Stufe“ ist die schwächste Annahme. Er entscheidet über mehr als die Hälfte der Zeit.
+- Ein zweiter Durchgang mit der anderen Seite im Krieg ist nicht mitgezählt.
+
+Wenn Sie beim Spielen auf die Uhr sehen und eine Geschichte nennen, lässt sich der Wert je Stufe berichtigen.

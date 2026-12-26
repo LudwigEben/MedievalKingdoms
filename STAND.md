@@ -33,8 +33,10 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 | A.3 Absturz, Speicher | Speicherbedarf gesenkt bei gleichem Bild, sparsamer Neustart nach Absturz (`js/notlauf.js`), siehe unten. Am iPad noch zu bestätigen |
 | A.4 Durch Tiere laufen | behoben (`js/leiber.js`, `tests/tiere-fest.mjs`): Pferde, Kühe, Schafe, Schweine, Hirsche und Hunde haben feste Körper, zu Fuß wie zu Pferd. Angerempelte Tiere gehen einen Schritt zur Seite |
 | B.5 Filmszenen ruhiger, Antippen, Musik | umgesetzt (`js/regie.js`, `tests/film-tippen.mjs`), siehe unten |
-| B.6 Handlungen sichtbar und glaubwürdig | in Arbeit: Eimer, Pferd, Kahn, Truhen, Türen, Aufheben, Werkzeuge, Essen sind umgesetzt; Liste in HANDLUNGEN.md, Prüfung `tests/griffe.mjs` |
-| C.7–C.10 Umfang, Schätzung, Geschichten, Ausbauplan | offen |
+| B.6 Handlungen sichtbar und glaubwürdig | in Arbeit: Eimer, Pferd, Kahn, Truhen, Türen, Aufheben, Werkzeuge, Essen, Übergaben, Schmieden und Brauen sind umgesetzt; Liste in HANDLUNGEN.md, Prüfung `tests/griffe.mjs` |
+| C.8 Spielzeit | geschätzt in SPIELZEIT.md: rund 12 bis 28 Stunden |
+| C.9 Neue Nebengeschichten | „In andere Länder“ (Falkenflug, `js/geschichten/falke.js`, `tests/falke.mjs`) ist fertig; weitere folgen |
+| C.7, C.10 Umfang, Spielstände, Ausbauplan | offen |
 
 **A.1 Ton.** Eine einzelne Ursache lässt sich ohne iPad nicht beweisen. Beseitigt sind alle Schwachstellen, die unter iPadOS zur Stille führen: (1) Der Tonausgang wurde beim Aufsetzen des Fingers angelegt; Safari erlaubt ihn erst beim Loslassen. (2) Reiner Web-Audio-Ton gilt als Nebengeräusch und wird vom Stummmodus oder von anderen Apps verdrängt; jetzt meldet sich das Spiel als Wiedergabe an (`audioSession`), ältere Fassungen bekommen einen stillen Dauerton als Ersatz. (3) Alle fünf Musikstücke wurden sofort vollständig entpackt (rund 300 MB); jetzt liegt nur das laufende Stück im Speicher, gesamt rund 75 MB. (4) Blieb der Ausgang nach einer Unterbrechung hängen, blieb es für immer still; jetzt prüft das Spiel alle zwei Sekunden, ob die Uhr des Ausgangs läuft, und ersetzt ihn. (5) Musik und Geräusche waren sehr leise abgemischt und sind jetzt deutlich lauter. Dazu im Menü: Tonregler, drei Prüftöne auf drei Wegen, Diagnose zum Abfotografieren.
 

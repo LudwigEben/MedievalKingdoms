@@ -32,7 +32,12 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Schmieden an der Werkbank | Hammer und glühendes Werkstück, fünf Schläge mit Funken, nachdem das Fenster zu ist | 3 s | ja |
 | Tränke brauen | am Kessel mit der Kelle rühren, am Tisch Kräuter im Mörser zerstoßen | 3 s | ja |
 | Übergabe im Gespräch | der eine reicht Gegenstand oder Geldbeutel, der andere nimmt ihn | 1,7 s | ja |
-| Spiegel drehen, Steinplatte schieben, Beet | Hand auf den Gegenstand | 1–1,5 s | nein |
+| Falke: vom Reck nehmen, tragen, abwerfen | Hand unter den Fuß, er steigt über; zur Kante, Arm senken, Stoß in den Wind | 7 s | ja |
+| Falke aus dem Baum lösen | Stamm hinauf, Riemen abnehmen; oder Pfeil durch den Riemen | 2 s | ja |
+| Spiegel drehen, Steinplatte schieben, mit anpacken | mit beiden Armen dagegenstemmen | 2 s | ja |
+| Schlamm wegwischen, im Heu wühlen, im Beet arbeiten | wischen oder mit beiden Händen graben, Halme fliegen | 2,5 s | ja |
+| Verwundeten oder Gestürzten helfen | in die Hocke, Hand an die Schulter | 2 s | ja |
+| Brot auslegen | aus der Tasche nehmen, ablegen; es bleibt liegen | 2 s | ja |
 | Hinsetzen, schlafen, klettern, schwimmen, Schlitten, Eislauf, Hund versorgen, Pferd füttern | eigene ältere Abläufe | – | früher geprüft |
 | Handeln, Gespräche, Würfeln, Warten | Fenster oder Zeitsprung, kein Griff | – | – |
 
