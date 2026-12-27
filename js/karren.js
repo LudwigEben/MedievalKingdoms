@@ -1,8 +1,8 @@
 // Ochsenkarren: zwei Räder, Deichsel, Joch. Die Ochsen ziehen, der Karren folgt dem Boden, jedes Rad rollt genau so weit, wie es muss
-import * as THREE from 'three'; import { boxG, M4 } from './build.js'; import { clamp, damp, wrapA } from './util.js'; import { Rind } from './wegrand/vieh.js';
+import * as THREE from 'three'; import { boxG, M4 } from './build.js'; import { clamp, damp, wrapA } from './util.js'; import { Rind, ochse } from './wegrand/vieh.js';
 const V3 = THREE.Vector3, PI = Math.PI, { sin, cos, abs, atan2, max, min } = Math;
 /** Maße in Metern: Radhalbmesser, halbe Spurweite, Achse bis Joch, Achse bis Ochsenmitte, Höhe des Jochs, Ochsen seitlich */
-export const MASS = { rad: .64, spur: .76, joch: 3.2, ochs: 2.42, hoch: 1.44, seit: .47, sitz: [.0, 1.13, .74] };
+export const MASS = { rad: .64, spur: .76, joch: 3.2, ochs: 2.42, hoch: 1.63, seit: .47, sitz: [.0, 1.13, .74] };
 const HELL = [.74, .62, .46], HOLZ = [.6, .5, .38], DUNKEL = [.42, .35, .27];
 let vorlage;
 /** Balken von a nach b */
@@ -15,7 +15,7 @@ function bauen(G) {
     for (const s of [-1, 1]) { for (const [y, k] of [[.36, 0], [.74, 1]]) b(s * (.6 + k * .1), R + y, -1.3, s * (.6 + k * .1), R + y, 1.16, .06, .06); for (let i = 0; i < 8; i++) { const z = -1.18 + i * .322; b(s * .56, R + .16, z, s * .72, R + .84, z, .036, .036, i % 3 ? HELL : HOLZ); } }
     for (const z of [-1.2, 1.06]) for (const y of [.34, .52, .7]) b(-.64, R + y, z, .64, R + y, z, .11, .035, HELL, 'plank'); /* Bock */ b(-.68, R + .47, .74, .68, R + .47, .74, .04, .3, HELL, 'plank');
     /* Joch: über den Nacken geschwungen, darunter die Bügel */ const N = 26, P = []; for (let i = 0; i <= N; i++) { const x = -.86 + 1.72 * i / N; P.push(new V3(x, H + .05 * cos((abs(x) - Q) * 5.2) - .02 * (abs(x) > .7), J)); } B.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 40, .058, 9), 'beam', M4(), { set, tint: HELL });
-    for (const s of [-1, 1]) { const K = []; for (let i = 0; i <= 14; i++) { const a = PI * i / 14; K.push(new V3(s * Q + cos(a) * .2, H - .06 - sin(a) * .56, J)); } B.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(K), 26, .017, 7), 'beam', M4(), { set, tint: DUNKEL }); } for (const q of [-1, 0, 1]) B.add(new THREE.TorusGeometry(.085, .016, 7, 16), 'heu', M4(q * .025, H - .03, J, q * .1, 1, 0, 0), { set });
+    for (const s of [-1, 1]) { const K = []; for (let i = 0; i <= 14; i++) { const a = PI * i / 14; K.push(new V3(s * Q + cos(a) * .22, H - .06 - sin(a) * .7, J)); } B.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(K), 26, .017, 7), 'beam', M4(), { set, tint: DUNKEL }); } for (const q of [-1, 0, 1]) B.add(new THREE.TorusGeometry(.085, .016, 7, 16), 'heu', M4(q * .025, H - .03, J, q * .1, 1, 0, 0), { set });
     const kasten = fert(set), RS = 'karrenrad';
     { const f = new THREE.Shape(); f.absarc(0, 0, R, 0, PI * 2, false); const h = new THREE.Path(); h.absarc(0, 0, R - .095, 0, PI * 2, true); f.holes.push(h); const g = new THREE.ExtrudeGeometry(f, { depth: .075, bevelEnabled: false, curveSegments: 30 }); g.translate(0, 0, -.0375); g.rotateY(PI / 2); B.add(g, 'plank', M4(), { set: RS, tint: HOLZ }); const c = balken(B, RS); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2; c(0, sin(a) * .06, cos(a) * .06, 0, sin(a) * (R - .08), cos(a) * (R - .08), .042, .056, HELL); /* Fugen der Felgen */ if (i % 2) { const q = a + .31; c(-.0385, sin(q) * (R - .094), cos(q) * (R - .094), -.0385, sin(q) * (R - .002), cos(q) * (R - .002), .006, .012, DUNKEL); c(.0385, sin(q) * (R - .094), cos(q) * (R - .094), .0385, sin(q) * (R - .002), cos(q) * (R - .002), .006, .012, DUNKEL); } }
       const n = new THREE.CylinderGeometry(.075, .075, .3, 14); n.rotateZ(PI / 2); B.add(n, 'beam', M4(), { set: RS, tint: HOLZ }); for (const x of [-.09, .09]) { const r = new THREE.TorusGeometry(.078, .009, 6, 18); r.rotateY(PI / 2); B.add(r, 'p_metal0', M4(x, 0, 0), { set: RS }); } const st = new THREE.CylinderGeometry(.04, .04, .36, 10); st.rotateZ(PI / 2); B.add(st, 'beam', M4(), { set: RS, tint: DUNKEL }); }
@@ -26,8 +26,8 @@ function bauen(G) {
 /** B: Bühne oder Fund; o.tint: Farben der Ochsen, o.namen */
 export class Karren {
   constructor(B, x, z, ry, o = {}) {
-    this.B = B; const G = this.G = B.G, b = bauen(G); this.g = b.g; this.raeder = b.r; B.mesh(this.g); this.kahn = this.wagen = this.szene = 1; this.p = new V3(x, 0, z); this.ry = ry; this.v0 = this.w0 = this.wr = 0; this.soll = 0; this.lenk = 0; this.sitze = []; this.t = 0;
-    this.ochsen = [1, -1].map((s, i) => { const q = B.stat('cow', x, z, ry, { tint: (o.tint || [0x9a6a3c, 0xc8a878])[i], n: (o.namen || ['Falch', 'Blass'])[i] }); q.f.g.scale.setScalar(1.05); q.seite = s; q.fest = { x, y: 0, z, ry }; q.h = 1.4; q.r = .4; q.rr = new Rind(q); q.geschubst = () => {}; return q; }); this.lage(1);
+    this.B = B; const G = this.G = B.G, b = bauen(G); this.g = b.g; this.raeder = b.r; B.mesh(this.g); this.kahn = this.wagen = this.szene = 1; this.p = new V3(x, G.E.phys.ground(x, z), z); this.ry = ry; this.v0 = this.w0 = this.wr = 0; this.soll = 0; this.lenk = 0; this.sitze = []; this.t = 0;
+    this.ochsen = [1, -1].map((s, i) => { const q = B.stat('cow', x, z, ry, { tint: (o.tint || [0x9a6a3c, 0xc8a878])[i], n: (o.namen || ['Falch', 'Blass'])[i] }); ochse(q); q.f.g.scale.setScalar(1.05); q.seite = s; q.fest = { x, y: 0, z, ry }; q.h = 1.4; q.r = .4; q.rr = new Rind(q); q.geschubst = () => {}; return q; }); this.lage(1);
   }
   /** Punkt am Karren in der Welt: links (+x), hoch, vorn */
   ort(x, y, z, v = new V3()) { return this.g.localToWorld(v.set(x, y, z)); }

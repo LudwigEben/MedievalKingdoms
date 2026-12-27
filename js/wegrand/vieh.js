@@ -30,3 +30,14 @@ export function streicheln(S, s, r, dann, hoch = .12) {
     T.hand('r', H, 3); S.halt = 1; yield* T.warte(.4); r.kopfS = .3; let t = 0; while (t < 2.8) { const dt = yield; t += dt; w += dt * 7; } dann?.(); T.los = 1; T.hand('r', null, 4); T.beuge(0, 0, 4); yield* T.warte(.3);
   }, { sicht: .9, frei: 1, dann: () => { S.halt = 0; r.kopfS = 0; } });
 }
+/** Aus der Kuh wird ein Ochse: Das Euter verschwindet im Bauch */
+const OCHSE = new Map();
+export function ochse(s) {
+  s.f.g.updateMatrixWorld(true); const inv = s.f.g.matrixWorld.clone().invert(), k = s.f.g.scale.y; s.f.obj.traverse(m => {
+    if (!m.isSkinnedMesh) return; const alt = m.geometry; let g = OCHSE.get(alt.uuid); if (!g) {
+      g = alt.clone(); const P = g.attributes.position, N = g.attributes.normal, v = new THREE.Vector3(), J = new THREE.Matrix3(), a = new THREE.Vector3(), b = new THREE.Vector3(), welt = (i, x) => m.applyBoneTransform(i, x).applyMatrix4(m.matrixWorld).applyMatrix4(inv); m.skeleton.update();
+      for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const p0 = v.clone(), w = welt(i, a.copy(v)).clone(); if (Math.abs(w.x) > .19 || w.z > -.05 || w.z < -.66 || w.y > .68) continue; const rand = smooth(.19, .15, Math.abs(w.x)) * smooth(-.05, -.12, w.z) * smooth(-.66, -.6, w.z), dy = (.66 + Math.abs(w.x) * .1 - w.y) * .92 * rand; if (dy <= 0) continue; const e = [], h = P.count ? .001 / (m.matrixWorld.getMaxScaleOnAxis() || 1) : 1; for (let q = 0; q < 3; q++) { b.copy(p0).setComponent(q, p0.getComponent(q) + h); e.push(welt(i, b).clone().sub(w).divideScalar(h)); } J.set(e[0].x, e[1].x, e[2].x, e[0].y, e[1].y, e[2].y, e[0].z, e[1].z, e[2].z).invert(); const d = new THREE.Vector3(0, dy, 0).applyMatrix3(J); P.setXYZ(i, p0.x + d.x, p0.y + d.y, p0.z + d.z); const n = new THREE.Vector3(w.x * 1.5, -1, 0).applyMatrix3(J).normalize(); if (N && rand > .5) N.setXYZ(i, n.x, n.y, n.z); }
+      OCHSE.set(alt.uuid, g); OCHSE.set(g.uuid, g);
+    } m.geometry = g;
+  }); void k; return s;
+}

@@ -33,7 +33,7 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Essen, trinken | Bissen oder Flasche geht zum Mund; die Figur bleibt beweglich | 1,1 s | ja |
 | Schmieden an der Werkbank | Hammer und glühendes Werkstück, fünf Schläge mit Funken, nachdem das Fenster zu ist | 3 s | ja |
 | Tränke brauen | am Kessel mit der Kelle rühren, am Tisch Kräuter im Mörser zerstoßen | 3 s | ja |
-| Übergabe im Gespräch | der eine reicht Gegenstand oder Geldbeutel, der andere nimmt ihn | 1,7 s | ja |
+| Übergabe im Gespräch und nach dem Handel | der eine reicht Gegenstand oder Geldbeutel, der andere nimmt ihn; wer einen Hammer hält, nimmt die linke Hand | 1,7 s | ja |
 | Falke: vom Reck nehmen, tragen, abwerfen | Hand unter den Fuß, er steigt über; zur Kante, Arm senken, Stoß in den Wind | 7 s | ja |
 | Falke aus dem Baum lösen | Stamm hinauf, Riemen abnehmen; oder Pfeil durch den Riemen | 2 s | ja |
 | Auf der Lauer liegen | ins Gras hocken, umsehen, langsam vorschieben; hastige Bewegung lässt einen Zweig knacken | beliebig | ja |
@@ -109,6 +109,12 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Grenzstein wälzen | zu zweit in die Knie gehen, unter die Kante fassen, kippen, Stück für Stück bis in die Grube; dann aufrichten, gerade halten, Erde feststampfen | 1–2 min | ja |
 | Futter auslegen | hocken, ein Stück aus dem Beutel vor sich ins Gras legen | 2 s | ja |
 | Stein springen lassen | Kiesel aufheben, in der Hand prüfen, aus der Hüfte werfen; Tempo, Winkel und Form entscheiden, wie oft er springt | 10 s je Wurf | ja |
+| Ochsenkarren führen | auf den Bock steigen, Stecken in die Hand; die Ochsen gehen im Schritt und reagieren träge, über Steine rüttelt es, der Schläfer kippt zur Seite | 3–5 min | ja |
+| Ochsen rückwärts schieben | beide Hände an die Köpfe, stemmen; der Karren rollt zurück und schwenkt, wer schief schiebt, bleibt am Geländer hängen | 20–40 s | ja |
+| Topf vom Dachs ziehen | knien, den Rand mit beiden Händen fassen; halten, wenn er sich stemmt, locker lassen, wenn er schüttelt, an den Ohren drehen | 20–60 s | ja |
+| Mühlestein legen, schieben, schlagen | die eigene Hand nimmt den Kiesel, setzt ihn ab, es klackt; geschlagene Steine liegen neben dem Brett; der Gegner zieht ebenso | je 1 s | ja |
+| Rufen wie der Kuckuck | hinter dem Stamm die hohlen Hände vor den Mund, jeder Fingertipp ein Ruf; der Alte auf der Bank zählt mit | 10–40 s | ja |
+| Bäumchen setzen und angießen | drei Stiche mit dem Spaten, das Bäumchen aufheben und einsetzen; vorbeugen, den Eimer langsam kippen, das Wasser läuft an den Fuß, die Erde wird dunkel; welke Blätter stehen erst am nächsten Tag wieder | 1–2 min | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |
@@ -118,4 +124,4 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 
 ## Noch offen
 
-- Käufe im Handelsfenster selbst zeigen keine Übergabe, weil das Fenster die Figuren verdeckt.
+- Käufe zeigen die Übergabe erst, wenn das Handelsfenster zu ist: Geldbeutel und das zuletzt gehandelte Stück wechseln dann sichtbar die Hand. Bei mehreren Käufen steht dieses eine Stück für alle.
