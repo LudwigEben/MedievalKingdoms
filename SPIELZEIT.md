@@ -1,16 +1,16 @@
 # Spielzeit: Schätzung
 
-Stand: 27.12.2026, mit den Geschichten „In andere Länder“, „Das Rad, das nachts läuft“, „Das Grab, das nicht einsinkt“, „Glaubt dem Boten“, „Vier Schritte links“, „Ein Haus geht fort“, „Der Zug ist an Euch“, „Wie klingt sie?“, „Neun Schritte“, „Zwei Zehen“, „Wer klopft da?“, „Wie heiße ich?“, „Das beste Stück“ und „Die Wirtin ist hinten“. Gerechnet mit `node tools/spielzeit.mjs`, das Aufgaben, Stufen, Wege und Wörter aus dem Spiel selbst zählt.
+Stand: 27.12.2026, mit den Geschichten „In andere Länder“, „Das Rad, das nachts läuft“, „Das Grab, das nicht einsinkt“, „Glaubt dem Boten“, „Vier Schritte links“, „Ein Haus geht fort“, „Der Zug ist an Euch“, „Wie klingt sie?“, „Neun Schritte“, „Zwei Zehen“, „Wer klopft da?“, „Wie heiße ich?“, „Das beste Stück“, „Die Wirtin ist hinten“ und „Einer fehlt noch“. Gerechnet mit `node tools/spielzeit.mjs`, das Aufgaben, Stufen, Wege und Wörter aus dem Spiel selbst zählt.
 
 **Kein Mensch hat das Spiel bisher ganz durchgespielt.** Die Zahlen sind gerechnet, nicht gemessen. Deshalb stehen überall Spannen.
 
 | Teil | Umfang | Zügig | Gründlich |
 |---|---|---|---|
 | Haupthandlung | 10 Aufgaben, 67 Stufen, 21 800 Wörter | 2½ h | 5½ h |
-| Nebengeschichten | 65 Aufgaben, 283 Stufen, 115 900 Wörter | 12½ h | 27 h |
+| Nebengeschichten | 66 Aufgaben, 290 Stufen, 121 600 Wörter | 12½ h | 28 h |
 | Am Wegrand | 10 stille Erlebnisse, rund 9 000 Wörter | 1 h | 2 h |
 | Freies Erkunden | siehe unten | 2 h | 8 h |
-| **Zusammen** | | **rund 18 h** | **rund 42½ h** |
+| **Zusammen** | | **rund 18 h** | **rund 43½ h** |
 
 Ein einzelner Durchgang, der die meisten Nebengeschichten mitnimmt, dürfte bei 15 bis 20 Stunden liegen.
 

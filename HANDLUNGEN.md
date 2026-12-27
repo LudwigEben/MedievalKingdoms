@@ -134,6 +134,13 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Handkarren ziehen | zwischen die Holme treten, anheben; er läuft nach, schwenkt träge, jedes Rad dreht seinen eigenen Weg; Steine heben ihn an, Pflaster rüttelt, Gras kaum; Tempo höchstens 1,9 m/s | 2–4 min | ja |
 | Kerben zählen | der Daumen fährt den Stock entlang, jede zehnte Kerbe ist länger, jede hundertste gekreuzt | frei | ja |
 | Ohren zuhalten | beide Hände an den Kopf der Schlafenden, solange gerufen wird, und wieder weg, wenn der Rufer Luft holt | 20 s | ja |
+| Stillhalten für ein Bild | stehen bleiben, bis der Maler fertig ist; wer einen Schritt macht, bekommt im Bild eine zweite Nase | 9 s | ja |
+| Auf die Leiter und aufs Gerüst steigen | Hand über Hand, Fuß über Fuß auf die nächste Sprosse, oben über den Rand auf die Bohle | 6 s | ja |
+| Einen Eimer am Seil hochziehen | mit dem Finger ziehen, umgreifen; beim Loslassen rutscht er ein Stück, die Last pendelt | 15–25 s | ja |
+| Schlagschnur | die Schnur von der Wand wegziehen und loslassen; Rötel stäubt, der Strich bleibt stehen | 5 s | ja |
+| Putz glätten | mit dem Reibebrett in Bögen über die raue Fläche; wo man war, ist sie glatt, die Ecken muss man suchen | 30–60 s | ja |
+| Auf nassen Putz malen | Pinsel in die Muschel tauchen, malen, Farbe wechseln, abwaschen; der Putz trocknet nach zweieinhalb bis dreieinhalb Minuten und nimmt dann nichts mehr an. Das Gemalte bleibt für immer an der Kirchenwand | 1–3,5 min | ja |
+| Ein Kind messen | Brett an der Latte herunterschieben, bis es das Haar berührt; Fersen herunter; Kerbe schneiden | 10–20 s je Messung | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |
