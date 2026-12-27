@@ -15,7 +15,7 @@ export function bauLaurissa(W) {
   // Pflaster: Tor, Torhalle, Kirche
   const P = new Bau(W, L); P.boden(-56, -9, -44, -3, .04, { s: .3, tint: [.86, .82, .74] }); P.boden(-36.4, -9.5, -18.4, -2.5, .04, { s: .3, tint: [.86, .82, .74] }); frei(-56, -9, -18, -3); P.boden(-30, -2.5, -25, 13, .035, { s: .3, tint: [.8, .76, .7] }); frei(-30, -2, -25, 13);
   (W.netze ??= []).push({ id: 'laurissa', x0: L.x - 60, z0: L.z - 54, x1: L.x + 62, z1: L.z + 56, saat: [[L.x - 50, L.z - 6, L.y + 1]] });
-  const S = (n, x, z, r = 0, y = 0) => W.spot('kl_' + n, L, x, z, r, y); W.spot('kl_pforte', L, -53.4, -2.2, -PI / 2); for (const k in W.spots) if (k.startsWith('kl_')) { const q = W.spots[k], h = W.t.height(q.x, q.z); if (h < L.y - .3 && q.y < L.y + .6) q.y = h; } return S;
+  const S = (n, x, z, r = 0, y = 0) => W.spot('kl_' + n, L, x, z, r, y); W.spot('kl_pforte', L, -53.4, -2.2, -PI / 2); for (const k in W.spots) if (k.startsWith('kl_') && k !== 'kl_mueller') { const q = W.spots[k], h = W.t.height(q.x, q.z); if (h < L.y - .3 && q.y < L.y + .6) q.y = h; } return S;
 }
 // ---------------------------------------------------------------- Mauer und Tor
 function mauer(W, L) {

@@ -126,6 +126,14 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Schaben | Klinge flach über jeden Buchstaben ziehen, die Tinte wird stufenweise blasser, Fasern stellen sich auf, Späne wegblasen; ein Rest bleibt immer | 30–60 s | ja |
 | Mit der Feder schreiben | eintauchen, abstreifen, jeden Zug nachziehen; die Tinte glänzt erst und trocknet dann, ein leerer Kiel schreibt blass. Die eigenen Züge bleiben im Buch stehen | 30–90 s | ja |
 | Neben jemandem auf der Bank sitzen | hingehen, umdrehen, setzen; erst dann beginnt das Gespräch. Wicbert zählt dabei Kerzen von einem Haufen auf den anderen | 2 s | ja |
+| Bier zapfen | Krug mit der einen Hand halten, mit der anderen den Hahn drehen; am schrägen Rand läuft es ruhig, senkrecht schäumt es, zu voll läuft es über den Rand auf den Boden | 6–12 s | ja |
+| Ein Fass anstechen | Hahn ins Spundloch, drei Schläge mit dem Schlegel; zwischen den Schlägen spritzt es, und wer zögert, wird nass | 3–8 s | ja |
+| Krüge tragen und hinstellen | einer rechts, einer links, höchstens zwei, langsamer Schritt; beim Rennen schwappt es; hinstellen, der Gast fasst den Henkel, trinkt, stellt ab | 2 s je Krug | ja |
+| Wasser aus dem Kessel schöpfen | in die Hocke, Krug eintauchen, kippen, dampfend hochheben | 2,5 s | ja |
+| Eine Kerbe schneiden | beide Holzhälften in der linken Hand aneinander, Messer in der rechten, drei Züge quer darüber | 2 s | ja |
+| Handkarren ziehen | zwischen die Holme treten, anheben; er läuft nach, schwenkt träge, jedes Rad dreht seinen eigenen Weg; Steine heben ihn an, Pflaster rüttelt, Gras kaum; Tempo höchstens 1,9 m/s | 2–4 min | ja |
+| Kerben zählen | der Daumen fährt den Stock entlang, jede zehnte Kerbe ist länger, jede hundertste gekreuzt | frei | ja |
+| Ohren zuhalten | beide Hände an den Kopf der Schlafenden, solange gerufen wird, und wieder weg, wenn der Rufer Luft holt | 20 s | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |

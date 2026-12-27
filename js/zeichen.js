@@ -90,6 +90,12 @@ export class Haende {
   dreh(F, N, welt, K) { const f = welt(F).normalize(), n = welt(N); n.addScaledVector(f, -n.dot(f)).normalize(); const S = V().crossVectors(n, f).multiplyScalar(K.re); return new Q().setFromRotationMatrix(new M4().makeBasis(f, S, V().crossVectors(f, S))).multiply(K.b); }
   mass(f) { const a = w(f.bones, 'upperarm_r').distanceTo(w(f.bones, 'lowerarm_r')) + w(f.bones, 'lowerarm_r').distanceTo(w(f.bones, 'hand_r')); return clamp(a / .5, .5, 1.2); }
 }
+/** Eine Hand frei in die Welt legen: Handteller an p, Finger nach F, Handfläche nach N, Form aus FORM; pol = Richtung des Ellbogens */
+export function legHand(f, s, p, F, N, form, pol) {
+  const K = faustmass(f, s), H = Haende.prototype, q = H.dreh(F, N, x => x.clone(), K), b = q.clone().multiply(K.b.clone().invert()), fr = V(1, 0, 0).applyQuaternion(b), S = HOCH.clone().applyQuaternion(b), n = H.innen(q, K), l = w(f.bones, 'middle_01_' + s).distanceTo(w(f.bones, 'hand_' + s)), L = finger(f, s, form), c = L.pu.m, W = p.clone().addScaledVector(fr, -l * c[0]).addScaledVector(n, -l * c[1]).addScaledVector(S, -l * c[2]), Hd = f.bones['hand_' + s];
+  f.ik('upperarm_' + s, 'lowerarm_' + s, 'hand_' + s, W, pol, 1); { const E = w(f.bones, 'lowerarm_' + s), ax = w(f.bones, 'hand_' + s).sub(E).normalize(), x = q.clone().multiply(Hd.getWorldQuaternion(new Q()).invert()); let t = 2 * Math.atan2(x.x * ax.x + x.y * ax.y + x.z * ax.z, x.w); t = Math.atan2(Math.sin(t), Math.cos(t)); f.weltDreh(f.bones['lowerarm_' + s], new Q().setFromAxisAngle(ax, t * .6)); Hd.updateWorldMatrix(true, false); }
+  f.weltDreh(Hd, q.clone().multiply(Hd.getWorldQuaternion(new Q()).invert())); f.merk(...L.map(e => e[0])); for (const [b, x] of L) b.quaternion.copy(x); Hd.updateWorldMatrix(false, true); return w(f.bones, 'hand_' + s).distanceTo(W);
+}
 /** Kurzform: fig macht die Zeichen; setzt nachher der Figur und räumt danach auf */
 export function zeigen(fig, L, dann, bei, o = {}) {
   const h = fig.haendeZ ??= new Haende(fig, o), k = fig.nachher !== undefined || fig.G?.pl === fig ? 'nachher' : 'fasst'; Object.assign(h.o, o);
