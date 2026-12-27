@@ -7,6 +7,7 @@ Es gelten die Regeln aus `16-wegrand.md`: kein Auftrag, kein Pfeil, kein Zeichen
 | Vier Pfennige die Woche | Acker an der Straße vor Heppenheim | tags | `weg_scheuche` |
 | Das trägt sonst jemand | Unterstand an der Bergstraße | bei Regen | `weg_dach` |
 | Der Berg weiß alles | Felsen an der Bergstraße | tags | `weg_berg` |
+| Wer ist da? | Wiese am Steinweg vor Königsfurt | gegen Abend | `weg_tuer` |
 
 ## Vier Pfennige die Woche
 Auf dem Acker vor Heppenheim steht eine Vogelscheuche. Sieht man weg, kratzt sie sich. Irgendwann niest sie. Es ist Lutwin, ein Spielmann ohne Arbeit. Die vorige war aus Stroh, und auf der haben die Krähen gesessen. Er muss kurz hinter den Busch und bittet den Spieler, sich hinzustellen: Hut auf, Stange über die Schultern.
@@ -46,7 +47,21 @@ Am Ende darf der Spieler etwas sagen:
 
 Ortruns Sohn ist wieder da. Zum Essen.
 
+## Wer ist da?
+Auf der Wiese am Steinweg vor Königsfurt steht gegen Abend eine Tür. Zwei Pfosten, ein Sturz, eine Schwelle, dahinter wieder Wiese. Isanbert bekommt sie nicht in die Angeln. Der Rhein hat im März sein Haus geholt; die Tür schwamm oben, und er ging drei Tage am Ufer neben ihr her. Seine Frau und das Kind sind in Worms bei der Schwester, acht Leute in einer Kammer. „Hol uns, wenn man wieder anklopfen kann.“
+
+Man hebt die Tür mit ihm ein, von innen. Er steht draußen und sagt „Links“, meint aber sein Links. Dann geht er hinaus, klopft an und wartet, bis man fragt, wer da ist. Drinnen zeigt er den Ofen, die Truhe und den niedrigen Balken, unter dem er sich bückt. Nichts davon steht da. Man soll Holz holen: gebückt oder aufrecht hinaus. Wer außen um die Tür herum zurückkommt, steht in der Wand oder in der Truhe. Mit dem Holz im Arm klopft man selbst. „Wer ist da?“ – „Ich.“ – „Das sagen alle.“
+
+Nachts klopft es. Es hat noch nie jemand geklopft. Draußen steht Gumpert, der Büttel: Auf dieser Wiese darf kein Haus stehen.
+
+- „Seht Ihr eins?“ Er sieht links vorbei und rechts vorbei. „Nein. Warum habe ich dann geklopft?“
+- „Kommt herein, es zieht.“ Er tritt sich die Füße ab. Bei ihm hat noch nie jemand geklopft.
+- Man macht die Tür wieder zu. Er könnte um sie herumgehen und bleibt draußen. „Sie hält.“
+
+In den Tagen danach kommen Pfosten, eine halbe Wand, Sparren, zuletzt Dach, Herd, Frau und Kind. Das Kind fragt durch die Tür, wer da ist. Der Balken sitzt dort, wo der Spieler sich gebückt hat; ging er aufrecht, sitzt er höher als der des Vaters. Neben ihm ist ein Haken für den Spieler. Es hängt nichts daran.
+
 ## Erfunden, belegt, angenommen
 - Alle Personen und Vorfälle sind erfunden, außer der des Mannes unter dem Dach. Friedrich I. feierte Pfingsten 1184 in Mainz und zog im Herbst zum sechsten Mal nach Italien. Dass er in diesem Sommer an der Bergstraße in den Regen kam, ist erfunden.
 - Friedrich war 1184 etwa 62 Jahre alt; sein genaues Geburtsjahr ist unsicher. Zeitgenossen beschreiben Bart und Haar als rötlich, ihn selbst als mittelgroß.
 - Dass Menschen als Vogelscheuchen dienten, ist für England im Mittelalter und der frühen Neuzeit überliefert (meist Kinder); für die Bergstraße ist es angenommen.
+- Frühjahrshochwasser am Oberrhein, die ganze Höfe mitnahmen, sind für das Mittelalter vielfach überliefert; das Hochwasser vom März 1184 im Spiel ist angenommen. Ein Büttel, der im Auftrag des Klosters Neubauten auf fremdem Grund untersagt, entspricht dem Üblichen, ist hier aber erfunden.

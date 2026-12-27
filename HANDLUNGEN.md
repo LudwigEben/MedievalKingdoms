@@ -118,6 +118,10 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Nicken oder stillhalten | der Bauer übt drei Sätze und fragt nach jedem; der genickte Satz wird am nächsten Tag gesagt | 5 s je Satz | ja |
 | Feuer schlagen | Stahl auf Feuerstein, Funken nur zwischen zwei Böen; Zunder ins Heu, blasen und Luft holen, dann dünnes, mittleres, dickes Holz | 25–60 s | ja |
 | Einen Mann aus dem Fels ziehen | auf einem Knie über dem Spalt, an den Handgelenken; es geht nur, solange er redet und dabei ausatmet: etwas fragen, ziehen, beim Einatmen nachlassen | 30–70 s | ja |
+| Eine Tür einhängen | zu zweit, man selbst von innen: mit dem Finger verschieben, absetzen; zwei Ösen müssen über zwei Kloben (Spiel knapp 2 cm), oft sitzt erst nur die untere; die Arme ermüden nach etwa 25 s, dann kurz abstellen | 20–80 s | ja |
+| An eine Tür klopfen und warten | drei Schläge, Antwort durch die Bretter, erst dann geht sie auf; Tür schwingt in den Raum, das Hindernis verschwindet nur, solange sie offen steht | 5 s | ja |
+| Sich unter einem Balken bücken | Oberkörper und Knie, je nach Abstand zum Balken; beim niedrigen Balken von selbst | 1–2 s | ja |
+| Einen Arm Brennholz holen | bücken, sechs Scheite auf beide Unterarme, damit gehen; mit Holz im Arm kommt man nur nach dem Klopfen herein | 10–20 s | ja |
 | Bäumchen setzen und angießen | drei Stiche mit dem Spaten, das Bäumchen aufheben und einsetzen; vorbeugen, den Eimer langsam kippen, das Wasser läuft an den Fuß, die Erde wird dunkel; welke Blätter stehen erst am nächsten Tag wieder | 1–2 min | ja |
 | Den Jungen vom Weg reißen | hinlaufen, unter die Arme greifen, zurückreißen; tut man es nicht, rollt er sich selbst weg | 2 s | ja |
 | Den Stier führen | Tammo legt ihm die Hand auf die Stirn, geht voraus, der Stier folgt mit gesenktem Kopf; Flügel zuziehen, Riegel aus dem Gras heben, einlegen | 1 min | ja |
