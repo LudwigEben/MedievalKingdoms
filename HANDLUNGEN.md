@@ -167,6 +167,9 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Am Seil Zeichen geben | jeder Zug zählt, oben wird genau das getan, was er heißt | 5 s | ja |
 | Im steigenden Wasser warten | das Wasser steigt an Hüfte und Brust, oben zwei Köpfe im Licht | 1–2 min | ja |
 | Ein Seil mit den Armen messen | Arme ausbreiten, nachgreifen, weitergehen; fünf-, sechs- oder siebenmal, je nachdem, wer misst | 6–8 s | ja |
+| Wolfsspur, Mulde, zertretene Stelle ansehen (Grubenhof) | hinknien, vorbeugen; die Abdrücke, die gekratzte Mulde und die Wolle liegen wirklich dort | 2–3 s | ja |
+| Lappenschnur um den Pferch ziehen | loses Ende aufnehmen, 66 m von Pflock zu Pflock tragen, die Schnur hängt hinter einem durch, an jedem Pflock knoten; danach wehen 131 Lappen | 3–4 s je Knoten, 1–2 min im Ganzen | ja |
+| Nachts an der Schnur rucken | Hände am Ende der Schnur, der Ruck läuft als Welle mit 15 m/s weiter; der Wolf springt erst zurück, wenn sie bei ihm ist | bis 4 s Laufzeit | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |
