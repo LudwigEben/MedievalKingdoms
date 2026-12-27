@@ -1,12 +1,16 @@
 # Medieval Kingdoms 3D – Das Siegel von Falkenstein
 
-3D-Mittelalter-Rollenspiel für den Browser. Eine zusammenhängende Region mit Dorf, Marktstadt, Burg, Höfen, Wald, Fluss, Räuberlager und Ruinen, dazu eine unterirdische Gruft, eine Hauptaufgabe mit mehreren Ausgängen, zehn Nebenaufgaben und weitere, die sich erst unterwegs ergeben. Gekämpft wird mit Klingen, Schild und Bogen; ein Pferd lässt sich erwerben und reiten.
+3D-Mittelalter-Rollenspiel für den Browser, angesiedelt im Sommer 1184 zwischen Rhein und Odenwald: Dorf, Marktstadt, Reichskloster, Burg, Höfe, Wälder, Felsenmeer, ein Räuberlager im Ried und eine Insel im Rhein. Der historische Rahmen (Hoftag zu Mainz, Kloster Lorsch als Vorbild, Recht, Münzen, Kleidung) ist recherchiert, die Handlung und fast alle Personen sind erfunden.
 
-Dazu kommen ein Vorspann in Spielgrafik, inszenierte Szenen an Wendepunkten, zufällige Begegnungen auf den Straßen und im Wald, ein tierischer Gefährte, Schatzkarten, ein Rätsel, ein Würfelspiel, ein Wettschießen, ein Pferderennen und eine Chronik mit 24 Taten. Wo und wann das alles geschieht, verrät erst der Testbericht.
+- **Haupthandlung** mit Prolog, Wahl der Spielfigur, Ächtung, zwei Lagern und mehreren Enden
+- **67 Nebenaufgaben und 15 stille Erlebnisse am Wegrand**, die meisten nur zu finden, wenn man hinsieht; Entscheidungen verändern Orte und Leute
+- **Handgriffe statt Balken:** Brunnenwinde, Glockenguss, Schmieden zu zweit, Falkenflug, Spurenlesen, Mühlebrett und Schach geschehen sichtbar im Spiel
+- Kampf mit Klingen, Schild und Bogen, Pferd, Kahn, Klettern, Schwimmen, Schleichen; Können wächst durch Üben
+- Tag und Nacht, Wetter, Sommer und Winter
 
-Im Startmenü steht außerdem „Die längste Nacht“, eine abgeschlossene Wintergeschichte von etwa 20 Minuten. Sie spielt fünf Monate vor der Haupthandlung und hinterlässt dort Spuren.
+Geschätzte Spielzeit: rund 19½ Stunden zügig, bis 46 Stunden gründlich ([SPIELZEIT.md](SPIELZEIT.md)). Die Zahl ist gerechnet, nicht gemessen.
 
-Nach dem Ende der Haupthandlung lässt sich in jedem Bett der Winter abwarten. Dann beginnt das Nachspiel „Der zweite Löffel“, am Burcheldon wird gerodelt und auf dem Weiher beim Schilflager auf Knochenkufen gelaufen.
+Im Startmenü steht außerdem „Die längste Nacht“, eine abgeschlossene Wintergeschichte von etwa 20 Minuten. Sie spielt fünf Monate vor der Haupthandlung und hinterlässt dort Spuren. Nach dem Ende der Haupthandlung lässt sich in jedem Bett der Winter abwarten; dann beginnt ein Nachspiel.
 
 ## Starten auf dem iPad
 
@@ -33,7 +37,7 @@ Danach `http://localhost:8802` öffnen. Vor jeder Veröffentlichung `node tools/
 ## Voraussetzungen
 
 - Browser mit WebGL 2 und Hardwarebeschleunigung, z. B. Safari ab iPadOS 15 oder ein aktueller Chrome, Edge oder Firefox. Fehlt WebGL 2, erscheint eine Fehlermeldung statt des Spiels.
-- Etwa 50 MB Download beim ersten Start, danach nur noch geänderte Dateien.
+- Etwa 98 MB Download beim ersten Start (am besten im WLAN), danach nur noch geänderte Dateien.
 
 ## Steuerung
 
@@ -73,5 +77,6 @@ Beim Start werden Gerät und Browser geprüft und der Modus „Qualität“ oder
 | `vendor/` | three.js, Basis-Universal-Transcoder |
 | `tools/` | lokaler Server und Skripte, mit denen die Assets aus den Quellpaketen erzeugt wurden (nur zur Nachvollziehbarkeit, zum Spielen unnötig) |
 | `tests/` | automatisierte Spieltests (Playwright, Server auf Port 8802 erforderlich) |
+| `drehbuch/` | Drehbücher der Geschichten (**verraten die Handlung**) |
 
-Weitere Dateien: [LIZENZEN.md](LIZENZEN.md), [TESTBERICHT.md](TESTBERICHT.md).
+Weitere Dateien: [LIZENZEN.md](LIZENZEN.md) (Herkunft aller Inhalte), [TESTBERICHT.md](TESTBERICHT.md) (was geprüft ist und was nicht), [SPIELZEIT.md](SPIELZEIT.md), [HANDLUNGEN.md](HANDLUNGEN.md) (alle Handgriffe mit Maßen und Dauer), [AUSBAUPLAN.md](AUSBAUPLAN.md), [STAND.md](STAND.md) (Arbeitsstand; verrät Teile der Handlung).

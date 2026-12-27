@@ -1,6 +1,6 @@
 # Ausbauplan in Etappen
 
-Stand: 26.12.2026. Verlangt in Rückmeldung 1, Punkt C.10. Jede Etappe ist für sich spielbar, wird einzeln veröffentlicht und lässt alte Spielstände heil. Die Reihenfolge ist ein Vorschlag; nur Etappe 1 sollte zuerst kommen.
+Stand: 27.12.2026. Verlangt in Rückmeldung 1, Punkt C.10. Jede Etappe ist für sich spielbar, wird einzeln veröffentlicht und lässt alte Spielstände heil. Die Reihenfolge ist ein Vorschlag; nur Etappe 1 sollte zuerst kommen.
 
 ## Kurzfassung
 
@@ -69,8 +69,7 @@ Nach dem Ende gibt es heute Winter und Frühjahr. Daraus wird ein Hof, um den ma
 ## Kleinere Bausteine, jederzeit möglich
 
 - Weitere stille Nebengeschichten zum Entdecken, je 45 bis 90 Minuten.
-- Übergabe von Ware und Geld im Handelsfenster zeigen (offener Punkt aus HANDLUNGEN.md).
-- Kinderspiele, Reigen, Mühlebrett in der Schenke.
+- Kinderspiele und Reigen auf dem Dorfplatz.
 - Mehr Stimmen im Gerede, je nach dem, was man zuletzt getan hat.
 
 ## Regeln, damit alte Spielstände heil bleiben
