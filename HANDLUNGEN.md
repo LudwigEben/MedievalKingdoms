@@ -114,6 +114,9 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Topf vom Dachs ziehen | knien, den Rand mit beiden Händen fassen; halten, wenn er sich stemmt, locker lassen, wenn er schüttelt, an den Ohren drehen | 20–60 s | ja |
 | Mühlestein legen, schieben, schlagen | die eigene Hand nimmt den Kiesel, setzt ihn ab, es klackt; geschlagene Steine liegen neben dem Brett; der Gegner zieht ebenso | je 1 s | ja |
 | Rufen wie der Kuckuck | hinter dem Stamm die hohlen Hände vor den Mund, jeder Fingertipp ein Ruf; der Alte auf der Bank zählt mit | 10–40 s | ja |
+| Als Vogelscheuche stehen | Hut, Stange über den Schultern, stillhalten; die Krähen kommen auf fünf Schritte, ein Zucken zur rechten Zeit vertreibt alle, ständiges Zucken lockt sie an | 40–90 s | ja |
+| Nicken oder stillhalten | der Bauer übt drei Sätze und fragt nach jedem; der genickte Satz wird am nächsten Tag gesagt | 5 s je Satz | ja |
+| Feuer schlagen | Stahl auf Feuerstein, Funken nur zwischen zwei Böen; Zunder ins Heu, blasen und Luft holen, dann dünnes, mittleres, dickes Holz | 25–60 s | ja |
 | Bäumchen setzen und angießen | drei Stiche mit dem Spaten, das Bäumchen aufheben und einsetzen; vorbeugen, den Eimer langsam kippen, das Wasser läuft an den Fuß, die Erde wird dunkel; welke Blätter stehen erst am nächsten Tag wieder | 1–2 min | ja |
 | Den Jungen vom Weg reißen | hinlaufen, unter die Arme greifen, zurückreißen; tut man es nicht, rollt er sich selbst weg | 2 s | ja |
 | Den Stier führen | Tammo legt ihm die Hand auf die Stirn, geht voraus, der Stier folgt mit gesenktem Kopf; Flügel zuziehen, Riegel aus dem Gras heben, einlegen | 1 min | ja |

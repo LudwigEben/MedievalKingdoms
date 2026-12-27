@@ -1,5 +1,5 @@
 // Überraschende Begegnungen: schwarzer Reiter, Hinterhalt, Verfolgte, Wolfsnacht, Blitzschlag, fahrender Händler
-import * as THREE from 'three';
+import { kaiserrat } from './wegrand/dach.js'; import * as THREE from 'three';
 import { gegner } from './nacht.js'; import { ULRICH } from './finale.js'; import { ROADS, WATER, PLACES } from './layout.js'; import { forestAt } from './terrain.js'; import { clamp, dist2, wrapA } from './util.js';
 const V3 = THREE.Vector3, R = Math.random;
 export const nachts = t => t > 20.6 || t < 4.6;
@@ -76,7 +76,7 @@ export class Verfolgte extends Lauf {
 }
 // ---------- Augen in der Nacht
 export class Wolfsnacht extends Lauf {
-  static moeglich(G) { return nachts(G.E.sky.time) && forestAt(G.pl.p.x, G.pl.p.z) > .35 && !G.pl.mount; }
+  static moeglich(G) { return nachts(G.E.sky.time) && forestAt(G.pl.p.x, G.pl.p.z) > .35 && !G.pl.mount && !(kaiserrat(G, 'woelfe') && Math.random() < .7); }
   constructor(G) { super(G); this.A = []; this.g = new THREE.Group(); G.E.scene.add(this.g); const ge = new THREE.SphereGeometry(.05, 8, 6), m = this.m = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3.4, .8), fog: false }); for (let i = 0; i < 6; i++) { const e = new THREE.Group(); for (const s of [-.075, .075]) { const k = new THREE.Mesh(ge, m); k.position.x = s; e.add(k); } this.g.add(e); this.A.push({ e, a: i / 6 * 6.28, r: 26 + R() * 6, v: (R() < .5 ? 1 : -1) * (.12 + R() * .12), h: .75 + R() * .15, b: R() * 4 }); } G.musik = null; const a = R() * 6.28; G.A.play('heulen', { v: .55, x: G.pl.p.x + Math.sin(a) * 40, z: G.pl.p.z + Math.cos(a) * 40, weit: 3 }); G.ui.note('Etwas heult in der Nähe', 'schlecht'); }
   update(dt) {
     const G = this.G, p = G.pl.p; if (this.weg) return true; this.t += dt; G.er.angst = clamp(this.t / 12); if (this.st === 0) {

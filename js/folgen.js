@@ -1,5 +1,5 @@
 // Folgen: Was geschehen ist, bleibt sichtbar. Orte der Bewohner, Preise, Gerede, Reaktionen, Requisiten
-import * as THREE from 'three';
+import { kaiserrat } from './wegrand/dach.js'; import * as THREE from 'three';
 import { boxG } from './build.js'; import { PEOPLE, FOLK } from './story.js'; import { dist2 } from './util.js';
 const R = Math.random, fertig = (G, q) => G.q(q) === 99;
 const ruine = (G, id) => { const o = G.S.brand?.[id]; return o ? G.ruinen.stufe(o) : 'heil'; };
@@ -16,6 +16,9 @@ export const PREISE = {
 };
 /** Gerede der namenlosen Bewohner: Gruppe, Bedingung, Sätze */
 export const GEREDE = [
+  ['markt', G => kaiserrat(G, 'zoll'), ['Der Pfennig auf den Sack ist weg. Keiner weiß, warum. Der Zöllner am wenigsten.', 'Das Brot ist wieder so groß wie früher. Meine Frau hat nachgemessen.']], ['stadt', G => kaiserrat(G, 'zoll'), ['Ein Reiter hat dem Zöllner einen Brief gebracht. Er war noch nass.']],
+  ['feld', G => kaiserrat(G, 'woelfe'), ['Vier Jäger mit Hunden waren an der Straße. Kaiserliche. Sie haben gesagt, sie sollen den Wölfen etwas ausrichten.']], ['wache', G => kaiserrat(G, 'woelfe'), ['Nachts reitet jetzt einer die Straße ab. Befehl von ganz oben. So weit oben, dass wir es zweimal gelesen haben.']],
+  ['stadt', G => kaiserrat(G, 'ruhe'), ['Da war ein Bote vom Hof. Er hat gefragt, ob er hier etwas tun kann. Nein, haben wir gesagt. Da war er erleichtert.']], ['schenke', G => kaiserrat(G, 'dach'), ['Drei Zimmerleute für ein Dach, unter dem keiner wohnt. An der Bergstraße. Bezahlt hat der Kaiser. Trinkt weniger, habe ich gesagt.']],
   ['dorf', G => ruine(G, 'muellerhaus') === 'asche', ['Der Müller schläft jetzt bei seinem Bruder. Zu sechst in einer Kammer.', 'Es riecht immer noch nach Rauch. Auch in den Kleidern.']],
   ['dorf', G => ruine(G, 'muellerhaus') === 'bau', ['Die Balken stehen schon wieder. Bis zum Winter ist das Dach dicht.', 'Jeder gibt einen Tag Arbeit. So war das hier immer.']], ['dorf', G => ruine(G, 'muellerhaus') === 'neu', ['Das neue Haus des Müllers ist schöner als das alte. Sagt es ihm bloß nicht.']],
   ['dorf', G => G.flag('lindenau') === 'gerettet', ['Ihr habt die Eimer geschleppt wie einer von uns. Das vergisst hier keiner.', 'Meine Kleine spielt jetzt Brand löschen. Ihr seid immer der Held.']], ['dorf', G => G.flag('lindenau') === 'verbrannt', ['Wir haben die Glocke geläutet, bis der Strick riss. Niemand kam.', 'Ihr habt sie doch auch gehört. Oder nicht?']],
@@ -66,7 +69,7 @@ export class Folgen {
   constructor(G) { this.G = G; this.B = {}; this.t = 0; this.szenen = SZENEN; this.neues = NEUES; this.gerede = GEREDE; this.orte = ORTE; }
   start() { for (const k in this.B) this.B[k].weg(); this.B = {}; this.t = 0; this.setz(true); }
   /** Einzelne Waren: Mahlt die Mühle am Bach wieder, wird das Brot billiger */
-  ware(id) { return id === 'brot' && this.G.q('rad') === 99 ? .7 : 1; }
+  ware(id) { return id === 'brot' ? (this.G.q('rad') === 99 ? .7 : 1) * (kaiserrat(this.G, 'zoll') ? .7 : 1) : 1; }
   preis(shop) { return (PREISE[shop]?.(this.G) ?? 1) * this.G.wohn.preis(shop); }
   /** Bemerkung eines namenlosen Bewohners: meist etwas Aktuelles, sonst Alltägliches */
   satz(g, alt) { const L = this.gerede.filter(q => q[0] === g && q[1](this.G)).flatMap(q => q[2]); if (L.length && R() < .7) { const i = (this.ig = (this.ig || 0) + 1 + (R() * 2 | 0)) % L.length; return L[i]; } return alt; }
