@@ -173,6 +173,11 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Kräuterbündel aufhängen (Walburgas Stange) | Bund aus dem Arm an die Stange heben, in die Lücke hängen; Nachbarbündel schwingen mit, das Bündel bleibt dort | 1,5 s je Bund | ja |
 | Ein Bündel anfassen | näher treten, mit dem Finger über das Blatt streichen; Rand und Fläche unterscheiden sich sichtbar | 2–3 s | ja |
 | Blätter blind ertasten | Augen zu, der Finger macht nur sichtbar, was er berührt, dann verblasst es | 5–15 s je Blatt | ja |
+| Eisen in der Glut erhitzen (Konrads Schmiede) | Konrad hält es mit der Zange, die Farbe steigt von Dunkelrot über Orange zu Gelb; zu lange gewartet, sprüht es | 5–10 s | ja |
+| Mit dem Zuschlaghammer schlagen | halten hebt ihn über die Schulter, loslassen lässt ihn fallen; das Eisen wird an der getroffenen Stelle dünner, breiter und länger, Funken, der Hammer prallt zurück | 0,7 s Ausholen, 0,25 s Fall | ja |
+| Eisen spalten und rollen | auf dem Abschrot, dann am Horn; jeder leichte Schlag öffnet oder biegt es ein Stück weiter | 5–8 Schläge | ja |
+| Pfefferkästchen aufheben (Verlorene Fracht) | bücken, aufnehmen, einstecken; 26 × 15 × 17 cm, gut drei Pfund. Vorher waren es große Kisten, die niemand hätte einstecken können | 2 s | ja |
+| Laterne einhängen (Konrad) | beide Hände heben sie in die Rolle, dann erst brennt sie | 2 s | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |

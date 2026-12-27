@@ -201,7 +201,7 @@ export class World {
     const O = this.frame(-168, 26.5, .3); // überfallener Wagen
     this.B.part('Prop_Wagon', O.m(0, .5, 0, 1.9, 1, .1, 1.15), {}); this.solid(O, .3, 0, 1.6, 1.2, -1, 1.4, .4, { cam: false }); for (const [n, x, z, r] of [['Crate_Wooden', 2.6, 1.2, .5], ['Bag', 1.6, 2.4, 1], ['Barrel', -2.2, 1.4, 0], ['Vase_Rubble_Medium', .6, 2.8, 0], ['Rope_1', -1, 2.4, 0]]) this.prop(n, O, x, 0, z, r, { solid: n[0] !== 'V' && n[0] !== 'R' }); this.act(O, .8, 0, 1.5, { type: 'quest', id: 'wagen', label: 'Wagen untersuchen', q: 'wagen', r: 2.6 }); this.avoid.push([-168, 27, 6]); for (let i = 0; i < 3; i++) this.spot('wegelagerer' + i, O, -3 + i * 3.2, 4 + (i % 2) * 2, i);
     this.sign(-99, 47.6, 0, [['Lindenau', PI / 2], ['Grubenhof', 3.6]]); this.sign(-40, 41, 0, [['Königsfurt', PI / 2], ['Lindenau', -PI / 2]]); this.sign(64, 44.2, 0, [['Burg Falkenstein', 2.75], ['Königsfurt', PI / 2]]); this.sign(-82.4, -6, 0, [['Einsiedelei', 2.6], ['Finsterforst', -2.6]]); this.sign(106.6, -28, 0, [['Burg Falkenstein', PI], ['St. Wendelin', PI / 2]]); this.sign(97, 138, 0, [['Alte Warte', 1.9]]);
-    this.kisten = [[-24, 45.4], [44, 47.5], [150, 58]]; this.kisten.forEach(([x, z], i) => { const F = this.frame(x, z, i); this.B.part('Crate_Wooden', F.m(0, 0, 0), { set: 'fracht' + i }); this.act(F, 0, 0, 0, { type: 'quest', id: 'fracht' + i, label: 'Frachtkiste bergen', q: 'fracht' }); });
+    this.kisten = [[-24, 45.4], [44, 47.5], [150, 58]]; this.kisten.forEach(([x, z], i) => { const F = this.frame(x, z, i); this.act(F, 0, 0, 0, { type: 'quest', id: 'fracht' + i, label: 'Pfefferkästchen aufheben', q: 'fracht' }); });
     for (const [x, z] of [[-122, 34], [-10, 43.6], [140, 59]]) this.torch(this.frame(x, z), 0, 0);
   }
 }
