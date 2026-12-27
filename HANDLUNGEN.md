@@ -126,6 +126,8 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Einen Mann aus dem Fels ziehen | auf einem Knie über dem Spalt, an den Handgelenken; es geht nur, solange er redet und dabei ausatmet: etwas fragen, ziehen, beim Einatmen nachlassen | 30–70 s | ja |
 | Eine Tür einhängen | zu zweit, man selbst von innen: mit dem Finger verschieben, absetzen; zwei Ösen müssen über zwei Kloben (Spiel knapp 2 cm), oft sitzt erst nur die untere; die Arme ermüden nach etwa 25 s, dann kurz abstellen | 20–80 s | ja |
 | An eine Tür klopfen und warten | drei Schläge, Antwort durch die Bretter, erst dann geht sie auf; Tür schwingt in den Raum, das Hindernis verschwindet nur, solange sie offen steht | 5 s | ja |
+| Eine Fußspur im Schlamm lesen | in die Hocke, mit dem Finger an der Spur entlang (Abdrücke 22 cm, Schritt 50 cm, wirklich eingetieft); einzelne Abdrücke antippen, den Wechsel von einer zu zwei Fersen selbst finden | 20–90 s | ja |
+| In die hohle Weide sehen | davortreten, hineinsehen; die Frau darin beißt sichtbar von ihrem Apfel ab | 2 s | ja |
 | Sich unter einem Balken bücken | Oberkörper und Knie, je nach Abstand zum Balken; beim niedrigen Balken von selbst | 1–2 s | ja |
 | Einen Arm Brennholz holen | bücken, sechs Scheite auf beide Unterarme, damit gehen; mit Holz im Arm kommt man nur nach dem Klopfen herein | 10–20 s | ja |
 | Bäumchen setzen und angießen | drei Stiche mit dem Spaten, das Bäumchen aufheben und einsetzen; vorbeugen, den Eimer langsam kippen, das Wasser läuft an den Fuß, die Erde wird dunkel; welke Blätter stehen erst am nächsten Tag wieder | 1–2 min | ja |

@@ -12,8 +12,9 @@ import { Gans } from './wegrand/gans.js';
 import { Kuckuck } from './wegrand/kuckuck.js';
 import { Dach } from './wegrand/dach.js'; import { Scheuche } from './wegrand/scheuche.js';
 import { Berg } from './wegrand/berg.js'; import { Tuer } from './wegrand/tuer.js';
+import { Apfel } from './wegrand/apfel.js';
 import { Graefin } from './graefin.js';
-export const FUNDE = [Kalb, Schaf, Grenzstein, Sau, Elf, Ochsen, Bruecke, Topf, Gans, Kuckuck, Scheuche, Dach, Berg, Tuer];
+export const FUNDE = [Kalb, Schaf, Grenzstein, Sau, Elf, Ochsen, Bruecke, Topf, Gans, Kuckuck, Scheuche, Dach, Berg, Tuer, Apfel];
 for (const C of FUNDE) { QUESTS[C.id] = { n: C.n, weg: 1, st: { 1: { t: C.buch }, 99: { t: '' } } }; TEXT[C.id] = { 1: C.buch }; }
 export class Wegrand {
   constructor(G) { this.G = G; this.L = FUNDE.map(C => ({ C, a: null, w: 0 })); }

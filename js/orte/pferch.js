@@ -7,7 +7,7 @@ export const HU = { x: -278, z: 84 }, KA = { x: -270.6, z: 94.6, ry: .55, y: 0 }
 export const tuerort = () => { const c = cos(KA.ry), s = sin(KA.ry); return (u, v) => [KA.x + u * c + v * s, KA.z - u * s + v * c]; };
 /** Boden des Karrens über dem Gras */
 export const KB = .82;
-const ast = (B, F, mat, P, r0, r1, tint) => { for (let i = 0; i < P.length - 1; i++) { const a = new THREE.Vector3(...P[i]), b = new THREE.Vector3(...P[i + 1]), d = b.clone().sub(a), l = d.length(), k = i / (P.length - 1), k2 = (i + 1) / (P.length - 1), g = latheG([[r0 + (r1 - r0) * k, 0], [r0 + (r1 - r0) * k2, l]], 7, .8), M = new THREE.Matrix4().compose(a, new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()), new THREE.Vector3(1, 1, 1)); B.add(g, mat, F.m(0, 0, 0).multiply(M), { tint, detail: r0 < .03 }); } };
+export const ast = (B, F, mat, P, r0, r1, tint) => { for (let i = 0; i < P.length - 1; i++) { const a = new THREE.Vector3(...P[i]), b = new THREE.Vector3(...P[i + 1]), d = b.clone().sub(a), l = d.length(), k = i / (P.length - 1), k2 = (i + 1) / (P.length - 1), g = latheG([[r0 + (r1 - r0) * k, 0], [r0 + (r1 - r0) * k2, l]], 7, .8), M = new THREE.Matrix4().compose(a, new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()), new THREE.Vector3(1, 1, 1)); B.add(g, mat, F.m(0, 0, 0).multiply(M), { tint, detail: r0 < .03 }); } };
 export function bauPferch(W) {
   const B = W.B, T = W.t, R = rng(1184);
   W.avoid.push([HU.x, HU.z, 11], [KA.x, KA.z, 4.5], [LAGER.x, LAGER.z, 5, true], [WEIDE.x, WEIDE.z, 3, true], [UFER.x, UFER.z, 9, true], [-261, 113, 5, true], [PFAHL.x, PFAHL.z, 2, true]);
