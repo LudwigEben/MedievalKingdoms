@@ -170,6 +170,9 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Wolfsspur, Mulde, zertretene Stelle ansehen (Grubenhof) | hinknien, vorbeugen; die Abdrücke, die gekratzte Mulde und die Wolle liegen wirklich dort | 2–3 s | ja |
 | Lappenschnur um den Pferch ziehen | loses Ende aufnehmen, 66 m von Pflock zu Pflock tragen, die Schnur hängt hinter einem durch, an jedem Pflock knoten; danach wehen 131 Lappen | 3–4 s je Knoten, 1–2 min im Ganzen | ja |
 | Nachts an der Schnur rucken | Hände am Ende der Schnur, der Ruck läuft als Welle mit 15 m/s weiter; der Wolf springt erst zurück, wenn sie bei ihm ist | bis 4 s Laufzeit | ja |
+| Kräuterbündel aufhängen (Walburgas Stange) | Bund aus dem Arm an die Stange heben, in die Lücke hängen; Nachbarbündel schwingen mit, das Bündel bleibt dort | 1,5 s je Bund | ja |
+| Ein Bündel anfassen | näher treten, mit dem Finger über das Blatt streichen; Rand und Fläche unterscheiden sich sichtbar | 2–3 s | ja |
+| Blätter blind ertasten | Augen zu, der Finger macht nur sichtbar, was er berührt, dann verblasst es | 5–15 s je Blatt | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |

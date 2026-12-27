@@ -45,11 +45,13 @@ export class Griffe {
   nahe(q, m) { const p = this.G.pl.p, v = q.clone(), dx = v.x - p.x, dz = v.z - p.z, l = Math.hypot(dx, dz); if (l > m) { v.x = p.x + dx / l * m; v.z = p.z + dz / l * m; } return v; }
   /** Im Gespräch wechselt etwas den Besitzer */
   reichen(id, an, art) { const G = this.G, nach = !G.talkTo && G.geht; if (!(G.talkTo || nach)?.f || G.ui.open || G.pl.mount || G.regie.S || G.wahl || nach && G.regie.auto === 1 && !G.uebProbe) return; if (this.ueb) this.ueb.zu(id, an, art); else this.ueb = new Uebergabe(this, id, an, { art, nach }); }
+  /** Eine laufende Übergabe sofort beenden: etwas anderes braucht jetzt Hände und Kamera */
+  handfrei() { this.ueb?.ende(); this.ueb = null; }
   spaet(dt) { if (this.ueb && !this.ueb.update(dt)) this.ueb = null; }
   zehren(id, trank) { return zehren(this, id, trank); }
   /** Richtung, in die eine Truhe aufgeht */
   front(o) { if (!o.lid?.getWorldPosition) return null; o.lid.updateWorldMatrix(true, false); const q = o.lid.getWorldPosition(new V3()), d = dist2(q.x, q.z, o.x, o.z); return d < .12 || d > 1 ? null : { a: Math.atan2(o.x - q.x, o.z - q.z) }; }
-  modell(id) { const I = ITEMS[id]; if (!I || I.t === 'ruestung' || I.t === 'schild') return null; try { const g = this.G.wohn.bild({ id: ['apfel', 'ei', 'zwiebel', 'kraut'].includes(id) ? id + '|' : id, x: 0, y: 0, z: 0 }), b = new THREE.Box3().setFromObject(g), s = b.getSize(new V3()), m = Math.max(s.x, s.y, s.z); if (I.t !== 'waffe' && I.t !== 'fern' && m > .6) { g.scale.multiplyScalar(.6 / m); s.multiplyScalar(.6 / m); } g.userData.h = s.y; g.matrixAutoUpdate = g.matrixWorldAutoUpdate = true; g.traverse(q => { q.frustumCulled = false; }); return g; } catch (e) { console.warn('Griff', e); return null; } }
+  modell(id) { const I = ITEMS[id]; if (!I || I.t === 'ruestung' || I.t === 'schild') return null; try { const g = this.G.wohn.bild({ id: ['apfel', 'ei', 'zwiebel', 'kraut'].includes(id) ? id + '|' : id, x: 0, y: 0, z: 0 }), b = new THREE.Box3().setFromObject(g), s = b.getSize(new V3()), m = Math.max(s.x, s.y, s.z); if (I.t !== 'waffe' && I.t !== 'fern' && m > .6) { g.scale.multiplyScalar(.6 / m); s.multiplyScalar(.6 / m); } if (I.t === 'trank' && id !== 'met' && s.y > .15) { /* ein Fläschchen, kein Krug */ const k = .15 / s.y; g.scale.multiplyScalar(k); s.multiplyScalar(k); } g.userData.h = s.y; g.matrixAutoUpdate = g.matrixWorldAutoUpdate = true; g.traverse(q => { q.frustumCulled = false; }); return g; } catch (e) { console.warn('Griff', e); return null; } }
   /** Wo liegt der Gegenstand wirklich? Höhe aus Angabe, Körper oder Fläche darunter; h über den Füßen */
   punkt(o, art) {
     const G = this.G, P = G.E.phys, p = G.pl.p, fuss = p.y; let y; const an = (x, z, y) => ({ p: new V3(x, y, z), h: y - fuss }); if (o.hoch !== undefined) return an(o.x, o.z, (o.y ?? fuss) + o.hoch); if (o.type === 'kessel') { const k = this.topf(o); if (k) return an(k[0], k[2], k[1]); }

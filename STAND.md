@@ -241,6 +241,8 @@ Gespart wurde nur an Stellen, die man nicht sieht: Bodentexturen liegen komprimi
 ## Prüfen
 
 - „Wölfe am Grubenhof“ (`js/geschichten/woelfe.js`, `js/lappen.js`, Drehbuch `drehbuch/26-durch-die-lappen.md`): neu gefasst. Stufe 1/2 ist weiterhin der Kampf (alte Stände laufen weiter), 3 bis 6 der Weg über Spur, Schnur und Nachtwache. Prüfung: `node tests/lappen.mjs [spur|spann|nacht|fehl|danach]`.
+- „Walburgas Vorrat“ (`js/geschichten/kraeuter.js`, `js/buendel.js`, Drehbuch `drehbuch/27-mit-den-fingern.md`): neu gefasst als „Mit den Fingern“. Stufe 1/2 wie bisher, 3 bis 7 Aufhängen, Nachsehen, Tasten, Wahl. Prüfung: `node tests/kraeuter.mjs [haengen|verpasst|tasten|danach|brand]`.
+- `G.griffe.handfrei()` beendet eine laufende Übergabe. Jedes Spiel, das Hände und Kamera übernimmt (`Sicht`, `Zupacken`, Streiflicht), ruft es beim Start; sonst arbeiten beide gegeneinander.
 - Funkenschutz (`js/post.js`, `h()`): Bildpunkte über 900 gelten als überlaufen und nehmen die Farbe der Nachbarn. Vorher konnte ein einzelner Punkt an streifend beleuchteten Wänden nachts als weißer Ball aufleuchten.
 - Zufallsspieler: `node tests/affe.mjs SAAT RUNDEN [frei|acht] [tief]` läuft, spricht, wählt und tippt nach dem Zufall und meldet Hänger, Fehler und kaputte Werte.
 Server: `node tools/serve.mjs . 8802`, danach die Skripte in `tests/` einzeln mit `node tests/<name>.mjs`. Prüfbetrieb im Spiel: `?test`, ohne Filmszenen: `&ohnefilm`.
