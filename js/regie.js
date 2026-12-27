@@ -47,7 +47,7 @@ export class Regie {
   statist(spec, x, z, ry, o) { return new Statist(this.G, spec, x, z, ry, o); }
   helfer(spec, x, z, o) { return new Helfer(this.G, spec, x, z, o); }
   /** Tageszeit setzen, ohne den Tag zurückzudrehen */
-  uhr(t, wetter) { const k = this.G.E.sky; if (t < k.time - .01) k.day++; k.time = t; if (wetter) { k.setWeather(wetter); k.cloud = { klar: .28, wolkig: .68, regen: .97 }[wetter]; k.rain = wetter === 'regen' ? 1 : 0; this.G.E.U.uWet.value = k.rain; k.nextW = 260; } k.envAt = -99; }
+  uhr(t, wetter) { const k = this.G.E.sky; if (t < k.time - .01) k.day++; k.time = t; if (wetter) { k.wolkSoll = undefined; /* sonst löst die Bewölkung einer früheren Szene das neue Wetter wieder auf */ k.setWeather(wetter); k.cloud = { klar: .28, wolkig: .68, regen: .97 }[wetter]; k.rain = wetter === 'regen' ? 1 : 0; this.G.E.U.uWet.value = k.rain; k.nextW = 260; } k.envAt = -99; }
   // ---------- Vorspann
   vorspann(ende, nacht) {
     const G = this.G, A = G.A, X = -142, Z = 33.4, B = PLACES.burg, o = (x, z, y) => this.o(x, z, y), u = (x, z, y) => this.o(X + x, Z + z, y); let L = [], tr = [], lampe; const st0 = G.E.sky.time; G.pl.f.g.visible = false; const raus = () => { for (const s of L) s.weg(); L = []; for (const q of tr) this.loesch(q); tr = []; G.pl.f.g.visible = true; G.musik = undefined; };

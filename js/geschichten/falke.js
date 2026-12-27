@@ -175,7 +175,7 @@ export class Ablauf extends Geschichte {
   }
   flug99(w) { const G = this.G, F = w.F; w.lauf = dt => { w.t += dt; if (w.heim) return; if (w.t > 12 && dist2(F.p.x, F.p.z, KZ.x, KZ.z) < 24 && F.p.y < KZ.y + 14) this.heim(); }; w.nach = () => { const v = Math.round(F.schnell * 3.6), h = Math.round(F.hoch), b = D(G).best ??= [0, 0]; const neu = v > b[0] || h > b[1]; D(G).best = [Math.max(v, b[0]), Math.max(h, b[1])]; G.ui.note(`Schnellster Sturz ${v} km/h, größte Höhe ${h} m${neu ? ' (neu)' : ''}`, neu ? 'gut' : ''); }; }
   // ---------- 4 bis 7: die Alte Warte
-  warteFeuer() { return this.licht(FEUER[0], FEUER[1], .15, { flame: .9, int: 26, range: 19, fire: true }); }
+  warteFeuer(kahl) { return this.licht(FEUER[0], FEUER[1], .15, { flame: .9, int: 26, range: 19, fire: true, kahl }); }
   raeuberfrei() { const G = this.G; for (const f of [...G.foes]) if (f.grp === 'warte' && !f.dead) { f.free?.(); f.remove(); f.gone = 1; } G.foes = G.foes.filter(f => !(f.grp === 'warte' && f.gone)); }
   an4() { this.raeuberfrei(); } an5() { this.raeuberfrei(); }
   an6() {
@@ -183,7 +183,7 @@ export class Ablauf extends Geschichte {
   }
   /** Feuer, Holzstoß, Decke und Ortlieb in den Mauern der Warte */
   warteBild(fertig) {
-    const G = this.G; this.warteFeuer(); for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(SCH ??= new THREE.CylinderGeometry(.06, .065, .7, 7).rotateZ(PI / 2), SM ??= new THREE.MeshStandardMaterial({ color: 0x6a5238, roughness: 1 })), r = i < 4 ? 0 : i < 7 ? 1 : 2, k = i - [0, 4, 7][r]; m.position.set(WA.x - 1.75, this.h(WA.x, WA.z) + .07 + r * .115, WA.z + .75 + (k + r * .5) * .135); m.rotation.y = Math.sin(i * 3) * .06; m.castShadow = m.receiveShadow = true; this.mesh(m); } const o = this.o = this.stat(ORT, WA.x + .9, WA.z - .4, Math.atan2(FEUER[0] - WA.x - .9, FEUER[1] - WA.z + .4), { n: 'Ortlieb', D: { r: 'ein alter Sänger' }, an: 'crouch' });
+    const G = this.G; this.warteFeuer(1); for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(SCH ??= new THREE.CylinderGeometry(.06, .065, .7, 7).rotateZ(PI / 2), SM ??= new THREE.MeshStandardMaterial({ color: 0x6a5238, roughness: 1 })), r = i < 4 ? 0 : i < 7 ? 1 : 2, k = i - [0, 4, 7][r]; m.position.set(WA.x - 1.75, this.h(WA.x, WA.z) + .07 + r * .115, WA.z + .75 + (k + r * .5) * .135); m.rotation.y = Math.sin(i * 3) * .06; m.castShadow = m.receiveShadow = true; this.mesh(m); } const o = this.o = this.stat(ORT, WA.x + .9, WA.z - .4, Math.atan2(FEUER[0] - WA.x - .9, FEUER[1] - WA.z + .4), { n: 'Ortlieb', D: { r: 'ein alter Sänger' }, an: 'crouch' });
     this.rede(o, () => fertig || D(G).ortlieb ? 'Mit Ortlieb reden' : 'Mit dem Mann am Feuer reden', () => this.ortlieb()); this.sing = 2;
     if (!D(G).blatt) this.blattX = this.ex(WA.x - 1.6, WA.z + .1, 'Das Blatt neben der Decke lesen', () => { D(G).blatt = 1; this.exweg(this.blattX); G.xp(30); G.ui.read('Ein abgegriffenes Blatt', LIED + '\n\nDarunter steht in anderer Tinte ein Name: „der von Kürenberg“. Am Rand, ganz klein und viel älter: „H. sang das. Winter.“'); }, { r: 1.3, pr: 1.2 });
   }

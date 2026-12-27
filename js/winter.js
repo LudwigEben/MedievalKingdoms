@@ -108,7 +108,7 @@ export class Winter {
     this.bleibend(); const n = this.L.length, w = SCHNEE.w * 2; if (n) { const P = this.sp, U = this.su; let i = 0; for (const [x, z, ry, b, l, t] of this.L) { const u0 = x / w - Math.floor(x / w), v0 = z / w - Math.floor(z / w), R = Math.max(b, l) / w; for (const a of [0, u0 < R ? 1 : u0 > 1 - R ? -1 : 9]) for (const e of [0, v0 < R ? 1 : v0 > 1 - R ? -1 : 9]) { if (a === 9 || e === 9 || i >= this.max) continue; const c = Math.cos(ry), s = Math.sin(ry); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([h, k], j) => { const X = h * b * c + k * l * s, Z = -h * b * s + k * l * c, o = (i * 4 + j) * 3; P[o] = (u0 + a + X / w) * 2 - 1; P[o + 1] = (v0 + e + Z / w) * 2 - 1; U[o + 2] = t; }); i++; } } this.L.length = 0; this.spA.needsUpdate = this.suA.needsUpdate = true; this.sm.geometry.setDrawRange(0, i * 6); }
     this.wehT = (this.wehT || 0) + dt * (this.E.sky.schnee || 0); const weh = this.wehT > .8; if (weh) this.wehT = 0; if (n || weh) this.mal(r => { r.setRenderTarget(spurRT); if (n) r.render(this.sc, this.kam); if (weh) r.render(this.sf, this.kam); });
   }
-  start() { const w = this.G.S.winter ? 1 : 0; if (w !== this.an) this.setze(w); this.neu = 1; this.fe = []; this.E.sky.schneeSoll = this.E.sky.weissSoll = this.E.sky.wolkSoll = undefined; }
+  start() { const w = this.G.S.winter ? 1 : 0; if (w !== this.an) this.setze(w); this.neu = 1; this.fe = []; const k = this.E.sky; k.schneeSoll = k.weissSoll = k.wolkSoll = undefined; k.halt = null; k.finster = k.nebelSoll = 0; }
   /** Liegt die Stelle auf dem Eis eines Teichs? */
   eisig(x, z) { return SEEN.some(([a, b, u, v]) => ((x - a) / u) ** 2 + ((z - b) / v) ** 2 < 1); }
   /** Schrittklang: Schnee unter freiem Himmel, Eis und Pflaster klingen hart */

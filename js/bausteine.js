@@ -1,7 +1,19 @@
 // Bausteine für Geschichten: Bühne je Auftrag, Seil als Ziel, Fährte, Beschatten, Geleitzug, Verfolgung zu Pferd
 import * as THREE from 'three';
-import { clamp, damp, dampA, dist2, lerp, smooth, wrapA } from './util.js'; import { WATER } from './layout.js'; import { riverD } from './terrain.js'; import { M4 } from './build.js';
+import { clamp, damp, dampA, dist2, lerp, rng, smooth, wrapA } from './util.js'; import { WATER } from './layout.js'; import { riverD } from './terrain.js'; import { M4 } from './build.js';
 const V3 = THREE.Vector3, R = Math.random;
+/** Lagerfeuer am Boden: Steinring, Aschefleck, angelehnte Scheite; eine Form für alle Feuer der Geschichten */
+let lfG, lfM; function lagerfeuer(f = 1) {
+  if (!lfG) {
+    const q = rng(77), T = [], farb = (g, c, t = .12) => { const n = g.attributes.position.count, a = new Float32Array(n * 3), k = 1 + (q() - .5) * t * 2; for (let i = 0; i < n; i++) { const kohle = g.kohle ? smooth(.12, .42, g.attributes.position.getY(i)) : 0; for (let j = 0; j < 3; j++) a[i * 3 + j] = lerp(c[j] * k * (1 + (q() - .5) * t), .018, kohle); } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.deleteAttribute('uv'); T.push(g.index ? g.toNonIndexed() : g); };
+    const asche = new THREE.CircleGeometry(.62, 22).rotateX(-Math.PI / 2); asche.translate(0, .035, 0); farb(asche, [.03, .027, .025], .6);
+    for (let i = 0; i < 11; i++) { const a = i / 11 * 6.283 + (q() - .5) * .2, r = .1 + q() * .055, g = new THREE.SphereGeometry(r, 11, 8), P = g.attributes.position; for (let j = 0; j < P.count; j++) { const n = 1 + Math.sin(P.getX(j) * 41 + i) * Math.cos(P.getZ(j) * 37 + i * 2) * .13; P.setXYZ(j, P.getX(j) * n * 1.15, P.getY(j) * n * .72, P.getZ(j) * n); } g.rotateY(q() * 6); g.translate(Math.sin(a) * .66, .045, Math.cos(a) * .66); g.computeVertexNormals(); const h = .1 + q() * .06; farb(g, [h, h * .95, h * .86], .2); }
+    for (let i = 0; i < 7; i++) { const a = i * .9 + q() * .3, l = .6 + q() * .16, g = new THREE.CylinderGeometry(.034 + q() * .014, .05 + q() * .014, l, 7, 5); g.translate(0, l / 2, 0); g.rotateX(-.82 - q() * .16); g.rotateY(a); g.translate(Math.sin(a) * .47, .02, Math.cos(a) * .47); g.kohle = 1; farb(g, [.15, .095, .055], .22); }
+    for (let i = 0; i < 3; i++) { const g = new THREE.CylinderGeometry(.05, .058, .74, 7, 1); g.rotateZ(Math.PI / 2); g.rotateY(i * 1.1 + .3); g.translate(0, .07 + i * .035, 0); g.kohle = 1; farb(g, [.03, .025, .022], .4); }
+    let n = 0; for (const g of T) n += g.attributes.position.count; lfG = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'color']) { const a = new Float32Array(n * 3); let o = 0; for (const g of T) { a.set(g.attributes[k].array, o); o += g.attributes[k].array.length; } lfG.setAttribute(k, new THREE.BufferAttribute(a, 3)); } for (const g of T) g.dispose(); lfM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 });
+  }
+  const m = new THREE.Mesh(lfG, lfM); m.castShadow = m.receiveShadow = true; m.scale.setScalar(clamp(.62 + f * .3, .7, 1.15)); m.rotation.y = f * 7; return m;
+}
 /** Bühne: sammelt alles, was ein Auftrag in die Welt stellt, und räumt es wieder ab */
 export class Buehne {
   constructor(G) { this.G = G; this.K = G.regie; this.leerstand(); }
@@ -11,8 +23,8 @@ export class Buehne {
   stat(...a) { const s = this.K.statist(...a); this.fig.push(s); return s; }
   ex(x, z, label, f, o = {}) { const e = { x, z, y: o.y ?? this.h(x, z), r: 2, label, f, ...o }; this.exs.push(e); this.G.extra.push(e); return e; }
   exweg(e) { this.exs = this.exs.filter(x => x !== e); this.G.extra = this.G.extra.filter(x => x !== e); }
-  licht(x, z, y = 1, o) { const l = this.K.feuer(x, o?.abs ? y : this.h(x, z, y), z, o); this.feu.push(l); return l; }
-  lichtweg(l) { this.K.loesch(l); this.feu = this.feu.filter(q => q !== l); }
+  licht(x, z, y = 1, o) { const l = this.K.feuer(x, o?.abs ? y : this.h(x, z, y), z, o); this.feu.push(l); if (!o?.abs && !o?.kahl && y <= .3 && (o?.flame ?? 1) >= .4) { l.holz = this.mesh(lagerfeuer(o.flame ?? 1)); l.holz.position.set(x, this.h(x, z), z); l.y = this.h(x, z) + .16; } return l; }
+  lichtweg(l) { this.K.loesch(l); if (l.holz) this.meshweg(l.holz); this.feu = this.feu.filter(q => q !== l); }
   helfer(spec, x, z, o) { const h = this.K.helfer(spec, x, z, o); this.hel.push(h); return h; }
   /** Gegner außerhalb der Gruppen; o: runde, wach, ry, look */
   feind(kind, x, z, o = {}) { const G = this.G, f = new G.foeKlasse(G, kind, x, z, { grp: o.grp || this.id, idx: this.fo.length, ry: o.ry, look: o.look, y: o.y }); f.frei = 1; Object.assign(f, o); f.f0 = [x, z]; G.foes.push(f); this.fo.push(f); return f; }
