@@ -115,6 +115,10 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Mühlestein legen, schieben, schlagen | die eigene Hand nimmt den Kiesel, setzt ihn ab, es klackt; geschlagene Steine liegen neben dem Brett; der Gegner zieht ebenso | je 1 s | ja |
 | Rufen wie der Kuckuck | hinter dem Stamm die hohlen Hände vor den Mund, jeder Fingertipp ein Ruf; der Alte auf der Bank zählt mit | 10–40 s | ja |
 | Bäumchen setzen und angießen | drei Stiche mit dem Spaten, das Bäumchen aufheben und einsetzen; vorbeugen, den Eimer langsam kippen, das Wasser läuft an den Fuß, die Erde wird dunkel; welke Blätter stehen erst am nächsten Tag wieder | 1–2 min | ja |
+| Den Jungen vom Weg reißen | hinlaufen, unter die Arme greifen, zurückreißen; tut man es nicht, rollt er sich selbst weg | 2 s | ja |
+| Den Stier führen | Tammo legt ihm die Hand auf die Stirn, geht voraus, der Stier folgt mit gesenktem Kopf; Flügel zuziehen, Riegel aus dem Gras heben, einlegen | 1 min | ja |
+| Riegel heben als Sechsjähriger | beide Hände darunter; er rutscht zweimal zurück, dann über den Haken, dann fällt er ins Gras; das Tor mit dem ganzen Körper aufziehen | 12 s | ja |
+| Mit den Händen reden | jedes der 36 Zeichen hat Ort, Handform und Bewegung; Spieler und Gegenüber machen sie sichtbar, auch die Mönche beim Schweigen | 1 s je Zeichen | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |

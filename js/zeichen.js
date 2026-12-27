@@ -1,0 +1,98 @@
+// Handzeichen: eine Figur spricht mit den Händen. Jedes Zeichen ist eine Folge von Haltungen beider Hände; Orte hängen am Körper, damit Kinder und Erwachsene dasselbe Zeichen machen
+// Überlieferte Mönchszeichen (Brot, Fisch, Milch, Honig, Käse, Buch, gut, schlecht) sind mit K gekennzeichnet, die übrigen sind für das Spiel erfunden. Quellenlage: drehbuch/19-zeichen.md
+import * as THREE from 'three'; import { clamp, smooth } from './util.js'; import { faustmass, rechts, vorn } from './tun.js';
+const V3 = THREE.Vector3, Q = THREE.Quaternion, M4 = THREE.Matrix4, V = (x = 0, y = 0, z = 0) => new V3(x, y, z), HOCH = V(0, 1, 0);
+/** Handformen: Krümmung von Zeige-, Mittel-, Ring- und kleinem Finger (0 gestreckt, 1 Faust), Spreizung, Daumen [vor, innen, seitlich] in Handlängen */
+const FORM = {
+  flach: [[.04, .04, .05, .06], 0, [.62, .1, .34]], locker: [[.16, .2, .24, .28], .05, [.6, .24, .4]], breit: [[.05, .03, .05, .08], .2, [.5, .1, .62]], schale: [[.3, .3, .32, .36], 0, [.72, .3, .24]],
+  faust: [[1, 1, 1, 1], 0, [.95, .42, .12]], zeigt: [[.02, .95, 1, 1], 0, [.85, .42, .02]], klein: [[1, 1, .95, .03], 0, [.9, .42, .08]], horn: [[.02, 1, 1, .04], .1, [.88, .42, .02]], zwei: [[.03, .05, 1, 1], .12, [.85, .42, -.1]],
+  ring: [[.5, .2, .26, .32], .04, [1.28, .5, .14]], spitz: [[.52, .56, .6, .64], 0, [1.36, .5, .02]], kralle: [[.42, .4, .42, .46], .22, [.86, .5, .5]], daumen: [[1, 1, 1, 1], 0, [.5, -.1, .95]]
+};
+const FING = ['index', 'middle', 'ring', 'pinky'], w = (B, n) => B[n].getWorldPosition(new V3());
+/** Finger einer Hand für eine Form; einmal berechnet, danach nur gesetzt */
+function finger(f, s, art) {
+  const C = f['zf' + s] ??= {}; if (C[art]) return C[art]; const B = f.bones, H = B['hand_' + s], K = faustmass(f, s), L = Object.keys(B).filter(k => /^(index|middle|ring|pinky|thumb)_0[123]_/.test(k) && k.endsWith('_' + s)).map(k => B[k]), alt = L.map(b => b.quaternion.clone());
+  H.updateWorldMatrix(true, true); const hq = H.getWorldQuaternion(new Q()).multiply(K.b.clone().invert()), F = V(1, 0, 0).applyQuaternion(hq), S = HOCH.clone().applyQuaternion(hq), N = V().crossVectors(F, S).multiplyScalar(K.re), A = V().crossVectors(F, N).normalize(), h = w(B, 'hand_' + s), l = w(B, 'middle_01_' + s).distanceTo(h), [kr, spr, dau] = FORM[art];
+  const dr = (b, ax, x) => { const P = b.parent.getWorldQuaternion(new Q()), q = new Q().setFromAxisAngle(ax, x); b.quaternion.premultiply(P.clone().invert().multiply(q).multiply(P)); b.updateWorldMatrix(false, true); };
+  FING.forEach((n, i) => { let soll = 0; ['01', '02', '03'].forEach((j, m) => { const b = B[`${n}_${j}_${s}`], nx = `${n}_${['02', '03', '04_leaf'][m]}_${s}`, r = () => w(B, nx).sub(b.getWorldPosition(new V3())).normalize(); soll += kr[i] * [1.25, 1.5, 1][m]; let d = r(); if (!m) { dr(b, V().crossVectors(F, S), (1.5 - i) * spr - Math.atan2(d.dot(S), d.dot(F))); d = r(); } dr(b, A, soll - Math.atan2(d.dot(N), d.dot(F))); }); });
+  { const z = h.clone().addScaledVector(F, l * dau[0]).addScaledVector(N, l * dau[1]).addScaledVector(S, l * dau[2] * 1); for (let i = 0; i < 14; i++) for (const j of ['03', '02', '01']) { const b = B[`thumb_${j}_${s}`], o = b.getWorldPosition(new V3()), q = new Q().setFromUnitVectors(w(B, 'thumb_04_leaf_' + s).sub(o).normalize(), z.clone().sub(o).normalize()); q.slerp(new Q(), .6); const P = b.parent.getWorldQuaternion(new Q()); b.quaternion.premultiply(P.clone().invert().multiply(q).multiply(P)); b.updateWorldMatrix(false, true); } }
+  /* Berührungspunkte dieser Form, im Maß der Hand: Fingerspitze, kleiner Finger, Mitte zwischen Daumen und Zeigefinger, Handfläche */ const lok = p => { const d = p.clone().sub(h); return [d.dot(F) / l, d.dot(N) / l, d.dot(S) / l]; }, sp = n => w(B, n + '_04_leaf_' + s);
+  const r = L.map(b => [b, b.quaternion.clone()]); r.pu = { s: lok(art === 'spitz' ? sp('index').add(sp('thumb')).add(sp('middle')).multiplyScalar(1 / 3) : art === 'zwei' ? sp('index').add(sp('middle')).multiplyScalar(.5) : sp('index')), k: lok(sp('pinky')), z: lok(sp('index').add(sp('thumb')).multiplyScalar(.5)), m: [1, .28, 0] }; L.forEach((b, i) => b.quaternion.copy(alt[i])); H.updateWorldMatrix(false, true); return C[art] = r;
+}
+/* Haltung: [Zeit, Ort, [rechts, hoch, vorn] in Metern eines Erwachsenen, Fingerrichtung, Handfläche, Form, Punkt der Hand: s Fingerspitze, m Handfläche, k kleiner Finger, z Zeigefinger]
+   Rechts heißt: zur Seite dieser Hand; die linke Hand spiegelt also von selbst. */
+const UP = [0, 1, 0], VOR = [0, 0, 1], REIN = [-1, 0, 0], RAUS = [1, 0, 0], AB = [0, -1, 0], ZU = [0, 0, -1], schraeg = [-.6, .8, .1];
+export const ZEICHEN = {
+  ich: { d: 1, R: [[.3, 'brust', [.0, .02, .1], [-.75, .15, -.55], [-.5, -.1, -.8], 'zeigt', 's'], [.55, 'brust', [.0, .02, .035]], [.75, 'brust', [.0, .02, .035]]] },
+  du: { d: 1, R: [[.35, 'brust', [.12, .02, .46], [-.12, .02, 1], [-.6, -.8, 0], 'zeigt', 's'], [.55, 'brust', [.08, .02, .56]], [.8, 'brust', [.08, .02, .56]]], blick: 1 },
+  er: { d: 1.1, R: [[.35, 'brust', [.42, .06, .28], [.75, .02, .65], [-.3, -.9, 0], 'zeigt', 's'], [.6, 'brust', [.5, .06, .32]], [.85, 'brust', [.5, .06, .32]]] },
+  stier: { d: 1.5, R: [[.35, 'stirn', [.13, .02, .02], [.25, .9, .25], [-.9, .1, .3], 'horn', 'm'], [.7, 'stirn', [.13, .04, .06], [.25, .85, .45]], [1, 'stirn', [.13, .02, .02], [.25, .9, .25]], [1.2, 'stirn', [.13, .04, .06], [.25, .85, .45]]], L: 'R', nick: .16 },
+  hille: { d: 1.5, R: [[.35, 'ohr', [.05, .02, .05], [-.35, .75, -.5], [-.9, 0, .2], 'ring', 'z'], [1.1, 'brust', [.12, .02, .09], [-.5, .5, -.6], [-.85, -.2, .2], 'ring', 'z'], [1.25, 'brust', [.12, .0, .09]]] },
+  rutpert: { d: 1.4, R: [[.35, 'kinn', [.0, -.02, .05], [-.7, .5, -.45], [-.2, -.2, -.95], 'spitz', 's'], [.6, 'kinn', [.0, -.09, .07]], [.8, 'kinn', [.0, -.02, .05]], [1.05, 'kinn', [.0, -.09, .07]]] },
+  vater: { d: 1.5, R: [[.45, 'scheitel', [.0, .09, .03], [-.85, .05, -.35], [0, -1, 0], 'flach', 'm'], [.65, 'scheitel', [.0, .015, .03]], [.9, 'scheitel', [.02, .015, .05]], [1.15, 'scheitel', [-.01, .015, .02]]] },
+  riegel: { d: 1.4, R: [[.35, 'brust', [.05, -.16, .3], [-.8, .05, .5], [0, 1, .1], 'schale', 'm'], [.85, 'brust', [.05, .2, .3], [-.8, .15, .5], [0, 1, .1], 'schale', 'm'], [1.05, 'brust', [.05, .2, .3]]], L: [[.35, 'brust', [.02, -.16, .28], [-.8, .05, .5], [0, 1, .1], 'schale', 'm'], [.85, 'brust', [.02, .2, .28]], [1.05, 'brust', [.02, .2, .28]]] },
+  auf: { d: 1.2, R: [[.3, 'brust', [.02, .02, .32], [-.15, .9, .3], [0, -.2, 1], 'flach', 'm'], [.9, 'brust', [.32, .02, .22], [.35, .85, .1], [-.75, 0, .6], 'flach', 'm']], L: 'R' },
+  zu: { d: 1.2, R: [[.3, 'brust', [.32, .02, .22], [.35, .85, .1], [-.75, 0, .6], 'flach', 'm'], [.8, 'brust', [.02, .02, .32], [-.15, .9, .3], [0, -.2, 1], 'flach', 'm']], L: 'R' },
+  tot: { d: 1.8, R: [[.4, 'brust', [.1, .06, .28], [-.55, 0, .8], [0, 1, 0], 'flach', 'm'], [.9, 'brust', [.1, .02, .28], [-.55, 0, .8], [0, -1, 0], 'flach', 'm'], [1.5, 'brust', [.1, -.16, .3], [-.55, 0, .8], [0, -1, 0], 'flach', 'm']], nick: .2 },
+  schlafen: { d: 1.4, R: [[.4, 'ohr', [.05, -.06, .03], [.1, .9, -.2], [-1, 0, 0], 'flach', 'm'], [1.1, 'ohr', [.04, -.06, .02]]], neig: .3 },
+  wasser: { d: 1.4, R: [[.4, 'mund', [.03, -.12, .12], [-.75, .1, -.4], [0, .9, -.4], 'schale', 'm'], [.8, 'mund', [.01, -.03, .06], [-.75, .2, -.5], [0, .6, -.8]], [1.05, 'mund', [.01, -.02, .055]]], nick: -.12 },
+  brot: { d: 1.5, R: [[.4, 'brust', [.045, .04, .3], [-.35, .5, .75], [-.75, 0, -.35], 'ring', 'z'], [1.1, 'brust', [.045, .04, .32]]], L: 'R', K: 1 },
+  fisch: { d: 1.7, R: [[.3, 'brust', [.18, .0, .28], [-.6, 0, .8], [-.8, 0, -.6], 'flach', 'm'], [.6, 'brust', [.1, .0, .34], [-.2, 0, 1], [-1, 0, -.2]], [.85, 'brust', [.04, .0, .36], [-.85, 0, .55], [-.55, 0, -.85]], [1.1, 'brust', [-.02, .0, .38], [-.3, 0, .95], [-.95, 0, -.3]], [1.35, 'brust', [-.08, .0, .38], [-.9, 0, .45], [-.45, 0, -.9]]], K: 1 },
+  milch: { d: 1.3, R: [[.4, 'mund', [.05, -.05, .12], [-.6, .3, -.7], [-.6, .2, .6], 'klein', 'k'], [.6, 'mund', [.0, -.005, .012]], [.95, 'mund', [.0, -.005, .012]]], K: 1 },
+  honig: { d: 1.4, R: [[.4, 'mund', [.05, -.05, .13], [-.6, .35, -.7], [-.5, -.2, -.8], 'zwei', 's'], [.6, 'mund', [.0, -.01, .012]], [.8, 'mund', [.03, -.02, .05]], [.95, 'mund', [.0, -.01, .012]]], K: 1 },
+  kaese: { d: 1.5, R: [[.4, 'brust', [.09, .06, .3], [-.35, .1, .9], [-.95, 0, -.3], 'flach', 'm'], [.7, 'brust', [.012, .03, .3], [-.4, .5, .75], [-.95, 0, -.3]], [1.15, 'brust', [.012, .0, .3], [-.4, .35, .85], [-.95, 0, -.3]]], L: [[.4, 'brust', [.09, .06, .3], [-.35, .1, .9], [-.95, 0, -.3], 'flach', 'm'], [.7, 'brust', [.012, .03, .3], [.35, .1, .9], [-.95, 0, .3]], [1.15, 'brust', [.012, .0, .3], [.35, -.05, .9], [-.95, 0, .3]]], K: 1 },
+  buch: { d: 1.6, R: [[.35, 'brust', [.03, .03, .3], [-.1, .35, .95], [-1, .1, 0], 'flach', 'm'], [.9, 'brust', [.1, .0, .3], [-.05, .15, 1], [-.25, .95, 0], 'flach', 'm'], [1.25, 'brust', [.1, .0, .3]]], L: 'R', K: 1 },
+  gut: { d: 1.5, R: [[.4, 'kinn', [.0, .05, .045], [-.4, .6, -.65], [-.1, .1, -1], 'spitz', 's'], [.9, 'kinn', [.0, -.07, .08], [-.4, .5, -.7]], [1.15, 'kinn', [.0, -.08, .1]]], nick: .06, K: 1 },
+  schlecht: { d: 1.5, R: [[.4, 'mund', [.0, .05, .1], [-.25, .9, -.2], [-.05, .1, -1], 'kralle', 'm'], [.65, 'mund', [.0, .04, .075]], [1.1, 'mund', [.05, -.06, .3], [-.3, .6, .5], [-.1, -.5, -.8], 'faust', 'm']], K: 1 },
+  ja: { d: .9, R: [[.3, 'brust', [.14, .1, .28], [-.2, .85, .4], [-.9, 0, .3], 'faust', 'm'], [.6, 'brust', [.14, .02, .34], [-.2, .2, .95], [-.9, 0, .1]]], nick: .24 },
+  nein: { d: 1.2, R: [[.3, 'brust', [.12, .16, .34], [-.25, 1, .1], [-.1, .1, 1], 'zeigt', 'm'], [.5, 'brust', [.2, .16, .34], [.25, 1, .1]], [.7, 'brust', [.1, .16, .34], [-.3, 1, .1]], [.9, 'brust', [.2, .16, .34], [.25, 1, .1]]], schuettel: .3 },
+  wer: { d: 1.3, R: [[.35, 'brust', [.2, -.08, .26], [.35, .1, .95], [0, 1, .1], 'locker', 'm'], [.7, 'brust', [.3, -.0, .28], [.6, .15, .8], [-.1, 1, .1]], [1.1, 'brust', [.3, -.0, .28]]], L: 'R', neig: .12 },
+  gestern: { d: 1.2, R: [[.35, 'schulter', [.0, .1, .16], [-.5, .75, .2], [-.8, 0, -.4], 'daumen', 'm'], [.75, 'schulter', [.05, .14, -.02], [-.5, .85, -.1], [-.8, 0, -.3]], [1, 'schulter', [.05, .14, -.02]]] },
+  morgen: { d: 1.3, R: [[.35, 'schulter', [.02, .1, .1], [-.2, .95, 0], [-1, 0, 0], 'flach', 'm'], [.95, 'brust', [.12, .08, .48], [-.1, .2, 1], [-1, 0, 0], 'flach', 'm']] },
+  danke: { d: 1.5, R: [[.4, 'brust', [-.02, .02, .04], [-.9, .25, .1], [0, 0, -1], 'flach', 'm'], [1.2, 'brust', [-.02, .02, .035]]], nick: .28 },
+  schuld: { d: 1.4, R: [[.3, 'brust', [.05, .0, .2], [-.85, .3, .1], [0, 0, -1], 'faust', 'm'], [.45, 'brust', [.0, .0, .045]], [.7, 'brust', [.05, .0, .18]], [.85, 'brust', [.0, .0, .045]], [1.1, 'brust', [.0, .0, .045]]], nick: .18 },
+  hoeren: { d: 1.3, R: [[.4, 'ohr', [.04, .0, .03], [-.55, .75, -.3], [-.7, -.3, .4], 'zeigt', 's'], [.95, 'ohr', [.015, .0, .015]]] },
+  reden: { d: 1.5, R: [[.35, 'mund', [.02, .0, .06], [-.6, .35, .4], [-.4, -.2, -.8], 'spitz', 's'], [.65, 'mund', [.05, .0, .2], [-.45, .4, .8], [-.5, 0, -.5], 'breit', 's'], [.85, 'mund', [.02, .0, .06], [-.6, .35, .4], [-.4, -.2, -.8], 'spitz', 's'], [1.15, 'mund', [.05, .0, .2], [-.45, .4, .8], [-.5, 0, -.5], 'breit', 's']] },
+  still: { d: 1.2, R: [[.4, 'mund', [.0, .0, .03], [-.12, .97, -.1], [-.9, 0, -.3], 'zeigt', 's'], [.95, 'mund', [.0, .02, .02]]] },
+  name: { d: 1.7, R: [[.35, 'brust', [-.0, .0, .3], [-.5, -.5, .5], [-.5, -.7, -.3], 'zeigt', 's'], [.65, 'brust', [-.05, -.0, .33]], [.9, 'brust', [.0, .0, .34]], [1.2, 'brust', [-.05, -.0, .28]]], L: [[.35, 'brust', [.03, -.03, .3], [-.3, .1, .95], [0, 1, 0], 'flach', 'm'], [1.4, 'brust', [.03, -.03, .3]]] },
+  wollen: { d: 1.3, R: [[.35, 'brust', [.14, .02, .38], [-.1, .1, 1], [0, 1, 0], 'kralle', 'm'], [.85, 'brust', [.1, .02, .14], [-.3, .1, .95], [0, 1, 0], 'faust', 'm']], L: 'R' },
+  gans: { d: 1.4, R: [[.35, 'brust', [.12, .14, .34], [-.25, .1, .95], [0, -1, .1], 'schale', 'm'], [.55, 'brust', [.12, .14, .36], [-.25, .1, .95], [0, -1, .1], 'spitz', 'm'], [.75, 'brust', [.12, .14, .34], [-.25, .1, .95], [0, -1, .1], 'schale', 'm'], [.95, 'brust', [.12, .14, .36], [-.25, .1, .95], [0, -1, .1], 'spitz', 'm']] },
+  sehen: { d: 1.2, R: [[.35, 'stirn', [.03, -.06, .1], [-.2, .9, -.35], [-.2, 0, -1], 'zwei', 's'], [.8, 'brust', [.08, .2, .42], [-.1, .2, 1], [-.1, -1, 0], 'zwei', 's']] },
+  warten: { d: 1.2, R: [[.35, 'brust', [.14, .04, .36], [-.1, .9, .35], [0, -.3, 1], 'flach', 'm'], [.95, 'brust', [.14, .02, .4], [-.1, .9, .35], [0, -.3, 1]]] },
+  angst: { d: 1.4, R: [[.3, 'brust', [.06, .0, .12], [-.85, .4, .1], [0, 0, -1], 'faust', 'm'], [.5, 'brust', [.05, .015, .11]], [.7, 'brust', [.06, .0, .11]], [.9, 'brust', [.05, .015, .11]], [1.1, 'brust', [.06, .0, .11]]], L: 'R', nick: .1 }
+};
+const vec = a => V(...a).normalize();
+/** Ort am Körper; g = Größe der Figur gegenüber einem Erwachsenen */
+function orte(f, v, r, g) { const B = f.bones, K = w(B, 'Head'), S = side => w(B, 'upperarm_' + side), m = S('l').add(S('r')).multiplyScalar(.5), k = (y, b, a = 0) => K.clone().add(V(0, y * g, 0)).addScaledVector(v, b * g).addScaledVector(r, a * g); return { stirn: k(.15, .1), scheitel: k(.235, .03), mund: k(.004, .118), kinn: k(-.045, .105), ohr: s => k(.085, .02, .085 * s), brust: m.clone().add(V(0, -.07 * g, 0)).addScaledVector(v, .13 * g), schulter: s => S(s > 0 ? 'r' : 'l').addScaledVector(v, .05 * g) }; }
+/** Laufendes Zeichen an einer Figur. a: { f, ry }, takt(dt) nach der Bewegung der Figur aufrufen; Liste von Namen, dazwischen gehen die Hände ohne Pause weiter */
+export class Haende {
+  constructor(a, o = {}) { this.a = a; this.o = o; this.k = 0; this.L = []; this.st = { r: {}, l: {} }; this.t = 0; }
+  /** Zeichen nacheinander machen; dann() am Ende, bei(i) zu Beginn jedes Zeichens */
+  mach(L, dann, bei) { this.L = [].concat(L).filter(n => ZEICHEN[n]); this.i = -1; this.dann = dann; this.bei = bei; this.t = 0; this.folge(); return this; }
+  get laeuft() { return this.z != null; }
+  folge() { this.i++; this.t = 0; const n = this.L[this.i]; if (!n) { this.z = null; const d = this.dann; this.dann = null; d?.(); return; } this.z = n; this.bei?.(this.i, n); }
+  ruhe() { this.L = []; this.z = null; this.dann = null; }
+  haltung(s) { const Z = ZEICHEN[this.z], L = s === 'r' ? Z?.R : Z?.L === 'R' ? Z.R : Z?.L; if (!L) return null; let F, N, form, p; const T = L.map(k => { F = k[3] || F; N = k[4] || N; form = k[5] || form; p = k[6] || p; return { t: k[0], o: k[1], a: k[2], F, N, form, p }; }); let i = 0; while (i < T.length - 1 && this.t >= T[i + 1].t) i++; const A = T[i], B = T[Math.min(i + 1, T.length - 1)], u = B === A || this.t < A.t ? 0 : smooth(0, 1, clamp((this.t - A.t) / (B.t - A.t || 1))); return { A, B, u }; }
+  takt(dt) {
+    const a = this.a, f = a.f, tempo = this.o.tempo || 1; if (this.z) { this.t += dt * tempo; const Z = ZEICHEN[this.z]; if (this.t > Z.d + (this.L[this.i + 1] ? .08 : .3)) this.folge(); } const Z = ZEICHEN[this.z], ziel = Z ? 1 : 0; this.k = clamp(this.k + (ziel ? 1 : -1) * dt * (ziel ? 3.4 : 2.6)); if (this.k <= 0 && !Z) { this.st.r.p = this.st.l.p = null; return; }
+    const ry = a.ry, v = vorn(ry), r = rechts(ry), g = this.g ??= this.mass(f); if (!f.bones.hand_r) return; { const n = Z ? Math.sin(clamp(this.t / Z.d) * Math.PI) : 0, nk = this.nk = (this.nk || 0) + ((Z?.nick || 0) * n - (this.nk || 0)) * Math.min(1, dt * 9), sk = this.sk = (this.sk || 0) + ((Z?.schuettel ? Math.sin(this.t * 9) * Z.schuettel : 0) - (this.sk || 0)) * Math.min(1, dt * 12), ng = this.ng = (this.ng || 0) + ((Z?.neig || 0) * n - (this.ng || 0)) * Math.min(1, dt * 7); f.g.updateMatrixWorld(true); if (Math.abs(nk) + Math.abs(sk) + Math.abs(ng) > .004) { const H = f.bones.Head, q = new Q().setFromAxisAngle(r, -nk).multiply(new Q().setFromAxisAngle(HOCH, sk)).multiply(new Q().setFromAxisAngle(v, ng)); f.weltDreh(H, q); H.updateWorldMatrix(false, true); } }
+    const O = orte(f, v, r, g); for (const [s, w1] of [['r', 1], ['l', -1]]) {
+      const h = this.haltung(s), st = this.st[s], welt = x => r.clone().multiplyScalar(x.x * w1).addScaledVector(HOCH, x.y).addScaledVector(v, x.z); const ort = k => (typeof O[k.o] === 'function' ? O[k.o](w1) : O[k.o]).clone().add(welt(V(...k.a)).multiplyScalar(g)); st.k = clamp((st.k || 0) + (h ? 1 : -1) * dt * (h ? 3.6 : 2.8)); if (st.k <= 0) { st.p = st.q = null; continue; }
+      if (h) { const { A, B, u } = h, P = ort(A).lerp(ort(B), u), K = faustmass(f, s), qa = this.dreh(vec(A.F), vec(A.N), welt, K), qb = this.dreh(vec(B.F), vec(B.N), welt, K), q = qa.slerp(qb, u), F = V(1, 0, 0).applyQuaternion(q.clone().multiply(K.b.clone().invert())), N = this.innen(q, K), W = P.clone(), pu = A.p, l = (this.hl ??= w(f.bones, 'middle_01_r').distanceTo(w(f.bones, 'hand_r'))); const Sx = HOCH.clone().applyQuaternion(q.clone().multiply(K.b.clone().invert())), c0 = finger(f, s, A.form).pu[pu], c1 = finger(f, s, B.form).pu[pu], c = c0.map((x, i) => x + (c1[i] - x) * u); W.addScaledVector(F, -l * c[0]).addScaledVector(N, -l * c[1]).addScaledVector(Sx, -l * c[2]);
+        const e = 1 - Math.exp(-dt * 13 * tempo); st.p = st.p ? st.p.lerp(W.sub(f.g.position), e) : W.sub(f.g.position); st.q = st.q ? st.q.slerp(q, e) : q; st.F = [A.form, B.form, u]; }
+      const k = smooth(0, 1, st.k), Hd = f.bones['hand_' + s], pol = r.clone().multiplyScalar(.75 * w1).add(V(0, -1, 0)).addScaledVector(v, -.3), h0 = w(f.bones, 'hand_' + s), q0 = Hd.getWorldQuaternion(new Q()), zp = h0.lerp(st.p.clone().add(f.g.position), k), zq = q0.slerp(st.q, k); f.ik('upperarm_' + s, 'lowerarm_' + s, 'hand_' + s, zp, pol, 1);
+      { const E = w(f.bones, 'lowerarm_' + s), ax = w(f.bones, 'hand_' + s).sub(E).normalize(), x = zq.clone().multiply(Hd.getWorldQuaternion(new Q()).invert()); let t = 2 * Math.atan2(x.x * ax.x + x.y * ax.y + x.z * ax.z, x.w); t = Math.atan2(Math.sin(t), Math.cos(t)); f.weltDreh(f.bones['lowerarm_' + s], new Q().setFromAxisAngle(ax, t * .6)); Hd.updateWorldMatrix(true, false); }
+      f.weltDreh(Hd, zq.clone().multiply(Hd.getWorldQuaternion(new Q()).invert())); const FA = finger(f, s, st.F[0]), FB = finger(f, s, st.F[1]); f.merk(...FA.map(e => e[0])); st.fi ??= FA.map(([b]) => b.quaternion.clone()); FA.forEach(([b, qa], i) => { const soll = qa.clone().slerp(FB[i][1], st.F[2]); st.fi[i].slerp(soll, 1 - Math.exp(-dt * 16)); b.quaternion.slerp(st.fi[i], k); }); Hd.updateWorldMatrix(false, true);
+    }
+  }
+  innen(q, K) { const b = q.clone().multiply(K.b.clone().invert()), F = V(1, 0, 0).applyQuaternion(b), S = HOCH.clone().applyQuaternion(b); return V().crossVectors(F, S).multiplyScalar(K.re); }
+  /** Weltdrehung der Hand aus Fingerrichtung und Handfläche, beide im Körpermaß */
+  dreh(F, N, welt, K) { const f = welt(F).normalize(), n = welt(N); n.addScaledVector(f, -n.dot(f)).normalize(); const S = V().crossVectors(n, f).multiplyScalar(K.re); return new Q().setFromRotationMatrix(new M4().makeBasis(f, S, V().crossVectors(f, S))).multiply(K.b); }
+  mass(f) { const a = w(f.bones, 'upperarm_r').distanceTo(w(f.bones, 'lowerarm_r')) + w(f.bones, 'lowerarm_r').distanceTo(w(f.bones, 'hand_r')); return clamp(a / .5, .5, 1.2); }
+}
+/** Kurzform: fig macht die Zeichen; setzt nachher der Figur und räumt danach auf */
+export function zeigen(fig, L, dann, bei, o = {}) {
+  const h = fig.haendeZ ??= new Haende(fig, o), k = fig.nachher !== undefined || fig.G?.pl === fig ? 'nachher' : 'fasst'; Object.assign(h.o, o);
+  if (!h.nh || fig[k] !== h.nh) { h.vor = fig[k]; h.nh = dt => { h.vor?.(dt); h.takt(dt); if (!h.laeuft && h.k <= 0 && !(h.st.r.k > 0) && !(h.st.l.k > 0) && fig[k] === h.nh) { fig[k] = h.vor; h.vor = h.nh = null; } }; fig[k] = h.nh; }
+  h.mach(L, dann, bei); return h;
+}
