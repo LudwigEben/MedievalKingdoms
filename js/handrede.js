@@ -41,7 +41,7 @@ export class HandRede {
   }
   update() {}
   takt(dt) {
-    const G = this.G, p = G.pl, s = this.s; if (p.dead || p.combat > 2 || s.hin) return this.ende(); const an = p.f.an; if (this.gx !== undefined) { const dx = this.gx - p.p.x, dz = this.gz - p.p.z, d = Math.hypot(dx, dz); this.gt = (this.gt || 0) + dt; if (d < .06 || this.gt > 2.4) { this.gx = undefined; an.base('idle', .25); } else { const v = Math.min(1.2, d / Math.max(dt, .008), .4 + d * 2.4); p.walk(dx / d * v, dz / d * v, dt); p.speed = 0; an.base('walk', .18, Math.max(.45, v / 1.45)); } }
+    const G = this.G, p = G.pl, s = this.s; if (p.dead || p.combat > 2 || s.hin || G.regie.S || G.beob !== this || p.p.distanceTo(s.p) > 7) return this.ende(); const an = p.f.an; if (this.gx !== undefined) { const dx = this.gx - p.p.x, dz = this.gz - p.p.z, d = Math.hypot(dx, dz); this.gt = (this.gt || 0) + dt; if (d < .06 || this.gt > 2.4) { this.gx = undefined; an.base('idle', .25); } else { const v = Math.min(1.2, d / Math.max(dt, .008), .4 + d * 2.4); p.walk(dx / d * v, dz / d * v, dt); p.speed = 0; an.base('walk', .18, Math.max(.45, v / 1.45)); } }
     const dr = (a, z) => { a.ry += Math.atan2(Math.sin(z - a.ry), Math.cos(z - a.ry)) * Math.min(1, dt * 5); }; dr(p, this.rp); if (s.haltung !== 'sit' && s.haltung !== 'crouch' && !this.o.fest) { dr(s, this.rs); if (s.fest) s.fest.ry = s.ry; }
     this.sk = clamp((this.sk ?? .5) + (this.wer === p ? 1 : -1) * dt * .8);
   }
