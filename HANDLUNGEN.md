@@ -19,6 +19,8 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Aufheben, pflücken, nehmen, stehlen, Gefallene durchsuchen | hinknien oder vorbeugen, zugreifen, Gegenstand in der Hand, zum Gürtel | 2–2,5 s | ja |
 | Truhe, Lade, Kiste öffnen | von vorn, beide Hände am Deckel, Hände gehen mit; Fund in der Hand | 2–3 s | ja |
 | Tür, Läden, Gitter, Schloss | Hand an den Türring, Tür schwingt | 0,6 s | Tür ja |
+| Antworten mit dem Körper („[Nicken]“, „[Mit den Schultern zucken]“) | die eigene Figur macht es; Gesprächspartner spielen die Anweisungen in Klammern: nicken, abwinken, zeigen, zählen, sich die Augen wischen, Brot oder Brief reichen, das Messer einstecken und rund 80 weitere Gebärden | 1–4 s | ja |
+| Mantel auf den Sattel binden (Vorspann) | beide Hände am Strick, der Mantel liegt über dem Sattel und reitet mit; danach steht man ohne Mantel da | 6 s | ja |
 | Klopfen | dreimal mit den Knöcheln | 1,5 s | ja |
 | Lesen, ansehen, untersuchen, horchen | herantreten, vorbeugen, bei niedrigen Dingen in die Hocke | 1 s | ja |
 | Graben, Erde daraufwerfen | Spaten ansetzen, mit dem Fuß eintreten, ausheben, zur Seite werfen; Loch und Erdhaufen bleiben | 2,5 s je Stich | ja |
