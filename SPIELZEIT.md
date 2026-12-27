@@ -6,11 +6,13 @@ Stand: 27.12.2026, mit den Geschichten „In andere Länder“, „Das Rad, das 
 
 | Teil | Umfang | Zügig | Gründlich |
 |---|---|---|---|
-| Haupthandlung | 10 Aufgaben, 67 Stufen, 21 800 Wörter | 2½ h | 5½ h |
+| Haupthandlung | 10 Aufgaben, 67 Stufen, 22 000 Wörter | 2½ h | 5½ h |
 | Nebengeschichten | 67 Aufgaben, 307 Stufen, 128 800 Wörter | 13 h | 29 h |
-| Am Wegrand | 15 stille Erlebnisse, rund 15 000 Wörter | 1½ h | 3½ h |
+| Am Wegrand | 15 stille Erlebnisse, rund 15 500 Wörter | 1½ h | 3½ h |
 | Freies Erkunden | siehe unten | 2 h | 8 h |
 | **Zusammen** | | **rund 19½ h** | **rund 46 h** |
+
+Die Summe ist aus den ungerundeten Werten gebildet (2,6 + 13,4 + 1,6 + 2 und 5,7 + 29,4 + 3,6 + 8 Stunden).
 
 Ein einzelner Durchgang, der die meisten Nebengeschichten mitnimmt, dürfte bei 15 bis 20 Stunden liegen.
 

@@ -9,7 +9,7 @@ Gemessen mit der Systemuhr (UTC), nicht geschätzt. Pausen zählen nicht.
 | Block | Beginn | Ende | Dauer |
 |---|---|---|---|
 | 1 | 2026-12-24 09:55 | 10:14 | 0:19 |
-| 2 | 2026-12-24 14:08 | läuft | |
+| 2 | 2026-12-24 14:08 | 2026-12-27 21:45 | 79:37 |
 
 ## Zeitplan (80 Stunden)
 
@@ -224,6 +224,7 @@ Gespart wurde nur an Stellen, die man nicht sieht: Bodentexturen liegen komprimi
 - **Äste** (`ast` in js/orte/pferch.js): ein durchgehendes Rohr statt einzelner Stücke, daher keine Spalten an den Knicken.
 - **Springen in Häusern** (`Physics.decke`, `Physics.platz`, `Actor.walk`): Früher geriet der Kopf beim Sprung in den Deckenkörper und die Kollision schob die Figur durch die Wand ins Freie. Jetzt endet der Sprung an der Decke, und wer auf einem Bett landet, rutscht in den Raum statt durch die Wand. Prüfung: `node tests/kollision.mjs X Z RADIUS SAAT` meldet „Durchtritte“.
 - **Quelltextprüfung:** ESLint mit `no-undef` über `js/` findet keine undefinierten Namen; Hunspell über alle Spieltexte (rund 170 000 Wörter) keine Tippfehler. Beide Werkzeuge liegen nicht im Repository.
+- **Seite auf claude.ai:** Sie fasst höchstens 512 Dateien, das Spiel hat 558. Dort liegen die Programmdateien deshalb mit esbuild zusammengefasst (`--bundle --splitting --format=esm`, `three` auf `vendor/three/three.module.js` gelegt, dazu `js/klang-arbeiter.js` einzeln), mit eigener `dateien.json`. Maßgeblich ist immer die Fassung auf GitHub.
 - Gesprächskamera (`schulter` in `js/actors.js`): weicht Wänden und Umstehenden aus, bleibt auf der Seite, auf der sie schon steht, und blendet die eigene Figur aus, wenn in einer engen Tür keine Schulter frei ist.
 - `tools/fassung.mjs` prüft jedes geänderte Skript auf Schreibfehler und bricht ab, statt eine kaputte Fassung zu schreiben.
 - Gepäck und Können (`js/gepaeck.js`) sind Buchseiten wie das Reisebuch. Links steht die eigene Figur in der Kleidung, die sie gerade trägt; Ziehen dreht sie. Das Bild wird nur beim Öffnen, Umkleiden und Drehen gezeichnet (400 × 640 Punkte), der Puffer beim Zuklappen freigegeben.
