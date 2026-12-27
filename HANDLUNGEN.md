@@ -119,6 +119,13 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Den Stier führen | Tammo legt ihm die Hand auf die Stirn, geht voraus, der Stier folgt mit gesenktem Kopf; Flügel zuziehen, Riegel aus dem Gras heben, einlegen | 1 min | ja |
 | Riegel heben als Sechsjähriger | beide Hände darunter; er rutscht zweimal zurück, dann über den Haken, dann fällt er ins Gras; das Tor mit dem ganzen Körper aufziehen | 12 s | ja |
 | Mit den Händen reden | jedes der 36 Zeichen hat Ort, Handform und Bewegung; Spieler und Gegenüber machen sie sichtbar, auch die Mönche beim Schweigen | 1 s je Zeichen | ja |
+| Kuh am Strick führen | Strick aus der Hand des Meiers nehmen; das Seil hängt durch oder spannt sich; sie folgt mit eigenem Tempo, frisst unterwegs, scheut vor der dunklen Pforte, bis man vorangeht, und zieht zurück, wenn der Junge ruft; die linke Hand fasst dann nach. Lässt man los, bleibt der Strick liegen | 2–3 min | ja |
+| Kuh anbinden, losbinden | an den Pfahl treten, Strick durch den Ring, zwei Schläge, festziehen; umgekehrt beim Lösen. Auf dem Heimweg geht sie voraus | 3 s | ja |
+| Kerze flach über ein Blatt führen | eigene Hand mit dem Kerzenstummel, das Licht streift und zeigt Eingedrücktes und Geschabtes; Schatten und Glanz wandern mit | frei | ja |
+| Umblättern | die linke Hand nimmt den Rand und legt das Blatt um, darunter liegt das nächste | 1,3 s | ja |
+| Schaben | Klinge flach über jeden Buchstaben ziehen, die Tinte wird stufenweise blasser, Fasern stellen sich auf, Späne wegblasen; ein Rest bleibt immer | 30–60 s | ja |
+| Mit der Feder schreiben | eintauchen, abstreifen, jeden Zug nachziehen; die Tinte glänzt erst und trocknet dann, ein leerer Kiel schreibt blass. Die eigenen Züge bleiben im Buch stehen | 30–90 s | ja |
+| Neben jemandem auf der Bank sitzen | hingehen, umdrehen, setzen; erst dann beginnt das Gespräch. Wicbert zählt dabei Kerzen von einem Haufen auf den anderen | 2 s | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |

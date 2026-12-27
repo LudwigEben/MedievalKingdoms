@@ -16,7 +16,7 @@ export const ZEICHEN = {
 };
 /** Zeichen in ein Feld setzen: Mitte, halbe Größe, Strichstärke in Feldeinheiten */
 export function zeichne(g, k, x, y, s, o = {}) { g.save(); g.translate(x, y); g.scale(s, s); g.lineWidth = o.dick || .075; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = o.farbe || TINTE; ZEICHEN[k](g); g.globalAlpha = .35; g.translate(.012, .016); g.lineWidth *= .5; ZEICHEN[k](g); g.restore(); }
-const leinwand = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+const leinwand = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };
 /** Pergamentgrund mit Wolken, Adern und dunklerem Rand */
 export function haut(g, w, h, k = 1) { let r = k * 7919; const R = () => (r = (r * 16807 + 11) % 2147483647) / 2147483647; g.fillStyle = '#dcc69b'; g.fillRect(0, 0, w, h); for (let i = 0; i < 46; i++) { const x = R() * w, y = R() * h, q = (.06 + R() * .24) * w, f = g.createRadialGradient(x, y, 0, x, y, q); f.addColorStop(0, R() < .5 ? 'rgba(244,228,190,.3)' : 'rgba(150,112,62,.16)'); f.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = f; g.fillRect(0, 0, w, h); } for (let i = 0; i < w * h / 900; i++) { g.fillStyle = `rgba(90,60,30,${R() * .13})`; g.fillRect(R() * w, R() * h, 1 + R() * 1.6, 1); } const e = g.createLinearGradient(0, 0, w, 0); e.addColorStop(0, 'rgba(96,60,24,.5)'); e.addColorStop(.06, 'rgba(96,60,24,0)'); e.addColorStop(.94, 'rgba(96,60,24,0)'); e.addColorStop(1, 'rgba(96,60,24,.5)'); g.fillStyle = e; g.fillRect(0, 0, w, h); }
 /** Gefalteter, gesiegelter Brief von außen: Zeichen, Schnur, Siegel */
