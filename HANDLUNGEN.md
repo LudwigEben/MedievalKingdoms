@@ -151,6 +151,16 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Putz glätten | mit dem Reibebrett in Bögen über die raue Fläche; wo man war, ist sie glatt, die Ecken muss man suchen | 30–60 s | ja |
 | Auf nassen Putz malen | Pinsel in die Muschel tauchen, malen, Farbe wechseln, abwaschen; der Putz trocknet nach zweieinhalb bis dreieinhalb Minuten und nimmt dann nichts mehr an. Das Gemalte bleibt für immer an der Kirchenwand | 1–3,5 min | ja |
 | Ein Kind messen | Brett an der Latte herunterschieben, bis es das Haar berührt; Fersen herunter; Kerbe schneiden | 10–20 s je Messung | ja |
+| An der Winde kurbeln | mit dem Finger im Kreis; beide Hände am Griff, der Oberkörper geht mit; voller Eimer schwerer als leerer; Seil wickelt sich auf, Eimer pendelt; Irmhart kurbelt gegenüber, kippt den Eimer an der Rutsche aus | gut 20 s je Eimer | ja |
+| Einen Menschen am Seil heraufziehen | vier Rucke am Seil, zu zweit kurbeln, Fäuste und Gesicht tauchen aus dem Schacht auf | 7 s | ja |
+| Eine Kerze in den Schacht lassen | Schnur durch die Hände laufen lassen, das Licht wandert an den Bohlen hinab; wo die Luft schlecht ist, wird die Flamme klein und blau und erlischt | 10–20 s | ja |
+| Mit dem Leintuch Luft wechseln | Tuch am Seil hochreißen und fallen lassen, es bläht sich, Staub steigt; vierzehn Züge genügen | 20–30 s | ja |
+| In den Schacht hinabfahren | Fuß in der Schlinge, Hände am Seil, Laterne am Arm; Lehm, Sand, Kies und Ton ziehen vorbei | 15 s | ja |
+| Jemanden freigraben | mit beiden Händen im Ton, Lockeres rutscht nach; Mulde und Haufen bleiben, wo man gräbt | 30–60 s | ja |
+| Ein Brett halten und abstützen | Hände flach dagegen, es drückt zurück; danach klemmt ein Hackenstiel quer | 3–5 s | ja |
+| Am Seil Zeichen geben | jeder Zug zählt, oben wird genau das getan, was er heißt | 5 s | ja |
+| Im steigenden Wasser warten | das Wasser steigt an Hüfte und Brust, oben zwei Köpfe im Licht | 1–2 min | ja |
+| Ein Seil mit den Armen messen | Arme ausbreiten, nachgreifen, weitergehen; fünf-, sechs- oder siebenmal, je nachdem, wer misst | 6–8 s | ja |
 | Bettler eine Münze geben | aus dem Beutel in die Hand | 1,5 s | wie Opferstock |
 | Feuer legen | Fackel fliegt sich überschlagend zum Dach | 0,8 s | ja |
 | Hinsetzen, aufstehen | vor den Sitz treten, umdrehen, Oberkörper vor, senken; umgekehrt beim Aufstehen | 2 s | ja |
