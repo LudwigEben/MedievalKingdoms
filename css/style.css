@@ -65,7 +65,7 @@ body:not(.touch) .act span::before{content:"E";display:inline-block;border:1px s
 #dlg{transition:opacity .3s}#dlg.wartet{opacity:0;pointer-events:none}
 #dlg h3{font-size:25px;color:var(--gold)}#dlg h3 small{font:italic 400 16px "EB Garamond",serif;color:var(--grau);margin-left:8px}#dlg p{margin:7px 0 11px;font-size:20px}
 #dlg .o{display:grid;gap:6px}#dlg .o button{text-align:left;padding:8px 14px}
-@media(min-width:760px) and (max-height:600px){#dlg .o{grid-template-columns:1fr 1fr}}
+@media(min-width:560px) and (max-height:600px){#dlg .o{grid-template-columns:1fr 1fr}}
 /* Fenster */
 #panel{position:absolute;inset:0;background:#0d0a07b3;display:flex;padding:calc(12px + var(--t)) calc(14px + var(--r)) calc(12px + var(--b)) calc(14px + var(--l))}
 .win{margin:auto;width:min(1060px,100%);height:min(720px,100%);background:var(--eiche);border:1px solid var(--rand);border-radius:6px;display:flex;flex-direction:column;overflow:hidden}.win.s{height:auto;max-height:100%;width:min(640px,100%)}
@@ -209,3 +209,4 @@ body.erin #pads button:is([data-b=angriff],[data-b=block],[data-b=ausweichen],[d
 @media(max-height:520px){#offline{left:auto;right:calc(3vw + var(--r));width:min(260px,34vw);text-align:right;font-size:14px}#start h1{font-size:46px}.hk{width:118px;padding:4px 6px}.hk b{font-size:16px}.hk small{font-size:12px}#beob.handrede{gap:6px;padding-bottom:calc(8px + var(--b))}#beob.handrede p{font-size:17px;padding:4px 12px}.handrede .pl button{min-height:44px;font-size:16px;padding:4px 12px}}@media(orientation:portrait){.hk{width:min(148px,28vw)}}
 
 #beob.brief.pult{background:linear-gradient(rgba(6,4,2,.74),transparent 22%,transparent 74%,rgba(6,4,2,.6) 100%)}#beob.brief.pult p{bottom:auto;top:calc(14px + var(--t,0px))}@media (max-height:520px) and (orientation:landscape){#beob.brief.pult .pl{left:auto;right:calc(14px + var(--r,0px));transform:none;justify-content:flex-end}}
+#dlg{max-height:calc(100% - 24px - var(--t) - var(--b));overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none}
