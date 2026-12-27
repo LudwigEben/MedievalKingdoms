@@ -63,7 +63,7 @@ export const ZEICHEN = {
 };
 const vec = a => V(...a).normalize();
 /** Ort am Körper; g = Größe der Figur gegenüber einem Erwachsenen */
-function orte(f, v, r, g) { const B = f.bones, K = w(B, 'Head'), S = side => w(B, 'upperarm_' + side), m = S('l').add(S('r')).multiplyScalar(.5), k = (y, b, a = 0) => K.clone().add(V(0, y * g, 0)).addScaledVector(v, b * g).addScaledVector(r, a * g); return { stirn: k(.15, .1), scheitel: k(.235, .03), mund: k(.004, .118), kinn: k(-.045, .105), ohr: s => k(.085, .02, .085 * s), brust: m.clone().add(V(0, -.07 * g, 0)).addScaledVector(v, .13 * g), schulter: s => S(s > 0 ? 'r' : 'l').addScaledVector(v, .05 * g), /* der andere Unterarm */ unterarm: s => { const q = s > 0 ? 'l' : 'r'; return w(B, 'lowerarm_' + q).lerp(w(B, 'hand_' + q), .6); } }; }
+export function orte(f, v, r, g) { const B = f.bones, K = w(B, 'Head'), S = side => w(B, 'upperarm_' + side), m = S('l').add(S('r')).multiplyScalar(.5), k = (y, b, a = 0) => K.clone().add(V(0, y * g, 0)).addScaledVector(v, b * g).addScaledVector(r, a * g); return { stirn: k(.15, .1), scheitel: k(.235, .03), mund: k(.004, .118), kinn: k(-.045, .105), ohr: s => k(.085, .02, .085 * s), brust: m.clone().add(V(0, -.07 * g, 0)).addScaledVector(v, .13 * g), schulter: s => S(s > 0 ? 'r' : 'l').addScaledVector(v, .05 * g), /* der andere Unterarm */ unterarm: s => { const q = s > 0 ? 'l' : 'r'; return w(B, 'lowerarm_' + q).lerp(w(B, 'hand_' + q), .6); } }; }
 /** Laufendes Zeichen an einer Figur. a: { f, ry }, takt(dt) nach der Bewegung der Figur aufrufen; Liste von Namen, dazwischen gehen die Hände ohne Pause weiter */
 export class Haende {
   get tafel() { return this.o.tafel || ZEICHEN; }

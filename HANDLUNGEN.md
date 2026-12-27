@@ -35,7 +35,10 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Essen, trinken | Bissen oder Flasche geht zum Mund; die Figur bleibt beweglich | 1,1 s | ja |
 | Schmieden an der Werkbank | Hammer und glühendes Werkstück, fünf Schläge mit Funken, nachdem das Fenster zu ist | 3 s | ja |
 | Tränke brauen | am Kessel mit der Kelle rühren, am Tisch Kräuter im Mörser zerstoßen | 3 s | ja |
-| Übergabe im Gespräch und nach dem Handel | der eine reicht Gegenstand oder Geldbeutel, der andere nimmt ihn; wer einen Hammer hält, nimmt die linke Hand | 1,7 s | ja |
+| Übergabe im Gespräch, nach dem letzten Satz und nach dem Handel | auf eine Armlänge herantreten, Griff an den Gürtel, Hände treffen sich, der andere betrachtet das Stück und steckt es ein; Kamera von der Seite, das Gesprächsfenster wartet, Antippen überspringt; wer einen Hammer hält, nimmt die linke Hand | 3 s | ja |
+| Brief oder Beweisstück zeigen | beide halten das Blatt, der andere liest, danach steckt der Spieler es wieder ein; auch bei Sitzenden (Graf Wolfram) | 3,7 s | ja |
+| Konrad schleift die Waffe | aus der Scheide, übergeben, Blende mit vier Zügen über den Stein, zurück in die Scheide | 8 s | ja |
+| Siegel des gefundenen Briefs prüfen | Brief in beiden Händen neigen, bis das Licht streift und die Blasen im Wachs sichtbar werden; den eigenen danebenhalten und dieselbe Stelle zeigen | nach Belieben | ja |
 | Falke: vom Reck nehmen, tragen, abwerfen | Hand unter den Fuß, er steigt über; zur Kante, Arm senken, Stoß in den Wind | 7 s | ja |
 | Falke aus dem Baum lösen | Stamm hinauf, Riemen abnehmen; oder Pfeil durch den Riemen | 2 s | ja |
 | Auf der Lauer liegen | ins Gras hocken, umsehen, langsam vorschieben; hastige Bewegung lässt einen Zweig knacken | beliebig | ja |

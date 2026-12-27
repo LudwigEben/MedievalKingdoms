@@ -1,5 +1,5 @@
 // Anfassen: jede Handlung geschieht am Gegenstand selbst. Die Figur tritt heran, sieht hin, greift auf die wahre Höhe, und erst die Berührung wirkt
-import * as THREE from 'three'; import { clamp, dist2, smooth, wrapA } from './util.js'; import { ITEMS } from './data.js'; import { Tun, bei, vorn, rechts } from './tun.js'; import { ARBEIT, zehren, Uebergabe } from './arbeit.js';
+import * as THREE from 'three'; import { clamp, dist2, smooth, wrapA } from './util.js'; import { ITEMS } from './data.js'; import { Tun, bei, vorn, rechts } from './tun.js'; import { ARBEIT, zehren } from './arbeit.js'; import { Uebergabe } from './uebergabe.js';
 const V3 = THREE.Vector3, PI = Math.PI;
 /** Beschriftung → Art der Handlung. null: ohne Berührung (warten, reden, schlafen, klettern, Spielhandlungen im Takt) */
 const REIHE = [
@@ -44,7 +44,7 @@ export class Griffe {
   /** Punkt in Reichweite: höchstens m vor der Figur */
   nahe(q, m) { const p = this.G.pl.p, v = q.clone(), dx = v.x - p.x, dz = v.z - p.z, l = Math.hypot(dx, dz); if (l > m) { v.x = p.x + dx / l * m; v.z = p.z + dz / l * m; } return v; }
   /** Im Gespräch wechselt etwas den Besitzer */
-  reichen(id, an) { const G = this.G; if (!G.talkTo?.f || G.ui.open || G.pl.mount || G.regie.S || G.wahl) return; if (this.ueb) this.ueb.zu(id, an); else this.ueb = new Uebergabe(this, id, an); }
+  reichen(id, an, art) { const G = this.G, nach = !G.talkTo && G.geht; if (!(G.talkTo || nach)?.f || G.ui.open || G.pl.mount || G.regie.S || G.wahl || nach && G.regie.auto === 1 && !G.uebProbe) return; if (this.ueb) this.ueb.zu(id, an, art); else this.ueb = new Uebergabe(this, id, an, { art, nach }); }
   spaet(dt) { if (this.ueb && !this.ueb.update(dt)) this.ueb = null; }
   zehren(id, trank) { return zehren(this, id, trank); }
   /** Richtung, in die eine Truhe aufgeht */

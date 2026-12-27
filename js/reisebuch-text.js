@@ -6,7 +6,7 @@ export const TEXT = {
     3: 'Konrad gab Euch ein Schwert. Er wollte zuerst sehen, ob Ihr damit auch etwas trefft.',
     4: G => !(G.S.tb?.siegel || []).includes(3) ? 'Albrecht glaubt Euch und bürgt in Lindenau für Euch. Der letzte überfallene Wagen steht noch an der Straße, und die Wegelagerer sind es auch.' : 'Die Puppen haben sich nicht gewehrt. Der überfallene Wagen steht noch an der Straße, und die Wegelagerer sind es auch.',
     5: 'Die Wegelagerer sind besiegt. Was sie im Wagen gelassen haben, hat noch niemand nachgesehen.',
-    6: 'Im Wagen lag ein Geleitbrief mit dem Siegel von Falkenstein.',
+    6: G => 'Im Wagen lag ein Geleitbrief mit dem Siegel von Falkenstein.' + (G.S.fl.blase ? ' Links unter der Schwinge sitzen Blasen im Wachs, eine große und zwei kleine. Auf Eurem eigenen sitzen sie auch.' : G.S.fl.blasen ? ' Links unter der Schwinge sitzen Blasen im Wachs.' : ''),
     7: 'Albrecht fand Blasen im Wachs. Das Siegel ist ein Abguss. Ihm glaubt am Hof keiner, also geht Ihr.',
     8: 'Graf Wolfram sagt, er habe den Brief nie gesiegelt. Bruder Anselm in Königsfurt kennt die alten Siegel des Hauses.',
     9: 'Anselm braucht einen Vergleich. Der Codex mit den Siegeln liegt noch in der Ruine von St. Wendelin.',
