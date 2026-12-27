@@ -1,5 +1,5 @@
 // Laden von Modellen und Texturen (ausschließlich lokale Dateien)
-import * as THREE from 'three';
+import * as THREE from 'three'; import { VORAUS } from './voraus.js';
 import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
 export class Assets {
   constructor(preset, onProgress) { this.p = preset; this.on = onProgress || (() => {}); this.total = 0; this.done = 0; this.tx = new Map(); this.models = {}; this.pending = []; this.failed = []; this.aniso = 4; this.gl = new GLTFLoader(); }
@@ -13,7 +13,7 @@ export class Assets {
     return this.um ??= (async () => { const w = fetch('vendor/basis/basis_transcoder.wasm').then(q => { if (!q.ok) throw new Error(q.status); return q.arrayBuffer(); }); if (!globalThis.BASIS) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/basis/basis_transcoder.js'; s.onload = ok; s.onerror = () => no(new Error('Transcoder fehlt')); document.head.append(s); }); const wasmBinary = await w, B = await Promise.race([globalThis.BASIS({ wasmBinary }), new Promise((_, no) => setTimeout(() => no(new Error('Zeitüberschreitung')), 8000))]); B.initializeBasis(); const q = await fetch('assets/tex/gpu.bin'); if (!q.ok) throw new Error('Texturpaket ' + q.status); const b = await q.arrayBuffer(), n = new DataView(b).getUint32(0, true); this.B = B; this.paket = { v: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), b, o: 4 + n }; return B; })().catch(e => { this.um = null; throw e; });
   }
   /** Nach dem Laden: Rohdaten der Modelle, Texturpaket und Umwandler loslassen */
-  raeum() { clearTimeout(this.rz); this.rz = setTimeout(() => { if (this.offen) return this.raeum(); this.B = this.paket = this.um = this.bodenpaket = null; }, 4000); for (const k in this.models) { const g = this.models[k]; g.parser = null; } }
+  raeum() { clearTimeout(this.rz); this.rz = setTimeout(() => { if (this.offen) return this.raeum(); this.B = this.paket = this.um = this.bodenpaket = null; VORAUS.v = null; }, 4000); for (const k in this.models) { const g = this.models[k]; g.parser = null; } }
   async ktx(t, name, max) {
     this.offen = (this.offen || 0) + 1; try { await this.umwandler(); return await this.ktx1(t, name, max); } finally { this.offen--; if (this.fertig) this.raeum(); }
   }
