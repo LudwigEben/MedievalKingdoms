@@ -81,7 +81,7 @@ export class Winter {
   setze(an, menge = 1) {
     this.E.world.mats.get('bluete').visible = !an; if (an && !this.H) this.hoehen(); this.an = an ? 1 : 0; SCHNEE.y = this.an; SCHNEE.z = this.an; this.ziel = an ? menge : 0; SCHNEE.x = this.ziel;
     if (!an) { this.H = null; this.fr = null; karte.image = { data: new Uint16Array(1), width: 1, height: 1 }; karte.dispose(); karte.needsUpdate = true; }
-    const E = this.E; E.veg.winterkleid(an); this.tafeln ??= SEEN.map(([x, z, u, v]) => E.phys.flat(x, z, u + 3, v + 3, 0, WATER + .02, 0, 'eis')); for (const f of this.tafeln) f.on = !!an;
+    const E = this.E; E.phys.teichEis = !!an; E.veg.winterkleid(an); this.tafeln ??= SEEN.map(([x, z, u, v]) => E.phys.flat(x, z, u + 3, v + 3, 0, WATER + .02, 0, 'eis')); for (const f of this.tafeln) f.on = !!an;
   }
   // ---------- Spuren
   stempel() {
