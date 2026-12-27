@@ -30,7 +30,7 @@ Chromium ohne Grafikkarte (SwiftShader) unter Linux, dazu WebKitGTK 2.52 als nä
 | Offline und Aktualisierung | abgebrochener Download, Start ohne Netz, neue Fassung erst beim nächsten Start, Spielstand bleibt | `offline` |
 | Absturz | Grafikverlust und abgestürzte Seite werden erkannt, sparsamer Neustart, später Rückkehr zur vollen Grafik | `notlauf` |
 
-**Alte Spielstände:** Stände aus zehn früheren Fassungen (24. bis 27.12.) laden, laufen weiter und lassen sich speichern (geprüft vor den letzten Änderungen, die den Spielstand nicht berühren).
+**Alte Spielstände:** Stände aus zehn früheren Fassungen (24. bis 27.12.) laden, laufen weiter und lassen sich speichern.
 
 **WebKit:** Start, Laden eines Standes, vier Gespräche mit der neuen Kamera und ein Fenster laufen ohne Fehlermeldung.
 
