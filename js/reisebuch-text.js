@@ -10,9 +10,9 @@ export const TEXT = {
     7: 'Albrecht fand Blasen im Wachs. Das Siegel ist ein Abguss. Ihm glaubt am Hof keiner, also geht Ihr.',
     8: 'Graf Wolfram sagt, er habe den Brief nie gesiegelt. Bruder Anselm in Königsfurt kennt die alten Siegel des Hauses.',
     9: 'Anselm braucht einen Vergleich. Der Codex mit den Siegeln liegt noch in der Ruine von St. Wendelin.',
-    10: 'Der Codex ist gefunden.',
+    10: G => 'Der Codex ist gefunden.' + (G.S.fl.abdruck ? ' Im März holte Kastellan Dietmar den Siegelring für neun Tage. Der Abdruck danach hat Blasen unter der Schwinge, die älteren haben keine. Der Graf trägt einen Abguss am Finger.' : G.S.fl.neun ? ' Im März holte Kastellan Dietmar den Siegelring und brachte ihn erst nach neun Tagen zurück.' : ''),
     11: 'Das Siegel gehört Kunz von Rabenstein nicht, und er benutzt es trotzdem. Er lagert mit seinen Leuten im Wald.',
-    12: 'Kunz ist besiegt. Bei ihm lag ein Schuldschein, und auf dem steht ein Name von der Burg.',
+    12: G => 'Kunz ist besiegt. Bei ihm lag ein Schuldschein, und auf dem steht ein Name von der Burg.' + (G.S.fl.abdruck ? ' Dabei lag der echte Ring, als Pfand.' : ''),
     13: 'Kastellan Dietmar hat den Namen des Grafen verkauft, wegen sechshundert Pfennigen Spielschulden. Er fordert den Zweikampf, und Ihr tretet für den Grafen an.',
     14: G => ({ tod: 'Dietmar ist tot. Der Burghof wurde noch am selben Tag gefegt.', gnade: 'Ihr habt das Schwert gesenkt. Über Dietmar richtet nun der Graf.' })[G.S.fl.dietmar] || 'Der Verrat auf dem Burghof ist niedergeschlagen.',
     99: G => G.S.fl.bestochen ? 'Der Graf hat seinen Ring wieder und glaubt, Kunz habe allein gehandelt. Vierhundert Pfennige wiegen schwer.' : 'Das Siegel von Falkenstein liegt wieder dort, wo es hingehört.'

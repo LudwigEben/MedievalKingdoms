@@ -39,6 +39,7 @@ Spalte „Bild“: ja = Ablauf Bild für Bild angesehen; nein = nur durch Prüfl
 | Brief oder Beweisstück zeigen | beide halten das Blatt, der andere liest, danach steckt der Spieler es wieder ein; auch bei Sitzenden (Graf Wolfram) | 3,7 s | ja |
 | Konrad schleift die Waffe | aus der Scheide, übergeben, Blende mit vier Zügen über den Stein, zurück in die Scheide | 8 s | ja |
 | Siegel des gefundenen Briefs prüfen | Brief in beiden Händen neigen, bis das Licht streift und die Blasen im Wachs sichtbar werden; den eigenen danebenhalten und dieselbe Stelle zeigen | nach Belieben | ja |
+| Codex auf dem Lesepult lesen | Wachstuch und Schnur sind vorher zu sehen; Blatt mit der Hand umlegen, auf Zeilen und Siegel zeigen, einen Abdruck dicht ins Streiflicht holen; danach ist das Pult leer | nach Belieben | ja |
 | Falke: vom Reck nehmen, tragen, abwerfen | Hand unter den Fuß, er steigt über; zur Kante, Arm senken, Stoß in den Wind | 7 s | ja |
 | Falke aus dem Baum lösen | Stamm hinauf, Riemen abnehmen; oder Pfeil durch den Riemen | 2 s | ja |
 | Auf der Lauer liegen | ins Gras hocken, umsehen, langsam vorschieben; hastige Bewegung lässt einen Zweig knacken | beliebig | ja |
