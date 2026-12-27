@@ -6,7 +6,6 @@ Es gelten die Regeln aus `16-wegrand.md`: kein Auftrag, kein Pfeil, kein Zeichen
 |---|---|---|---|
 | Vier Pfennige die Woche | Acker an der Straße vor Heppenheim | tags | `weg_scheuche` |
 | Das trägt sonst jemand | Unterstand an der Bergstraße | bei Regen | `weg_dach` |
-| Sitz, sitz, Biene | Wiese am Weg zum Auenhof | mittags, trocken | `weg_schwarm` |
 | Der Berg weiß alles | Felsen an der Bergstraße | tags | `weg_berg` |
 
 ## Vier Pfennige die Woche
@@ -32,14 +31,22 @@ Es regnet. Unter einem Dach an der Bergstraße hockt ein nasser Mann von gut sec
 
 Was man ihm geraten hat, geschieht: Brückenzoll auf Korn, Wölfe an der Straße oder das Dach, unter dem man saß.
 
-## Sitz, sitz, Biene
-Ein Bienenschwarm hängt an einem Ast. Die alte Berswint klopft auf eine Pfanne und sagt einen Spruch auf, den sie von ihrer Großmutter hat und nicht versteht. Man hält den Korb darunter. Die Bienen laufen über die Hände. Wer ruhig bleibt, wird nicht gestochen. Ein Mönch sagt später, der Spruch stehe bei ihnen in einem Buch, verkehrt herum am Rand.
-
 ## Der Berg weiß alles
-Rapoto verkauft für einen Pfennig Antworten vom Berg. Man ruft eine Frage hinauf, und der Berg antwortet. Heute antwortet er seltsam: „Zieht mich heraus!“ Rapoto findet das tief. Oben steckt sein Gehilfe Veltin in einer Felsspalte und ruft seit dem Morgen.
+Rapoto verkauft an der Bergstraße für einen Pfennig Antworten vom Berg. Man ruft eine Frage hinauf, und der Berg antwortet. Sonst sagt er Ja und Nein, heute ruft er seltsame Dinge. Ortrun fragt, ob ihr Sohn noch heimkommt. „Ich hab Hunger!“ – „Er kommt“, sagt Rapoto. „Zum Essen.“ Sie geht getröstet.
+
+Man kann selbst fragen. Auf „Wer bist du?“ antwortet der Berg: „Veltin!“ Rapoto: „So heißt er mit Vornamen.“ Nur bei der Frage nach dem Bruder schweigt er lange und sagt dann: „Das weiß ich nicht!“ Rapoto gibt den Pfennig zurück.
+
+Oben steckt Veltin, der Gehilfe, seit dem Morgen in einem Spalt. Ihm ist der erste Pfennig des Tages hineingefallen. Er ruft um Hilfe, dafür holt er Luft, und mit Luft ist er breiter. Unten haben sie jedes Mal gezahlt. Herausziehen kann man ihn nur, solange er redet. Also muss man den Berg etwas fragen, und je länger die Antwort, desto höher kommt er. Dabei erfährt man, was er wirklich denkt.
+
+Am Ende darf der Spieler etwas sagen:
+
+- „Tauscht.“ Am nächsten Tag sitzt Veltin unten, vom Felsen ruft es „Zieht mich heraus!“, und Veltin sagt: „Tief.“ Rapoto lässt sich ebenso herausziehen, wenn man ihn nach dem Käse fragt.
+- „Er soll rufen, was er denkt.“ Meistens weiß er es nicht. Er fragt zurück, und die Leute zahlen mehr.
+- „Lasst den Berg schweigen.“ Es kommen doppelt so viele. So gut hat ihnen noch nie jemand zugehört.
+
+Ortruns Sohn ist wieder da. Zum Essen.
 
 ## Erfunden, belegt, angenommen
 - Alle Personen und Vorfälle sind erfunden, außer der des Mannes unter dem Dach. Friedrich I. feierte Pfingsten 1184 in Mainz und zog im Herbst zum sechsten Mal nach Italien. Dass er in diesem Sommer an der Bergstraße in den Regen kam, ist erfunden.
 - Friedrich war 1184 etwa 62 Jahre alt; sein genaues Geburtsjahr ist unsicher. Zeitgenossen beschreiben Bart und Haar als rötlich, ihn selbst als mittelgroß.
-- Der Lorscher Bienensegen ist echt. Er steht aus dem 10. Jahrhundert kopfüber am unteren Rand einer Seite im Codex Pal. lat. 220 der Vatikanischen Bibliothek, der aus Lorsch stammt.
 - Dass Menschen als Vogelscheuchen dienten, ist für England im Mittelalter und der frühen Neuzeit überliefert (meist Kinder); für die Bergstraße ist es angenommen.
