@@ -21,6 +21,7 @@ Chromium ohne Grafikkarte (SwiftShader) unter Linux, dazu WebKitGTK 2.52 als nä
 | Jede Aufgabe in jeder Stufe | betreten, speichern, neu laden, weiterlaufen; Zustand vorher und nachher gleich | `stufen` |
 | Sackgassen | Laden ohne Neustart, Tod, Abbruch zwischen zwei Teilen; dazu ein Zufallsspieler, der irgendetwas tut und meldet, wenn er nicht mehr herauskommt | `sackgassen`, `affe` |
 | Handgriffe | erst Berührung, dann Wirkung; genau eine Wirkung; Abbruch jederzeit möglich | `griffe`, `uebergabe`, `ruhe`, `gebaerden` |
+| Fingeraufgaben | freie Handschrift und ungeschickte Finger mit echten Zeigerereignissen. Bis zum 28.12. lösten die Prüfungen das Schreiben nur selbsttätig; deshalb blieb unbemerkt, dass eigene Handschrift nie angenommen wurde. Behoben | `schreibhand`, `handschrift`, `ungeschick` |
 | Gestalt | verzerrte Gliedmaßen, schwebende Figuren, Leute in Wänden oder ineinander, in jeder Stufe jeder Aufgabe | `gestalt` |
 | Tiere | niemand läuft oder reitet durch Tiere, aus vier Richtungen | `tiere-fest` |
 | Wände | Zufallsläufe mit Sprüngen in Burg, Stadt, Lindenau, Laurissa, Siechenhaus und Töpferei. Am 27.12. fand diese Prüfung, dass man beim Springen in niedrigen Häusern durch die Wand geriet; behoben. Übrig sind vereinzelte Durchtritte auf Mauerkronen und an einem Torpfeiler | `kollision` |
