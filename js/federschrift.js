@@ -63,4 +63,34 @@ export function wort(g, w, x, y, s, o = {}) { const F = o.farbe || [43, 27, 16],
 const AB = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_', q6 = v => AB[max(0, min(63, floor((v + 1) / 3.2 * 64)))], v6 = c => (AB.indexOf(c) + .5) / 64 * 3.2 - 1;
 export const packe = Z => Z.map(z => { let o = '', l = null; z.forEach((p, i) => { if (l && i < z.length - 1 && hypot(p[0] - l[0], p[1] - l[1]) < .075) return; l = p; o += q6(p[0]) + q6(p[1]); }); return o; }).join(' ');
 export const entpacke = t => !t ? [] : t.split(' ').filter(Boolean).map(z => { const P = []; for (let i = 0; i + 1 < z.length; i += 2) P.push(v6(z[i]), v6(z[i + 1])); return P.length > 2 ? kurve(P, 5) : [[P[0], P[1]], [P[0] + .02, P[1]]]; });
-void PI; void abs;
+// ---------------------------------------------------------------- Freie Handschrift erkennen
+export const lang = P => { let l = 0; for (let i = 1; i < P.length; i++) l += hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return l; };
+/** Abstand des Punkts p von der Strecke a–b */
+export const abstand = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = x * x + y * y, t = l ? max(0, min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / l)) : 0; return hypot(p[0] - a[0] - x * t, p[1] - a[1] - y * t); };
+/** Wie man heute schreibt: andere Formen neben der karolingischen */
+const HEUTE = {
+  a: [[[.62, .85, .4, 1, .12, .75, .1, .3, .3, 0, .55, .2, .62, .9, .62, .3, .7, 0]], [[.6, .85, .38, 1, .1, .5, .3, 0, .6, .3], [.62, 1, .62, .5, .66, 0]]],
+  c: [[[.62, .85, .36, 1, .1, .5, .34, 0, .64, .12]]], d: [[[.6, .8, .36, 1, .1, .5, .3, 0, .6, .25], [.62, 1.9, .62, 1, .62, 0]]],
+  e: [[[.1, .5, .35, .5, .62, .55, .58, .85, .36, 1, .1, .6, .16, .15, .4, 0, .66, .12]], [[.62, .8, .36, 1, .1, .5, .36, 0, .64, .14], [.12, .5, .56, .5]]],
+  f: [[[.6, 1.8, .4, 1.9, .28, 1.5, .28, .7, .28, 0], [.05, 1, .55, 1]]], i: [[[.15, 1, .15, .5, .15, 0]], [[.15, 1, .15, .5, .15, 0], [.15, 1.4, .17, 1.42]]],
+  l: [[[.15, 1.9, .15, 1, .15, 0]], [[.05, .3, .4, 1.3, .3, 1.9, .14, 1.4, .14, .3, .3, 0, .45, .15]]], r: [[[.1, 1, .1, .5, .1, 0], [.1, .6, .3, .95, .5, .95]]],
+  s: [[[.54, .85, .36, 1, .12, .8, .3, .55, .52, .3, .36, 0, .08, .12]]], '|': [[[.56, .88, .34, 1, .12, .8, .3, .55, .54, .28, .34, 0, .08, .12]]],
+  t: [[[.28, 1.6, .26, .9, .28, .15, .42, 0, .58, .12], [.02, 1.05, .56, 1.05]], [[.28, 1.9, .28, 1, .28, 0], [0, 1.2, .56, 1.2]], [[.45, 1.9, .3, 1, .24, .2, .4, 0, .62, .08], [.02, 1.15, .6, 1.12]]],
+  u: [[[.1, 1, .1, .4, .3, 0, .56, .3, .6, 1, .6, .4, .66, 0]]], n: [[[.1, 1, .1, .5, .1, 0, .12, .6, .35, 1, .56, .7, .58, 0]]], x: [[[.05, 1, .35, .5, .62, 0], [.62, 1, .35, .5, .05, 0]]], p: [[[.1, 1, .1, .2, .1, -.8], [.1, .7, .35, 1, .62, .6, .4, 0, .12, .2]]]
+};
+const FORM = {}; const formen = c => FORM[c] ??= [zuege(c), ...(HEUTE[c] || []).map(F => F.map(z => kurve(z)))];
+const kasten = P => { let a = 9e9, b = 9e9, c = -9e9, d = -9e9; for (const [x, y] of P) { a = min(a, x); c = max(c, x); b = min(b, y); d = max(d, y); } return [a, b, c - a, d - b]; };
+/** Gleichmäßig dichte Punkte auf einem Zug, dazu die Strichrichtung (sin, cos des doppelten Winkels: hin und zurück ist dasselbe) */
+const dicht = (P, w) => { const o = [[...P[0]]]; let r = w; for (let i = 1; i < P.length; i++) { let a = P[i - 1]; const b = P[i]; let l = hypot(b[0] - a[0], b[1] - a[1]); while (l >= r && l > 0) { const t = r / l; a = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; o.push(a); l -= r; r = w; } r -= l; } return o.map((p, i) => { const u = o[max(0, i - 1)], v = o[min(o.length - 1, i + 1)], w = 2 * Math.atan2(v[1] - u[1], v[0] - u[0]); return [p[0], p[1], cos(w), sin(w)]; }); };
+/** Deckt sich die Schrift Z mit der Vorlage V, wenn beide auf dieselbe Größe gebracht sind? Lage und Größe sind frei, das Seitenverhältnis in Grenzen */
+function deckt(V, Z) {
+  const A = V.flat(), k = kasten(A), B = Z.flat(), m = kasten(B); if (m[3] < .3 && m[2] < .3) return 9; let sx = k[2] / max(m[2], .05), sy = k[3] / max(m[3], .05); const g = Math.sqrt(sx * sy); sx = max(g * .68, min(g * 1.47, sx)); sy = max(g * .68, min(g * 1.47, sy));
+  const mx = m[0] + m[2] / 2, my = m[1] + m[3] / 2, kx = k[0] + k[2] / 2, ky = k[1] + k[3] / 2, Y = Z.flatMap(z => dicht(z.map(([x, y]) => [(x - mx) * sx + kx, (y - my) * sy + ky]), .07)), W = V.flatMap(z => dicht(z, .07)), nah = (P, Q) => { let s = 0, w = 0; for (const p of P) { let d = 9; for (const q of Q) { const e = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + .035 * (1 - p[2] * q[2] - p[3] * q[3]); if (e < d) d = e; } d = Math.sqrt(d); s += min(.6, d); if (d > .27) w++; } return [s / P.length, w / P.length]; }, [a, u] = nah(W, Y), [b, v] = nah(Y, W); return max(a, b) + max(0, u - .1) + max(0, v - .14);
+}
+/** L: Buchstaben mit c und x, Z: Züge in x-Höhen. Jede Schreibweise der Buchstaben wird probiert */
+export function gleicht(L, Z, grenze = .15) {
+  if (!Z.length) return false; let W = [[]]; for (const q of L) { const F = formen(q.c); W = W.length * F.length > 24 ? W.map(w => [...w, ...F[0].map(z => z.map(([a, b]) => [a + q.x, b]))]) : W.flatMap(w => F.map(f => [...w, ...f.map(z => z.map(([a, b]) => [a + q.x, b]))])); }
+  return min(...W.map(w => deckt(w, Z))) < grenze;
+}
+export const guete = (L, Z) => { for (let i = 0; i < 40; i++) if (gleicht(L, Z, i / 40)) return i / 40; return 1; };
+void PI; void abs; void floor;
